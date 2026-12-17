@@ -934,8 +934,8 @@ function drawEffects(){
  }
 })();
 
-const cheers=['¡Vamos, coño!','¡Joder, qué bien!','¡Por fin, coño!','¡Joder, sí!','¡Perfecto!','¡Vamos!','¡Por fin!','¡Así sí!'];
-const groans=['¡Joder, tío!','¡Mierda!','¡No me jodas!','¡Madre mía…!','¡Qué desastre!'];
+const cheers=["¡Joder! Tak to sedí.","¡Perfecto! Na to už nesahej.","¡Vamos! Takhle se to dělá.","¡Por fin, coño! Máme hotovo.","¡Madre mía! To je nádhera.","¡Coño! Hned je to lepší.","¡Así sí! Takhle jo.","¡Vamos, coño! Další!"];
+const groans=["¡Joder, tío! Tak ještě jednou.","¡Mierda! Tohle neprojde.","¡Madre mía! Co to děláš?","¡No me jodas! To myslíš vážně?","¡Qué desastre! Celý znova."];
 const bags=new Map();
 function react(pool){
  let b=bags.get(pool);
@@ -943,9 +943,9 @@ function react(pool){
  pool.last=b.pop();cameo(pool.last)
 }
 let taps=0,lastTap=-Infinity,blink=0,sceneTime=0,speech=0,annoyance=0,speechUntil=0;
-const annoyed=['¿Qué coño quieres?','¡Joder, tío!','¡Déjame en paz!','¡No me toques los cojones!','¡Vete a tomar por culo!','Ty se fakt nudíš, viď?'];
+const annoyed=["¿Qué coño quieres?","¡Joder, tío! Co zase?","¡Madre mía! Nech mě chvíli bejt.","¡Coño! Ty nemáš nic na práci?","¡Déjame en paz! Už mě fakt neser.","¡A tomar por culo! Já mám narozeniny, vole."];
 function annoy(){const now=performance.now();if(now-lastTap>12000){taps=0;annoyance=0}lastTap=now;if(++taps>=4){taps=0;annoyance=Math.min(annoyed.length,annoyance+1);speechUntil=now+3000;speech=3;fx([310,180],.09);dirty=true;return true}return false}
-function bubble(c,x,y,width,height,p,k,size){if(performance.now()>=speechUntil||!annoyance)return;c.save();c.font='bold '+size+'px sans-serif';const msg=annoyed[annoyance-1],w=c.measureText(msg).width+size,h=size*1.8,bx=Math.max(5,Math.min(width-w-5,x-w/2)),by=Math.max(5,y-h-9),tip=Math.max(bx+9,Math.min(bx+w-9,x));c.fillStyle=p;c.strokeStyle=k;c.lineWidth=size/8;c.lineJoin='round';c.beginPath();c.moveTo(bx,by);c.lineTo(bx+w,by);c.lineTo(bx+w,by+h);c.lineTo(tip+6,by+h);c.lineTo(tip,by+h+9);c.lineTo(tip-6,by+h);c.lineTo(bx,by+h);c.closePath();c.fill();c.stroke();c.fillStyle=k;c.textAlign='center';c.textBaseline='middle';c.fillText(msg,bx+w/2,by+h/2);c.restore()}
+function bubble(c,x,y,width,height,p,k,size){if(performance.now()>=speechUntil||!annoyance)return;c.save();const msg=annoyed[annoyance-1];c.font='bold '+size+'px sans-serif';while(c.measureText(msg).width+size>width-20&&size>10){size--;c.font='bold '+size+'px sans-serif'}const w=c.measureText(msg).width+size,h=size*1.8,bx=Math.max(5,Math.min(width-w-5,x-w/2)),by=Math.max(5,y-h-9),tip=Math.max(bx+9,Math.min(bx+w-9,x));c.fillStyle=p;c.strokeStyle=k;c.lineWidth=size/8;c.lineJoin='round';c.beginPath();c.moveTo(bx,by);c.lineTo(bx+w,by);c.lineTo(bx+w,by+h);c.lineTo(tip+6,by+h);c.lineTo(tip,by+h+9);c.lineTo(tip-6,by+h);c.lineTo(bx,by+h);c.closePath();c.fill();c.stroke();c.fillStyle=k;c.textAlign='center';c.textBaseline='middle';c.fillText(msg,bx+w/2,by+h/2);c.restore()}
 function resting(c){
  const [, ,p,k,a]=cities[0];
  c.save();c.translate(350,217);c.scale(.67,.67);
@@ -2266,7 +2266,7 @@ function stopStamp(){
  if(bad){react(groans);misses++;quip('Skvělé. Tuhle velikost bych nechal.');note('Logo přesahuje.','Zkus to znovu, až se celý znak zmenší do rámu.');fx([220,143],.14,'triangle')}
  else{section++;misses=0;fx([330,495,660],.11);tally(section+' / 3');
  quip(['','A co kdyby to víc vyskočilo?','Asi jsem ti omylem poslal staré připomínky.','Kritická chyba. Byl detekován vkus.'][section]);
- note('Sedí!',section===1?'Ještě dvakrát zastav logo v rámečku.':'Už jen jednou.');if(section===3){note('Přání zachráněno!','Všechno nejlepší, Tomáši.');cameo('¡A tomar por culo!');pause=1.6}}
+ note('Sedí!',section===1?'Ještě dvakrát zastav logo v rámečku.':'Už jen jednou.');if(section===3){note('Přání zachráněno!','Všechno nejlepší, Tomáši.');cameo('¡A tomar por culo, Designatore! A teď na pivo.');pause=1.6}}
 }
 function finalPlay(dt){
  if(pause){pause=Math.max(0,pause-dt);if(!pause){
