@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.13</title>
+<title>The Last Good Font — Narozeninová edice 0.9.14</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -95,8 +95,14 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 #options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px}
 .option{border:2px solid;text-align:center;transition:box-shadow .12s}
 .option span{display:block;font:700 19px/40px monospace;letter-spacing:-.04em}
-.option.right span{color:var(--p);background:var(--k)}
-.option.wrong{border-color:var(--a);color:var(--a)}
+#game[data-result="hit"]{--result:var(--k)}
+#game[data-result="miss"]{--result:var(--a)}
+#game[data-result] #rival{background:var(--result);color:var(--p);border-color:transparent;padding:8px 10px}
+#game[data-result] #rival canvas{background:var(--p);border-radius:50%}
+#game[data-result] .option.picked{border-color:var(--result);box-shadow:0 0 0 2px var(--result)}
+.option.picked span{background:var(--result);color:var(--p)}
+.option.reviewed:not(.picked){border-style:dashed}
+#game[data-result] .option:not(.picked):hover{box-shadow:none}
 #ticks,#chips{display:flex;gap:4px;padding:0 18px 17px}
 #ticks i,.chip{flex:1;height:7px;border:1px solid}
 #ticks .active{background:var(--a);border-color:var(--a)}
@@ -169,7 +175,7 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
  .option{width:min(100%,calc(79svh - 226px));min-width:238px;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:stretch}
  .option span{grid-row:1;grid-column:1;display:grid;place-items:center;writing-mode:vertical-rl;font-size:16px;line-height:30px}
  .option canvas{grid-column:2;grid-row:1;align-self:center}
- .option:not(.wrong):not(.right) span{writing-mode:horizontal-tb}
+ .option:not(.reviewed) span{writing-mode:horizontal-tb}
  #game[data-play="3"] #tip{min-height:63px}
  #game[data-play="3"] #rival{font-size:14px}
  #lightTable{display:flex;flex-direction:column;padding:0 0 2%}
@@ -995,10 +1001,13 @@ function drawEffects(){
 const cheers=["¡Joder! Tak to sedí.","¡Perfecto! Na to už nesahej.","¡Vamos! Takhle se to dělá.","¡Por fin, coño! Máme hotovo.","¡Madre mía! To je nádhera.","¡Coño! Hned je to lepší.","¡Así sí! Takhle jo.","¡Vamos, coño! Další!"];
 const groans=["¡Joder, tío! Tak ještě jednou.","¡Mierda! Tohle neprojde.","¡Madre mía! Co to děláš?","¡No me jodas! To myslíš vážně?","¡Qué desastre! Celý znova."];
 const bags=new Map();
-function react(pool,duration=1850){
+function drawLine(pool){
  let b=bags.get(pool);
  if(!b?.length){b=mixList([...pool]);if(b.at(-1)===pool.last)[b[0],b[b.length-1]]=[b.at(-1),b[0]];bags.set(pool,b)}
- pool.last=b.pop();cameo(pool.last,duration)
+ return pool.last=b.pop()
+}
+function react(pool,duration=1850){
+ cameo(drawLine(pool),duration)
 }
 let taps=0,lastTap=-Infinity,blink=0,sceneTime=0,speech=0,annoyance=0,speechUntil=0;
 const annoyed=["¿Qué coño quieres?","¡Joder, tío! Co zase?","¡Madre mía! Nech mě chvíli bejt.","¡Coño! Ty nemáš nic na práci?","¡Déjame en paz! Už mě fakt neser.","¡A tomar por culo! Já mám narozeniny, vole."];
@@ -1859,6 +1868,7 @@ function mixList(a){
  return a
 }
 function leaveStudio(){
+ delete $('game').dataset.result;
  if(studioMode===4)duel=null;
  $('gift').classList.remove('appear');
  studioMode=0;stage.hidden=true;stage.replaceChildren();canvas.hidden=false;
@@ -2432,6 +2442,30 @@ function drawLayout(c,id,level,show=false){
  c.restore()
 }
 
+const spottedLines=[
+ 'To je přece v toleranci.',
+ 'Na mém monitoru je to rovně.',
+ 'Toho si normální člověk nevšimne.',
+ 'To je optické zarovnání.',
+ 'To byl přece záměr.',
+ 'Klientovi to nevadilo.',
+ 'Takhle mi to vyjelo z Canvy.',
+ 'Počkej, ty to fakt měříš?',
+ 'To se při tisku srovná.',
+ 'Tohle už je trochu nemoc, ne?',
+ 'Grafický manuál je přece doporučení.'
+];
+const missedLines=[
+ 'A jde to do tisku!',
+ 'Schváleno. Objednávám deset tisíc kusů.',
+ 'Takže fakturu můžu poslat?',
+ 'Výborně. Už je to na billboardech.',
+ 'Já věděl, že si budeme rozumět.',
+ 'Vidíš? A ani to nebolelo.',
+ 'Dávám to do portfolia.',
+ 'Tak přece jen máš potenciál.',
+ 'Už jsem to poslal klientovi.'
+];
 let proof;
 function proofDeck(batch){
  const phases=[[],[],[]];
@@ -2464,10 +2498,11 @@ function proofDraw(fixed=false){
  const label=seen?(target?(fixed?'Opraveno':'Chyba'):'Originál'):'';
  b.lastChild.textContent='AB'[i]+(label?' · '+label:'');
  b.setAttribute('aria-label','Varianta '+'AB'[i]+(label?', '+label:''));
- b.className='option'+(seen?(target?' right':' wrong'):'')
+ b.className='option'+(seen?' reviewed':'')+(i===v.picked?' picked':'')
  })
 }
 function nextProof(){
+ delete $('game').dataset.result;
  const v=proof,[id,level]=v.deck[v.round];
  v.picked=-1;v.faultSide=Math.random()<.5?0:1;
  if(v.side.length>=3&&v.side.slice(-3).every(i=>i===v.faultSide))v.faultSide=1-v.faultSide;
@@ -2499,11 +2534,12 @@ function chooseProof(i){
  v.picked=i;v.pickedAt=performance.now();v.log.push(ok);$('ticks').children[v.round].className=ok?'ok':'fail';
  if(ok){
  v.correct++;v.score+=100;v.chain++;v.peak=Math.max(v.chain,v.peak);fx([490,654],.077);
- quip(v.chain===4?'Kontroloval jsi to lupou?':['Tohle jsem posunul schválně.','Mně se ta druhá líbí víc.','Zase ti to sedí.','Za to může export.'][v.round%4])
- }else{v.chain=0;fx([220,156],.115,'triangle');quip('Mám poslat ještě verzi finál_finál?')}
+ }else{v.chain=0;fx([220,156],.115,'triangle')}
+ $('game').dataset.result=ok?'hit':'miss';
+ quip(drawLine(ok?spottedLines:missedLines));
  tally(v.score+' b.');proofDraw();
  $('allProofs').hidden=true;
- note(ok?'Chyba odhalena! +100 bodů':'Chyba je ve variantě '+('AB'[v.faultSide])+'.',faults[id][level][0]);
+ note(ok?'✓ Chyba odhalena! +100 bodů':'× Vedle. Chyba je ve variantě '+('AB'[v.faultSide])+'.',faults[id][level][0]);
  const last=v.round===v.deck.length-1;
  [other,action]=buttons(['Drž a porovnej',()=>{},true],[last?'Výsledek':'Další →',advanceProof]);
  other.onpointerdown=e=>{other.setPointerCapture(e.pointerId);overlayFix(true)};
@@ -2515,6 +2551,7 @@ function advanceProof(){
  const v=proof;if(v.picked===-1||v.ended)return;
  if(++v.round<v.deck.length)return nextProof();
  v.ended=true;
+ delete $('game').dataset.result;
  const key=v.long?'fullProof':'proof',msg=v.correct+' z '+v.deck.length+' správně · '+v.score+' b.';
  const target=v.long?27:9;
  if(v.correct>=target)return restored(key,v.score,msg,v.correct===v.deck.length?'Takže to můžu poslat rovnou do tisku?':'Toho by si klient stejně nevšiml.');
