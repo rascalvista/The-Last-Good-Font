@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.10</title>
+<title>The Last Good Font — Narozeninová edice 0.9.11</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -1287,7 +1287,7 @@ function view(section,i){
 function menu(){
  current=-1;won=false;view('home');
  const n=state.done.length;
- $('story').textContent=state.end?'Tome, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR ve strojovně tiskne další a další připomínky. Zastav ho, než ti dojde trpělivost.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Tome, DESIGNATOR ti polepil přání reklamou. Jsi poslední grafik. Zachraň čtyři místa a získej přání zpátky.';
+ $('story').textContent=state.end?'Tome, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR ve strojovně tiskne další a další připomínky. Zastav ho, než ti dojde trpělivost.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Rok 2032. Tome, jsi poslední žijící grafik. DESIGNATOR 3000 právě prodal reklamní plochu na tvém narozeninovém přání. Zachraň čtyři místa a získej přání zpátky.';
  $('taunt').textContent='„'+(state.end?'Kritická chyba. Byl detekován vkus.':['Nechal jsi tam strašně moc místa.','Jedna reklama dolů? Mám zálohu.','Co kdybychom nechali obě verze?','Mám ještě jeden malý požadavek.','Můžeš mi ještě zvětšit logo?'][n])+'“';
  $('progress').textContent=n===4?'Všechna místa obnovena':'Vyber místo · '+n+' / 4';
  $('finale').hidden=n!==4;$('finale').textContent=state.end?'Otevřít přání':'Do strojovny →';
