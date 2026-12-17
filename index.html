@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.4</title>
+<title>The Last Good Font — Narozeninová edice 0.9.5</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -75,7 +75,6 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Narozeninová edice / městské hry */
 .cityLabel small{display:block;font:600 clamp(12px,1.15vw,15px)/1.15 Arial,sans-serif;letter-spacing:-.02em;text-transform:none;margin-top:5px}
-#versions{font-size:14px;font-weight:bold;padding:10px 0;display:block;margin-left:auto}
 #game[data-play]{max-width:min(100%,max(675px,calc(155svh - 560px)))}
 #game[data-play="3"]{max-width:970px}
 #game[data-play] .bottom{min-height:74px}
@@ -130,8 +129,10 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 .row5.safe{padding-bottom:.8%}.row5.safe .sample{font-size:3.3cqw}
 #signs{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);padding:1% 2%;gap:1%;cursor:crosshair}
 .bill{position:relative;visibility:hidden;width:94%;height:77%;cursor:crosshair;transform:rotate(var(--tilt));color:var(--k)}
-.bill.up,.bill.hit{visibility:visible}
-.bill.up{background:var(--p);border:.6cqw solid;box-shadow:.8cqw .8cqw 0 var(--k);animation:pop5 .16s ease-out both}
+.bill.up,.bill.pierced,.bill.hit{visibility:visible}
+.bill.up,.bill.pierced{background:var(--p);border:.6cqw solid;box-shadow:.8cqw .8cqw 0 var(--k);animation:pop5 .16s ease-out both}
+.bill.pierced:disabled{opacity:1;pointer-events:none;animation-play-state:paused;translate:var(--kick,0 0)}
+.bill.pierced canvas{position:absolute;inset:0;height:100%;pointer-events:none}
 .bill > div{height:100%;display:grid;place-items:center}
 .bill .sample{font-size:7.2cqw;pointer-events:none}
 .bill .s0,.bill .s8{font-size:6.25cqw}
@@ -140,7 +141,7 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 .bill.hit:disabled{opacity:1;pointer-events:none;animation:hit5 .38s ease-out forwards}
 .bill.hit strong{display:inline-block;font-size:7cqw;background:var(--k);color:var(--p);padding:0 .2em;transform:rotate(-6deg)}
 .bill.hit.penalty strong{background:var(--a)}
-#signs[inert] .bill i{animation-play-state:paused}
+#signs[inert] .bill,#signs[inert] .bill i,.bill.pierced i{animation-play-state:paused}
 @keyframes shrink5{to{transform:scaleX(0)}}
 @keyframes pop5{from{transform:translateY(25%) rotate(0) scale(.8)}to{transform:rotate(var(--tilt))}}
 @keyframes hit5{to{transform:translateY(-46%) scale(1.25);opacity:.2}}
@@ -207,10 +208,9 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
  .option span{font-size:14px;line-height:24px}
  .captions{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.bill.up,.bill.hit:disabled{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.bill.up,.bill.pierced,.bill.hit:disabled{animation:none!important}}
 
 h1{letter-spacing:-.075em;line-height:.84}
-#versions:after{content:" →"}
 .cityLabel .arrowOut,.cityLabel .checked{position:relative;display:block;width:.66em;height:.66em;border-top:.11em solid;border-right:.11em solid;flex-shrink:0;margin-right:3px}
 .cityLabel .arrowOut:after{content:'';position:absolute;top:-.07em;right:-.04em;width:.91em;height:.1em;background:currentColor;transform:rotate(-45deg);transform-origin:95% center}
 .cityLabel .checked{height:.36em;width:.72em;border:0;border-bottom:.12em solid;border-left:.12em solid;transform:rotate(-45deg) translateY(-.1em)}
@@ -589,7 +589,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button id="finale" hidden class="btn"></button><button id="duel" hidden class="plain">Odveta s Designatorem</button>
 </div>
 <section id="shelf"><div class="meter"><span id="progress" class="mono"></span><div class="tokens" id="tokens"></div></div>
-<div id="atlas"></div><button id="versions" class="plain" aria-pressed="false">Původní hry</button></section>
+<div id="atlas"></div></section>
 </section>
 <section id="game" hidden>
 <div id="head"><div><small id="place"></small><h2 id="name"></h2></div><div id="tally"></div></div>
@@ -884,19 +884,29 @@ function synth(t,f,to,level,length,form='sine'){
  osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(to,t+length*.68);
  osc.connect(gate(t,level,length));osc.start(t);osc.stop(t+length+.01)
 }
-function hiss(t,f,to,level,length){
+function hiss(t,f,to,level,length,attack=.009){
  const src=audio.createBufferSource(),filter=audio.createBiquadFilter();src.buffer=noise;
  filter.type='bandpass';filter.frequency.setValueAtTime(f,t);filter.frequency.exponentialRampToValueAtTime(to,t+length);
- filter.Q.value=.8;src.connect(filter);filter.connect(gate(t,level,length,.009));src.start(t,Math.random()*.05);src.stop(t+length)
+ filter.Q.value=.8;src.connect(filter);filter.connect(gate(t,level,length,attack));src.start(t,Math.random()*.05);src.stop(t+length)
 }
 const at=()=>audio.currentTime;
-function clickSound(good=true){
+function shot(){
  if(!audio||!sound)return;
- const t=at();hiss(t,1900,450,.31,.095);synth(t,good?480:170,good?198:75,.19,.092,'triangle')
+ if(!bus||bus.context!==audio)soundRig(audio);
+ // Gallery pistol: fast crack, short low punch and a metallic spring.
+ const t=at(),v=.96+Math.random()*.08;
+ hiss(t,6100*v,900,.76,.105,.001);
+ hiss(t+.003,1650*v,180,.92,.235,.002);
+ synth(t,248*v,46,.49,.19,'triangle');
+ synth(t+.008,121*v,52,.29,.26);
+ hiss(t+.055,3800,1500,.22,.11,.001);
+ synth(t+.056,1470*v,1040*v,.072,.135);
+ synth(t+.058,2210*v,1980*v,.032,.105)
 }
 let lastHeavy=-1,lastBubble=-1;
 function plop(z){
  if(!audio||!sound)return;
+ if(!bus||bus.context!==audio)soundRig(audio);
  const t=at(),f=(.86+Math.random()*.31)/z;
  if(t-lastHeavy>.31){
   lastHeavy=t;lastBubble=t;
@@ -917,7 +927,6 @@ function label(s,x,y,size,color=ink,font='Arial',weight=900){
  g.font=weight+' '+size+'px '+font;g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(s,x,y)
 }
 function shatter(id,x,y,fontSize,tilt=0,good=true){
- clickSound(good);
  g.save();g.font=face(id,fontSize);
  const name=signs[id],w=g.measureText(name).width;
  const base=x-w/2;
@@ -993,8 +1002,8 @@ function drawEffects(){
 
  return {
   reset(){letters=[];drops=[];flashes=[];g=$('backdrop').getContext('2d');g.setTransform(1.6,0,0,1.6,0,0)},
+  shot,
   hit(b,id,good){
-   if(audio&&!bus)soundRig(audio);
    const r=b.getBoundingClientRect(),field=$('range5').getBoundingClientRect();
    const x=(r.x+r.width/2-field.x)*1000/field.width,y=(r.y+r.height/2-field.y)*620/field.height;
    shatter(id,x,y,Math.min(75,380/typeWidths[id]),parseFloat(b.style.getPropertyValue('--tilt'))*Math.PI/180,good)
@@ -1855,12 +1864,6 @@ function windows(dt){
 let classic=false,studioMode=0;
 const stage=$('studio'), names5=['Výhled za příplatek','Odstřel písem','Barvy vitráže','Oko grafika'];
 function gameLabel(i){return classic?cities[i][1]:names5[i]}
-$('versions').onclick=()=>{
- classic=!classic;
- $('versions').textContent=classic?'Zpět k novým hrám':'Původní hry';
- $('versions').setAttribute('aria-pressed',String(classic));
- menu();fx([410,550])
-};
 function launchRequested(){
  const key=new URLSearchParams(location.search).get('hra'),i=['letna','pisma','barvy','oko'].indexOf(key);
  if(i>=0)openCity(i);
@@ -1974,7 +1977,7 @@ function startShooter(){
  river.reset();river.frame(0);
  for(let i=0;i<6;i++){
  const b=document.createElement('button');b.className='bill';b.disabled=true;
- b.onpointerdown=e=>{if(e.button===0){e.preventDefault();fireAt(i)}};
+ b.onpointerdown=e=>{if(e.button===0){e.preventDefault();fireAt(i,e)}};
  b.onclick=e=>{if(e.detail===0)fireAt(i)};
  $('signs').append(b);hunt.spots.push(b)
  }
@@ -2007,18 +2010,74 @@ function holdHunt(){
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&studioMode===1&&hunt.status==='live')holdHunt()
 });
-function fireAt(slot){
+// Draw in the local coordinates of the tilted placard, even during its entry.
+const punctureTime=.28;
+function puncture(b,e){
+ const w=b.clientWidth,h=b.clientHeight;
+ let x=w/2,y=h/2;
+ if(e){
+  const r=b.getBoundingClientRect(),matrix=getComputedStyle(b).transform;
+  const undo=matrix==='none'?new DOMMatrix():new DOMMatrix(matrix).inverse();
+  const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+  x=clamp(x+undo.a*dx+undo.c*dy,0,w);
+  y=clamp(y+undo.b*dx+undo.d*dy,0,h)
+ }
+ const sheet=document.createElement('canvas');
+ sheet.width=Math.ceil(220*w/h);sheet.height=220;
+ sheet.setAttribute('aria-hidden','true');b.append(sheet);
+ const c=sheet.getContext('2d'),{path,local,dot}=brush(c);
+ const spin=Math.random()*.95,side=x<w/2?1:-1;
+ // Three overlapping inks leave a torn paper lip and a deep black centre.
+ return elapsed=>{
+  const u=slow?1:clamp(elapsed/punctureTime,0,1);
+  const kick=Math.sin(u*12)*(1-u)**3;
+  b.style.setProperty('--kick',(side*1.6*kick)+'% '+(-7*kick)+'%');
+  c.clearRect(0,0,sheet.width,sheet.height);
+  c.save();c.translate(x/w*sheet.width,y/h*sheet.height);c.scale(2.2,2.2);
+  c.rotate(spin);c.lineJoin='round';
+  for(let j=0;j<6;j++)local(0,0,[1,.65,.82,1.15,.84,.64][j],()=>{
+   const tear='M-5 -9L-8 -32L-2 -29L-8 -60L4 -24L-3 -26L6 -11Z';
+   path(tear,ink,paper,3.8);path(tear,ink)
+  },j*1.047);
+  burst(c,0,0,27,11,paper,.15);
+  burst(c,0,0,24,11,ink,.15);
+  path('M-16 -5L-9 -16L-3 -11L9 -16L18 -4L13 12L4 9L-6 15L-15 9Z',paper);
+  path('M-15 -1L-7 -12L5 -12L14 -6L13 5L4 12L-9 10Z',ink);
+  path('M-11 0L-5 -10L6 -9L-3 -5Z',red);
+  if(u<.36)burst(c,0,0,44*(1-u/.36),10,red,-.14);
+  if(u<.19)dot(0,0,12*(1-u/.19),paper);
+  if(u<1)for(let j=0;j<9;j++){
+   const a=j*2.4,r=22+(60+j%3*17)*u;
+   local(r*Math.cos(a),r*Math.sin(a)+26*u*u,1-u*u,()=>{
+    path('M-7 -3L5 -2L-2 5Z',j%3===0?red:paper,ink,1.6)
+   },a+u*5)
+  }
+  c.restore()
+ }
+}
+function fireAt(slot,e){
  const h=hunt,t=h.targets.find(t=>t.slot===slot);
  if(!t||t.dead||h.status!=='live')return;
- const b=h.spots[slot],ok=t.id<splitID;river.hit(b,t.id,ok);
- t.dead=true;t.until=h.time+.38;h.score+=ok?100:-100;b.disabled=true;
- if(ok){h.correct++;h.chain++;h.peak=Math.max(h.peak,h.chain);fx([390+Math.min(h.chain,8)*46,735],.065,'triangle');
+ const b=h.spots[slot],ok=t.id<splitID;
+ audioOn();river.shot();
+ t.dead=true;t.age=0;t.paint=puncture(b,e);h.score+=ok?100:-100;
+ b.disabled=true;b.className='bill pierced';t.paint(0);
+ if(ok){h.correct++;h.chain++;h.peak=Math.max(h.peak,h.chain);
  if(h.chain===4)quip('Dobře. Mám ještě tučnější verzi.');
  if(h.correct===10)quip('Zbývá mi už jen WordArt.')}
- else{h.chain=0;h.wrong++;quip('Díky! '+signs[t.id]+' jsem chtěl vyhodit taky.');fx([196,103],.13,'triangle')}
- b.className='bill hit'+(ok?'':' penalty');
- b.innerHTML='<strong>'+(ok?'+100':'−100')+'</strong>';
+ else{h.chain=0;h.wrong++;quip('Díky! '+signs[t.id]+' jsem chtěl vyhodit taky.')}
+ t.chain=h.chain;
  tally(h.score+' b. · '+Math.ceil(h.secs-h.time)+' s')
+}
+function breakSign(b,t){
+ const ok=t.id<splitID;
+ b.style.removeProperty('--kick');
+ river.hit(b,t.id,ok);
+ if(ok)fx([390+Math.min(t.chain,8)*46,735],.065,'triangle');
+ else fx([196,103],.13,'triangle');
+ t.paint=null;
+ b.className='bill hit'+(ok?'':' penalty');
+ b.innerHTML='<strong>'+(ok?'+100':'−100')+'</strong>'
 }
 function shootFrame(dt){
  const h=hunt;if(h.status!=='live')return;
@@ -2026,11 +2085,19 @@ function shootFrame(dt){
  setMeter(1-h.time/h.secs);
  tally(h.score+' b. · '+Math.ceil(h.secs-h.time)+' s');
  for(const t of h.targets){
- if(t.until>h.time)continue;
- const b=h.spots[t.slot];b.className='bill';b.disabled=true;
- if(!t.dead&&t.id<splitID)h.chain=0
+ const b=h.spots[t.slot];
+ if(t.dead){
+  t.age+=dt;
+  if(t.age<punctureTime){if(!slow)t.paint(t.age);continue}
+  if(t.paint)breakSign(b,t);
+  if(t.age<punctureTime+.38)continue
+ }else{
+  if(t.until>h.time)continue;
+  if(t.id<splitID)h.chain=0
  }
- h.targets=h.targets.filter(t=>t.until>h.time);
+ t.gone=true;b.className='bill';b.disabled=true
+ }
+ h.targets=h.targets.filter(t=>!t.gone);
  const wave=h.time>=24.5?2:h.time>=11.9?1:0;
  if(wave!==h.wave)showNames(wave);
  if(h.step<h.queue.length&&h.time>=h.queue[h.step].at)$('wanted7').classList.remove('flash7');
@@ -2043,7 +2110,7 @@ function shootFrame(dt){
  b.innerHTML='<div>'+sample(t.id)+'</div><small>'+(t.slot+1)+'</small><i></i>';
  b.className='bill up';b.disabled=false;h.targets.push(t)
  }
- if(h.time<h.secs||river.pending())return;
+ if(h.time<h.secs||h.targets.length||river.pending())return;
  h.status='over';
  const msg=h.score+' b. · zásahy '+h.correct+'/15 · omyly '+h.wrong;
  if(h.score>=500)return restored('shoot',h.score,msg,'Ale teď je přece vidět most!');
