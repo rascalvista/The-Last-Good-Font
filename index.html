@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9</title>
+<title>The Last Good Font — Narozeninová edice 0.9.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -53,7 +53,7 @@ h1 em{font-style:normal;color:var(--a)}
 #face{width:clamp(57px,7vw,95px);aspect-ratio:1;position:relative;overflow:hidden;flex:none}
 #face img{display:block;width:100%;height:auto}
 #cameo{padding:0 16px 0 2px;gap:4px}
-#gift{max-width:770px;margin:auto}#post{border:2px solid}#gift .actions{margin-top:16px}
+#gift{max-width:770px;margin:auto}#gift .actions{margin-top:16px}
 dialog{background:var(--p);color:var(--k);border:2px solid;max-width:min(92vw,400px);padding:24px}
 dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 @media(max-width:850px){
@@ -529,7 +529,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #game[data-play="4"] #press[data-kind="3"]{cursor:grab}
 #game[data-play="4"] #press[data-kind="3"]:active{cursor:grabbing}
 #duel{margin:12px auto 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px;display:block}
-#gift{max-width:min(920px,max(590px,calc((100svh - 190px) * 1.27)))}
+#gift{max-width:min(900px,max(490px,calc((100svh - 190px) * 1.2)))}
 #post{cursor:pointer;touch-action:manipulation}
 #gift .actions{flex-wrap:wrap}
 #gift .btn{padding-inline:13px}
@@ -597,7 +597,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="bottom"><p id="tip" aria-live="polite"></p><div class="actions" id="buttons"></div></div>
 <div id="rival" class="bot"><canvas width="160" height="160" aria-hidden="true"></canvas><div><small>Designator 3000</small><span id="line"></span></div><button id="again" class="plain">↻ Znovu</button></div>
 </section>
-<section id="gift" hidden><canvas id="post" width="2400" height="1880" aria-label="Svět potřebuje víc lidí s dobrým vkusem. A já jsem rád, že jednoho takového mám za kamaráda. Všechno nejlepší, Tome."></canvas>
+<section id="gift" hidden><canvas id="post" width="2700" height="2250" aria-label="Tome, všechno nejlepší! Svět potřebuje víc lidí s dobrým vkusem. A já jsem rád, že jednoho takového mám za kamaráda. Adam"></canvas>
 <div class="actions"><button class="btn alt" id="replay">Nová hra</button><button id="againBeer">Ještě si ťuknout</button><a class="btn" id="save" download="Pro-Tomase.png">Uložit přání</a></div></section>
 <dialog id="confirm"><b>Rozehrát celé přání znovu?</b><p>Všechna čtyři místa znovu obsadí DESIGNATOR. Uložený obrázek ti zůstane.</p><form method="dialog" class="actions"><button class="btn alt">Zrušit</button><button class="btn" id="clear">Začít znovu</button></form></dialog>
 </main><script>
@@ -665,7 +665,7 @@ function brush(c){
  }
  return {path,box,line,dot,oval,local}
 }
-function skyline(c,mode){
+function skyline(c,mode,t=null){
  const {path,box,line,dot,oval,local}=brush(c);
  c.lineJoin='round';c.lineCap='butt';
  box(0,0,1000,620,paper);
@@ -801,7 +801,7 @@ function skyline(c,mode){
  if(pano){
   trees(1000,370,-1);cityBlocks(760,375,.87);
   wing(354,371,1.05);cityBlocks(279,371,.68);
-  local(153,367,.795,palace);
+  if(t===null)local(153,367,.795,palace);else local(174,328,.829,palace);
   for(let x of [560,713]){
    const y=x===560?162:172;
    line(x-19,y,x+12,237,ink,3);line(x+22,y,x-13,237,ink,3)
@@ -820,7 +820,14 @@ function skyline(c,mode){
  }
  // Quay, continuous tied arch and two fans of hangers.
  box(0,365,1000,255,ink);
- const x0=pano?106:57,x1=pano?946:940,deck=470,rise=pano?145:143;
+ const strolling=pano&&t!==null;
+ if(strolling){
+  box(0,331,377,57,paper);
+  path('M0 330 H378 L401 348 V390 H0',null,ink,4);
+  for(let n=0;n<8;n++)box(n*47+8,346+(n%2)*30,21,2.1,ink);
+  promenade(c,t)
+ }
+ const x0=strolling?141:pano?106:57,x1=pano?946:940,deck=470,rise=strolling?134:pano?145:143;
  const arch=t=>deck-rise*4*t*(1-t),u=t=>x0+(x1-x0)*t;
  let shape=new Path2D();shape.moveTo(x0,deck);shape.quadraticCurveTo((x0+x1)/2,deck-2*rise,x1,deck);
  path(shape,ink,ink,22);
@@ -1008,33 +1015,167 @@ let taps=0,lastTap=-Infinity,blink=0,sceneTime=0,speech=0,annoyance=0,speechUnti
 const annoyed=["¿Qué coño quieres?","¡Joder, tío! Co zase?","¡Madre mía! Nech mě chvíli bejt.","¡Coño! Ty nemáš nic na práci?","¡Déjame en paz! Už mě fakt neser.","¡A tomar por culo! Já mám narozeniny, vole."];
 function annoy(){const now=performance.now();if(now-lastTap>12000){taps=0;annoyance=0}lastTap=now;if(++taps>=4){taps=0;annoyance=Math.min(annoyed.length,annoyance+1);speechUntil=now+3000;speech=4.05;fx([310,180],.09);dirty=true;return true}return false}
 function bubble(c,x,y,width,height,p,k,size){if(performance.now()>=speechUntil||!annoyance)return;c.save();const msg=annoyed[annoyance-1];c.font='bold '+size+'px sans-serif';while(c.measureText(msg).width+size>width-20&&size>10){size--;c.font='bold '+size+'px sans-serif'}const w=c.measureText(msg).width+size,h=size*1.8,bx=Math.max(5,Math.min(width-w-5,x-w/2)),by=Math.max(5,y-h-9),tip=Math.max(bx+9,Math.min(bx+w-9,x));c.fillStyle=p;c.strokeStyle=k;c.lineWidth=size/8;c.lineJoin='round';c.beginPath();c.moveTo(bx,by);c.lineTo(bx+w,by);c.lineTo(bx+w,by+h);c.lineTo(tip+6,by+h);c.lineTo(tip,by+h+9);c.lineTo(tip-6,by+h);c.lineTo(bx,by+h);c.closePath();c.fill();c.stroke();c.fillStyle=k;c.textAlign='center';c.textBaseline='middle';c.fillText(msg,bx+w/2,by+h/2);c.restore()}
-function resting(c){
- const [, ,p,k,a]=cities[0];
- c.save();c.translate(350,217);c.scale(.67,.67);
- const shape=(d,f=k)=>{const s=new Path2D(d);c.fillStyle=f;c.fill(s);c.strokeStyle=p;c.lineWidth=2;c.stroke(s)};
- shape('M-16 -5 L21 -4 L35 6 L35 27 L45 31 Q47 36 29 35 L22 13 L10 12 L13 32 L20 37 Q21 41 2 40 L-6 14 Q-26 8 -16 -5Z');
- shape('M-19 0 Q-20 -30 -13 -40 L-3 -46 L9 -44 Q22 -42 24 -14 L13 -8 L15 -1Z');
- for(let i=-12;i<=10;i+=7){c.beginPath();c.moveTo(i+3,-36);c.lineTo(i,-5);c.lineWidth=3.5;c.stroke()}
- shape('M-9 -43 Q-23 -43 -23 -25 L-28 -4 Q-39 3 -24 3 L-12 -21Z');
- shape('M15 -38 L28 -18 L38 -7 L34 -1 L17 -11 L8 -26Z');
- shape('M-12 -45 L-15 -62 Q-20 -68 -5 -74 L-4 -79 L4 -76 L14 -78 L23 -68 L18 -60 L23 -53 L20 -50 Q21 -36 10 -36 L0 -41Z');
- c.fillStyle=a;c.beginPath();c.arc(10,-53,2.4,0,tau);c.fill();
- const angry=speech>0&&performance.now()<speechUntil+1000;
- c.strokeStyle=p;c.lineWidth=2.2;c.lineCap='round';c.beginPath();if(angry){c.moveTo(6,-59);c.lineTo(15,-55);c.moveTo(9,-43);c.quadraticCurveTo(14,annoyance>=4?-51:-48,19,-44)}else{c.moveTo(9,-47);c.quadraticCurveTo(14,-40,19,-46)}c.stroke();c.restore()
+// The same figure appears in the puzzle and in the four restored districts.
+// Arm joints are relative to the shirt. The handheld prop follows the wrist.
+function victoryArm(c,near,arm,p,k,a,skin){
+ const {path,local,dot}=brush(c),[ex,ey,hx,hy]=arm;
+ const sx=near?16:-16,sy=near?-74:-75;
+ const bend=new Path2D();bend.moveTo(sx,sy);bend.lineTo(ex,ey);bend.lineTo(hx,hy);
+ path(bend,null,p,17);path(bend,null,k,12.6);path(bend,null,skin,7.3);
+ local(sx,sy,1,()=>{
+  const sleeve='M-6 -3 Q-1 -8 6 -2 L9 13 H-9 Z';
+  path(sleeve,p,p,6);path(sleeve,p,k,2.7);
+  path('M-1 -2L1 9',null,a,4);path('M-7 10H7',null,k,2);
+ },Math.atan2(sx-ex,ey-sy));
+ local(hx,hy,1,()=>{
+  if(arm[4]==='fist'){
+   const fist='M-7 2L-7 -6L-3 -9H5L8 -6V2L4 6H-3Z';
+   path(fist,p,p,6);path(fist,skin,k,2.7);
+   path(near?'M-6 -2H0L-1 1':'M6 -2H0L1 1',null,k,1.8);
+  }else dot(0,0,5.7,skin,k,2.5)
+ },near?.24:-.24)
 }
+
+function resting(c,t=0){
+ const pose=crossing(0,0,0);
+ pose.city=0;pose.seated=true;pose.t=t;pose.nod=.025*Math.sin(t*1.7);
+ pose.arms=[[-28,-57,-40,-49],[29,-57,39,-42]];
+ brush(c).oval(338,222,21,3,cities[0][3]);
+ drawTomas(c,338,250,-1,pose,.66)
+}
+
+// Two walking cycles, offset so the dog can stop to sniff and then take
+// the lead again. Both stop before reversing at each end of the promenade.
+function promenade(c,t){
+ const {path,dot,oval,local}=brush(c);
+ const lap=6.4;
+ function walk(elapsed,steps,x0,x1,travel){
+  const half=Math.floor(elapsed/lap),direction=half%2?-1:1;
+  const u=(elapsed%lap)/travel;
+  const pose=stepsAt(u,steps);
+  const x=x0+(x1-x0)*(direction===1?pose.along:1-pose.along);
+  for(const foot of pose.feet){
+   foot.x=-(x1-x0)*(foot.at-pose.along);
+   foot.y=0
+  }
+  return {x,dir:direction,u,pose}
+ }
+ const man=walk(t+1.1,7,43,265,5.64);
+ const dog=walk(t+3.16,15,51,280,5.17);
+ const y=363;
+ const pose=man.pose;
+ pose.city=1;
+ pose.arms=[[-26,-57,-38,-53+pose.swing*3],null];
+ const hx=man.x+man.dir*(38+pose.rise),hy=y-52+pose.swing*3-pose.rise*3.1;
+ const sniff=Math.sin(Math.PI*clamp((dog.u-1)*5.17/1.23,0,1));
+ const angle=.12+1.06*sniff+.045*Math.sin(t*5);
+ const bounce=dog.pose.rise*1.8;
+ const cx=dog.x+dog.dir*(15+2*Math.cos(angle)-3*Math.sin(angle)),cy=y-23-bounce+2*Math.sin(angle)+3*Math.cos(angle);
+ oval(man.x-4,y+2,37,3.8,ink);oval(dog.x,y+9,36,3.2,ink);
+ const leash=new Path2D();leash.moveTo(hx+Math.sign(cx-hx)*4,hy+3);
+ leash.quadraticCurveTo((cx+hx)/2,cy+20-Math.abs(cx-hx)*.26,cx,cy);
+ drawTomas(c,man.x,y,-man.dir,pose,1);
+ c.save();c.translate(dog.x,y+8);c.scale(dog.dir,1);c.lineJoin='round';c.lineCap='round';
+
+ function paw(x,side,j){
+  const foot=dog.pose.feet[j],dx=foot.x,dy=side*2-foot.lift*5;
+  const limb=new Path2D();limb.moveTo(x,-19-bounce);limb.lineTo(x+dx*.5+(x<0?-3:2),-10-bounce);limb.lineTo(x+dx,dy);limb.lineTo(x+dx+3,dy);
+  path(limb,null,paper,10);path(limb,null,ink,6)
+ }
+ paw(-13,-1,0);paw(13,-1,1);
+ local(-18,-28-bounce,1,()=>{
+  const tail='M2 5 Q-17 1 -12 -16 Q-9 -5 5 -4Z';
+  path(tail,ink,paper,5);path(tail,ink,ink,2)
+ },.26*Math.sin(t*12));
+ paw(-15,1,1);paw(12,1,0);
+ local(0,-bounce,1,()=>{
+  const body='M-22 -22Q-24 -35 -10 -32L8 -31L15 -40L24 -32Q22 -7 2 -14H-13Q-22 -11 -22 -22Z';
+  path(body,paper,ink,3);path('M-21 -23Q-21 -33 -11 -32H-5Q-4 -21 -13 -18L-21 -19Z');
+  dot(1,-26,3.1);
+  local(15,-31,1,()=>{
+   const head='M-6 -6Q-6 -19 6 -19Q15 -19 17 -10L28 -9Q28 1 16 2L3 3Z';
+   path(head,paper,paper,6);path(head,paper,ink,3);
+   local(0,-14,1,()=>path('M4 0Q-1 -6 -6 -1Q-16 12 -8 15Q-2 19 4 0Z',ink,ink,2),dog.pose.swing*.31);
+   dot(11,-11,2.3);dot(27,-9,3.3);
+   path('M15 1Q16 10 20 7L22 1Z',red);
+   path('M-4 -2L8 3L6 8L-6 3Z',red,ink,1.6)
+  },angle)
+ });
+ c.restore();
+ // The lead passes on the viewer's side of the dog's coat.
+ path(leash,null,paper,5);path(leash,null,red,3);
+ dot(cx,cy,2.4,red)
+}
+
+function snack(c,t){
+ const {path,dot,oval,local}=brush(c),[,,p,k,a]=cities[2];
+ const u=t%5.8;
+ const bite=smooth9((u-.34)/.75)-smooth9((u-1.6)/.82);
+ const crumbs=smooth9((u-1.4)/.87);
+ const pose=crossing(0,0,0);
+ pose.city=2;pose.enjoy=u>1.16&&u<1.92;pose.nod=-.105*bite+.035*Math.sin(u*14)*Math.sin(crumbs*Math.PI);
+ pose.arms=[[-30,-53,-47+9*bite,-59-24*bite],[28,-56,17,-47]];
+ const [, ,hx,hy]=pose.arms[0];
+ local(364,314,.91,()=>{
+  oval(0,3,33,4,k);
+  drawTomas(c,0,0,1,pose,1);
+  local(hx,hy-8,1,()=>{
+   // Five flaky sections, pointed tips and a small bite at the inside edge.
+   const bitten=u>1.45&&u<5.24;
+   const pastry='M-24 7 Q-26 -2 -19 -8 Q-16 -15 -9 -12 Q-3 -19 6 -14 Q14 -15 17 -9 '+(bitten?'L14 -6L16 -2L13 1 ':'Q25 -6 24 6 Q17 1 12 1 ')+'Q8 5 5 4 Q-2 8 -8 4 Q-14 3 -15 0 Q-21 2 -24 7Z';
+   path(pastry,p,p,6);path(pastry,a,k,2.8);
+   path('M-18 -8Q-15 -5 -15 0 M-9 -12L-7 4 M7 -13L5 4 M16 -9L12 1',null,k,2.1);
+   path('M-4 -10L1 -11',null,p,2.4);
+
+  },-.09-.30*bite);
+  dot(hx,hy,4.7,p,k,2.2);
+  if(crumbs>0&&crumbs<1)for(let j=0;j<4;j++){
+   const h=clamp(crumbs*1.35-j*.11,0,1);
+   if(h>0&&h<1)dot(-23-(5+j*3)*h,-88+Math.sin(j)*4+h*h*42,1.8,a,k,1)
+  }
+ })
+}
+function celebrate(c,t){
+ const {path,oval,local}=brush(c),[,,k,p,a]=cities[3];
+ const u=t%4.6;
+ const pose=crossing(0,0,0);
+ // One full lift on arrival, then just a little fist pump.
+ const raise=smooth9((t-.05)/.64),pulse=1-Math.cos(4*Math.PI*clamp((u-.77)/1.21,0,1));
+ pose.city=3;pose.nod=.17*raise;pose.rise=.72*raise+.44*pulse;
+ pose.feet[0].x=-9;pose.feet[1].x=10;
+ pose.arms=[-1,1].map(s=>{
+  const angle=1.08+1.55*raise+.035*pulse;
+  return [s*(16+34*Math.sin(angle)), -74+34*Math.cos(angle),s*(42+6*raise+.9*pulse),-66-75*raise-2*pulse,'fist']
+ });
+ local(300,334,1,()=>{
+  oval(0,3,29,3,k);
+  drawTomas(c,0,0,1,pose,1);
+  const shine=smooth9((u-.57)/.25)-smooth9((u-1.58)/.51);
+  if(shine>0)for(let s of [-1,1]){
+   c.save();c.scale(s,1);c.globalAlpha=shine;
+   const rays='M60 -160L66 -169M52 -163L54 -175M42 -162L39 -171';
+   path(rays,null,k,7);path(rays,null,a,3.4);c.restore()
+  }
+ })
+}
+
+const finishedAt=[-1.1,-.35,-1.23,-1.1];
+const scenes=['Tom sedí na schodech pod metronomem.','Tom venčí psa před Průmyslovým palácem.','Tom si dává croissant před bazilikou Sagrada Família.','Tom slaví se zdviženými pěstmi před bránou.'];
+function victoryTime(i){return slow?[0,.22,1.12,1.08][i]:sceneTime-finishedAt[i]}
 function liveCity(c,i,t){
  city(c,i,t);
  const {rect,poly}=tools(c,i);
  if(i===2){
   c.save();c.beginPath();c.moveTo(300,170);c.arc(300,170,145,0,tau);c.clip();c.globalAlpha=.22;
-  const x=(t*65)%540-10;poly(cities[2][2],x,0,x+60,0,x-72,350,x-132,350);c.restore()
+  const x=(t*65)%540-10;poly(cities[2][2],x,0,x+60,0,x-72,350,x-132,350);c.restore();snack(c,t)
  }
  if(i===3){
-  for(let n=0;n<6;n++)if((Math.floor(t*.82)+n*3)%8<4)rect(182+n%3*75,236+Math.floor(n/3)*31,12,22,cities[3][2])
+  for(let n=0;n<3;n++)if((Math.floor(t*.82)+n*3)%8<2)rect(264+n*29,178,12,22,cities[3][4]);
+  celebrate(c,t)
  }
 }
 function cityFrame(){
- g.save();g.scale(W/600,H/400);liveCity(g,current,sceneTime);if(current===0)bubble(g,350,164,600,400,cities[0][2],cities[0][3],14);g.restore()
+ g.save();g.scale(W/600,H/400);liveCity(g,current,victoryTime(current));if(current===0)bubble(g,338,149,600,400,cities[0][2],cities[0][3],14);g.restore()
 }
 function showLocked(){
  blink=slow?.8:1.04;dirty=true;
@@ -1042,7 +1183,7 @@ function showLocked(){
 }
 
 function city(c,i,t=null){
- if(i===1){c.save();c.scale(.6,400/620);skyline(c,0);if(t!==null)boat(c,t,0);c.restore();return}
+ if(i===1){c.save();c.scale(.6,400/620);skyline(c,0,t);if(t!==null)boat(c,t,0);c.restore();return}
 
  let {p,k,a,poly,dot,rect,line,block,metro}=tools(c,i);
  rect(0,0,600,400,p);dot(300,170,145,a);
@@ -1055,7 +1196,7 @@ function city(c,i,t=null){
  const angle=.52*Math.cos(t*tau/6);
  poly(k,252,203,300,137,348,203,332,203,300,156,268,203);
  c.save();c.translate(300,147);c.rotate(angle);
- line(0,30,0,-118,9,k);dot(0,-118,6,k);dot(0,0,12,k);dot(0,0,5,p);c.restore();resting(c)
+ line(0,30,0,-118,9,k);dot(0,-118,6,k);dot(0,0,12,k);dot(0,0,5,p);c.restore();resting(c,t)
  }
  for(let j of [-1,1])for(let q=0;q<3;q++){let x=300+j*(126+q*18),y=255-q*8;line(x,y,x,y-46,3,k);dot(x,y-48,13,k)}
  }else if(i===1){
@@ -1148,20 +1289,23 @@ function view(section,i){
 function menu(){
  current=-1;won=false;view('home');
  const n=state.done.length;
- $('story').textContent=state.end?'Tomáši, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR ve strojovně tiskne další a další připomínky. Zastav ho, než ti dojde trpělivost.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Tomáši, DESIGNATOR ti polepil přání reklamou. Jsi poslední grafik. Zachraň čtyři místa a získej přání zpátky.';
+ $('story').textContent=state.end?'Tome, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR ve strojovně tiskne další a další připomínky. Zastav ho, než ti dojde trpělivost.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Tome, DESIGNATOR ti polepil přání reklamou. Jsi poslední grafik. Zachraň čtyři místa a získej přání zpátky.';
  $('taunt').textContent='„'+(state.end?'Kritická chyba. Byl detekován vkus.':['Nechal jsi tam strašně moc místa.','Jedna reklama dolů? Mám zálohu.','Co kdybychom nechali obě verze?','Mám ještě jeden malý požadavek.','Můžeš mi ještě zvětšit logo?'][n])+'“';
  $('progress').textContent=n===4?'Všechna místa obnovena':'Vyber místo · '+n+' / 4';
  $('finale').hidden=n!==4;$('finale').textContent=state.end?'Otevřít přání':'Do strojovny →';
  $('duel').hidden=!state.end||n!==4;
  $('tokens').replaceChildren();
  for(let i=0;i<4;i++){let el=document.createElement('b'),ok=state.done.includes(i);el.textContent=ok?letters[i]:'·';el.className=ok?'on':'';$('tokens').append(el);
- let b=$('atlas').children[i];b.lastChild.lastChild.className=ok?'checked':'arrowOut';b.children[1].hidden=ok;b.ariaLabel=cities[i][0]+' – '+gameLabel(i)+(ok?' – obnoveno':'');b.querySelector('small').textContent=gameLabel(i)}
+ let b=$('atlas').children[i];
+ const ctx=b.firstChild.getContext('2d');
+ if(ok)liveCity(ctx,i,victoryTime(i));else city(ctx,i);
+ b.lastChild.lastChild.className=ok?'checked':'arrowOut';b.children[1].hidden=ok;b.ariaLabel=cities[i][0]+' – '+gameLabel(i)+(ok?' – obnoveno. '+scenes[i]:'');b.querySelector('small').textContent=gameLabel(i)}
 }
 function makeAtlas(){
  cities.slice(0,4).forEach(([name,sub,p,k,a],i)=>{
  const btn=document.createElement('button');btn.className='city';btn.style.cssText='--paper:'+p+';--ink:'+k+';--delay:'+(slow?0:.55+i*.24)+'s';
  btn.innerHTML='<canvas width="900" height="600"></canvas><canvas class="stain" width="900" height="600"></canvas><div class="cityLabel"><div>'+name+'<small></small></div><span></span></div>';
- for(let j=0;j<2;j++){let c=btn.children[j].getContext('2d');c.scale(1.5,1.5);if(j)stain(c,i);else city(c,i)}
+ for(let j=0;j<2;j++){let c=btn.children[j].getContext('2d');c.scale(1.5,1.5);if(j)stain(c,i)}
  btn.onclick=()=>openCity(i);$('atlas').append(btn)
  })
 }
@@ -1174,7 +1318,8 @@ function openCity(i){
  canvas.ariaLabel=$('tip').innerText;render()
 }
 function win(){
- if(won)return;won=true;dirty=true;
+ if(won)return;won=true;dirty=true;finishedAt[current]=sceneTime;
+ canvas.ariaLabel=scenes[current];
  if(!state.done.includes(current))state.done.push(current);persist();
  $('tally').textContent='✓ '+letters[current];$('again').hidden=true;
  note(['Výhled je zase zdarma.','Most je volný.','Gaudí má zpátky svá okna.','V Jihlavě je zase tma.'][current],'Získáváš písmeno '+letters[current]+'.');
@@ -1189,8 +1334,8 @@ $('finale').onclick=()=>state.end?gift():boss();
 // Tomáš on Letná. Paths sit in local, left-facing coordinates, origin at the shoes.
 // Each landing is fixed in world space while the body passes the supporting foot.
 const prints=new Map();
-function stepsAt(t){
- const strides=5, phase=clamp(t,0,1)*(strides+1);
+function stepsAt(t,strides=5){
+ const phase=clamp(t,0,1)*(strides+1);
  const body=phase<1?phase*phase/2:phase<strides?phase-.5:strides-(strides+1-phase)**2/2;
  function shoe(offset){
   const n=2*Math.floor((phase-offset)/2)+offset;
@@ -1202,7 +1347,8 @@ function stepsAt(t){
   swing:Math.cos(Math.PI*phase)*Math.min(1,phase,strides+1-phase)}
 }
 function drawTomas(c,x,y,side,pose,scale=1){
- const [, ,p,k,a]=cities[0];
+ const [, ,base,inkColor,a]=cities[pose.city??0];
+ const [p,k]=pose.city===3?[inkColor,base]:[base,inkColor],skin=pose.city==null?a:p;
  const {feet,rise,swing}=pose, wave=pose.wave||0;
  c.save();c.translate(x,y);c.scale(side*scale,scale);c.lineJoin='round';c.lineCap='round';
  function shape(path,fill,edge,width=2){
@@ -1220,8 +1366,13 @@ function drawTomas(c,x,y,side,pose,scale=1){
  function leg(front){
   const near=front?1:-1, foot=feet[+front];
   const hipX=near*7,hipY=waist-1+near*1.6;
-  const heelX=near*7+foot.x,heelY=near*2.7-6+foot.y-11*foot.lift;
-  const kneeX=(hipX+heelX)*.5-2-9*foot.lift,kneeY=(hipY+heelY)*.5-2.6*foot.lift;
+  let heelX=near*7+foot.x,heelY=near*2.7-6+foot.y-11*foot.lift;
+  let kneeX=(hipX+heelX)*.5-2-9*foot.lift,kneeY=(hipY+heelY)*.5-2.6*foot.lift;
+  if(pose.seated){
+   kneeX=front?-20:-43;kneeY=front?-37:-43;
+   const angle=.13+.22*Math.sin(2.6*pose.t+near*1.38);
+   heelX=kneeX-30*Math.sin(angle);heelY=kneeY+30*Math.cos(angle)
+  }
   const path=new Path2D();path.moveTo(hipX,hipY);path.lineTo(kneeX,kneeY);path.lineTo(heelX,heelY-2);
   shape(path,null,p,17);shape(path,null,k,12.6);
   c.save();c.translate(heelX,heelY);c.rotate(-.43*foot.pitch);
@@ -1233,10 +1384,12 @@ function drawTomas(c,x,y,side,pose,scale=1){
  leg(false);leg(true);
  c.save();c.translate(-1*rise,waist+46);
  const arm=(near)=>{
+  const joints=pose.arms?.[+near];
+  if(joints)return victoryArm(c,near,joints,p,k,a,skin);
   c.save();c.translate(near?17:-17,near?-72:-75);
   c.rotate((near?-1:1)*(.18+swing*.70)+(near?-1.98*wave:0));
   const limb='M-5 10 L5 10 L5 23 L3 34 C6 45 -9 45 -8 35 L-5 22Z';
-  cut(limb,a);
+  cut(limb,skin);
   const sleeve='M-6 -4 Q2 -7 6 0 L9 14 H-8Z';
   cut(sleeve,p);shape('M0 -3 L2 10',null,a,4);shape('M-7 11 L8 11',null,k,2.1);
   c.restore()
@@ -1251,7 +1404,7 @@ function drawTomas(c,x,y,side,pose,scale=1){
   shape(stripe,null,a,4.2)
  }
  c.restore();shape(shirt,null,k,2.7);
- ink('M-11 -84 L-6 -70 L9 -85 L8 -95 L-9 -95Z',a);
+ ink('M-11 -84 L-6 -70 L9 -85 L8 -95 L-9 -95Z',skin);
  ink('M-12 -85 L-5 -70 L-15 -76 L-17 -73 L-18 -79Z',p);
  ink('M-5 -70 L9 -86 L14 -78 L6 -78Z',p);
  // Sunglasses hooked into the shirt, with the two lenses hanging vertically.
@@ -1261,20 +1414,21 @@ function drawTomas(c,x,y,side,pose,scale=1){
  c.restore();
  arm(true);
  // Face, beard and swept quiff. The pale edge separates his profile from the towers.
- c.save();c.translate(-2,-83);c.rotate(.016*swing-wave*.075);
- const face='M-20 -37 Q-20 -47 -3 -48 Q21 -48 22 -32 L21 -20 Q19 -14 15 -14 L13 -8 Q6 0 -12 3 Q-24 4 -22 -12 L-22 -17 L-26 -21 L-21 -26 Z';
- cut(face,a);
+ c.save();c.translate(-2,-83);c.rotate(.016*swing-wave*.075+(pose.nod||0));
+ const face='M-20 -37 Q-20 -47 -3 -48 Q21 -48 22 -32 L21 -20 Q19 -14 15 -14 L13 -8 Q6 0 -12 3 Q-23 4 -22 -12 Q-24 -25 -20 -37Z';
+ cut(face,skin);
  const hair='M-20 -35 Q-28 -38 -24 -44 L-21 -43 Q-23 -50 -16 -53 L-14 -49 Q-9 -56 1 -52 Q25 -52 23 -30 L21 -22 L15 -24 L11 -33 L7 -38 Q-7 -35 -20 -35Z';
  shape('M-20 -35 Q-28 -38 -24 -44 L-21 -43 Q-23 -50 -16 -53 L-14 -49 Q-9 -56 1 -52 Q25 -52 23 -30 L21 -22',null,p,6);ink(hair);
  shape('M-17 -49 Q-17 -42 -10 -42 M-8 -50 Q-5 -44 2 -44 M4 -49 Q8 -45 15 -44',null,a,2.3);
  shape('M8 -38 L17 -36 L21 -29 L11 -31Z',k);
  // Short temple, cheek and nose.
- ink('M10 -23 C14 -35 24 -28 20 -20 Q19 -15 13 -15',a);
+ ink('M10 -23 C14 -35 24 -28 20 -20 Q19 -15 13 -15',skin);
  shape('M14 -23 Q17 -27 17 -22',null,k,1.9);
- const angry=speech>0&&performance.now()<speechUntil+1000;
+ const angry=(pose.city==null||pose.city===0&&current===0)&&speech>0&&performance.now()<speechUntil+1000;
  shape(angry?'M-20 -34 L-15 -30 M-10 -30 L-2 -34':'M-20 -31 L-16 -31 M-10 -31 Q-7 -33 -2 -30',null,k,2.9);
- dot(-18,-27,1.7,k);dot(-8,-27,2,k);
- shape('M-16 -27 L-19 -22 L-14 -22',null,k,1.9);
+ if(pose.enjoy)shape('M-20 -26Q-18 -28 -16 -26 M-10 -26Q-7 -29 -4 -26',null,k,1.9);
+ else{dot(-18,-27,1.6,k);dot(-7,-27,2,k)}
+ shape('M-15 -27 Q-17 -24 -17 -22 L-13 -22',null,k,1.9);
  const beard='M-21 -17 Q-15 -22 -8 -19 Q-4 -18 -3 -14 Q6 -13 10 -24 L13 -16 Q14 -6 3 -2 L-10 3 Q-24 7 -22 -10Z';
  ink(beard);
  shape(angry?(annoyance>=4?'M-19 -10 Q-14 -20 -8 -11 L-9 -9 Q-14 -15 -18 -8Z':'M-19 -11 Q-14 -17 -8 -12 L-9 -10 Q-14 -14 -18 -9Z'):'M-19 -15 Q-14 -14 -8 -16 Q-10 -9 -17 -11 Z',p);
@@ -1752,7 +1906,7 @@ function restored(key,score,summary,remark){
  leaveStudio();win();render();
  note(summary,'Získáváš písmeno '+letters[current]+'. Rekord '+high+(current===2?' %.':' b.'));
  quip(remark);
- canvas.ariaLabel=summary;
+ canvas.ariaLabel=summary+' '+scenes[current];
  const back=$('buttons').firstChild;
  let play=document.createElement('button');play.className='btn alt';play.textContent='Ještě jednou';play.onclick=()=>openCity(current);
  back.before(play)
@@ -2863,7 +3017,9 @@ function controls9(b){
   box(x-w/2,z+2,w,6,red)
  }
 }
-// One profile appears on the gauge, in the burst and in the toast.
+// Shared by the patience gauge, the loss animation and the postcard.
+// Both the ink contour and the light cutout follow the same smooth cheek.
+const tomCheek='Q31 -18 31 -6 Q31 7 28 21';
 function tomFace(c,x,y,scale,color,level=0,t=0,pop=0){
  const {path,dot,line,local}=brush(c),angry=level>1;
  c.save();c.translate(x,y);c.scale(scale,scale);c.lineJoin='round';c.lineCap='round';
@@ -2871,7 +3027,7 @@ function tomFace(c,x,y,scale,color,level=0,t=0,pop=0){
  if(level>=3){
   for(let j of [-1,1])local(j*46,-10+4*Math.sin(t*12),1,()=>path('M0 0Q-7 -4 -1 -11T-1 -24M9 4Q4 0 9 -7T10 -17',null,color,3))
  }
- path('M-31 -26Q-11 -45 24 -30L28 -20L28 -9L37 1L30 5L28 21L11 36L-16 29L-28 9Z',paper,ink,3.8);
+ path('M-31 -26Q-11 -45 24 -30'+tomCheek+'L11 36L-16 29L-28 9Z',paper,ink,3.8);
  path('M-26 -21L-10 -25L-12 5L-28 7Z',color);
  if(pop>0){
   for(let j=0;j<7;j++){
@@ -2887,11 +3043,11 @@ function tomFace(c,x,y,scale,color,level=0,t=0,pop=0){
  path('M-16 -1Q-32 -19 -32 0Q-31 9 -20 9',paper,ink,3);
  dot(-25,10,5.2,ink);dot(-25,10,2.1,paper);
  path('M-18 -8L-11 0Q-7 8 1 7Q9 0 16 3Q27 1 30 6L32 19Q32 37 22 40Q6 43 -8 33Q-18 25 -19 6Z',ink,ink,2);
- path(angry?'M3 -18L14 -13M22 -13L26 -16':'M-3 -13Q4 -18 13 -15M21 -14Q25 -16 28 -15',null,ink,3.6);
+ path(angry?'M3 -18L14 -13M22 -13L26 -16':'M-3 -13Q4 -18 13 -15M20 -14Q24 -16 27 -15',null,ink,3.6);
  if(level>=2&&Math.cos(t*14)>.43)line(6,-8,13,-8,ink,3);
  else dot(8,-8,2.9,ink);
- dot(25,-8,2.5,ink);
- path('M16 -9L21 -1L15 0',null,ink,2.4);
+ dot(24,-8,2.5,ink);
+ path('M15 -9Q16 -5 19 -1L14 0',null,ink,2.4);
  path(level===0?'M4 10Q15 14 26 10Q16 25 4 10Z':level===1?'M9 13H25V16H9Z':level===2?'M8 17Q16 5 26 16L25 18Q17 14 8 19Z':'M6 17L11 10L24 11L27 17L22 20L11 19Z',paper);
  if(level>=3)line(10,15,25,15,ink,1.7);
  c.restore()
@@ -3126,7 +3282,7 @@ function friends9(c,tom,reach){
  });
  local(0,tom?-268:-278,1.29,()=>{
   if(tom){
-   path('M-34 2Q-44 -46 -20 -46L8 -48Q33 -50 35 -39Q42 -24 30 -23L29 -10L36 1L32 13Q35 40 19 41Q-8 43 -21 19L-29 11Z',paper,paper,10);
+   path('M-34 2Q-44 -46 -20 -46L8 -48Q33 -50 35 -39Q39 -30 29 -24'+tomCheek+'Q32 40 19 41Q-8 43 -21 19L-29 11Z',paper,paper,10);
    tomFace(c,0,0,1,amber)
   }
   else adamFace(c)
@@ -3134,15 +3290,47 @@ function friends9(c,tom,reach){
  c.restore()
 }
 function sign9(c,fraction){
- const {path}=brush(c);c.save();c.translate(905,803);c.rotate(-.08);c.lineCap='round';c.lineJoin='round';
+ const {path}=brush(c);c.save();c.translate(701,672);c.scale(.49,.49);c.rotate(-.08);c.lineCap='round';c.lineJoin='round';
  c.beginPath();c.rect(-8,-33,260*fraction,140);c.clip();
  path('M2 63 Q34 5 61 2 Q59 14 43 63 M9 42 L71 32 M87 34 C74 16 53 60 66 58 Q83 56 106 3 Q89 34 86 55 Q86 63 107 42 C114 31 130 23 129 36 C123 22 98 57 112 57 Q120 56 132 34 Q122 62 136 54 L153 32 L145 57 C180 11 173 35 165 56 C193 22 194 24 187 45 C181 63 209 46 221 39 M20 82 Q127 65 235 74',null,ink,5.6);
  c.restore()
 }
+function letter91(c,str,x,baseline,w,sz,weight,col=ink){
+ c.save();c.font='900 '+sz+'px Arial, sans-serif';c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='miter';c.miterLimit=3;
+ if('letterSpacing' in c)c.letterSpacing=(sz*.025)+'px';
+ const plain=sz>80?str.normalize('NFD').replace(/[\u0300-\u036f]/g,''):str;
+ const m=c.measureText(plain);
+ c.translate(x,baseline);c.scale(w/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight+weight),1);
+ c.fillStyle=c.strokeStyle=col;c.lineWidth=weight;
+ const x0=m.actualBoundingBoxLeft+weight*.5;
+ c.strokeText(plain,x0,0);c.fillText(plain,x0,0);
+ if(sz>80){
+  const cap=c.measureText('H').actualBoundingBoxAscent+weight/2,base=-cap-4.1,top=base-sz*.141;
+  for(let i=0;i<str.length;i++){
+   if(plain[i]===str[i])continue;
+   const ch=plain[i],a=x0+m.width-c.measureText(plain.slice(i)).width+(c.measureText(ch).width-('letterSpacing' in c?sz*.025:0))/2;
+   let d;
+   if(str[i]==='Š')d=[[-.184,top],[-.074,top],[0,top+sz*.071],[.074,top],[.184,top],[.068,base],[-.068,base]];
+   else d=[[-.105,base],[-.012,top],[.145,top],[.001,base]];
+   c.beginPath();for(const [dx,dy] of d)c.lineTo(a+sz*dx,dy);c.closePath();c.fill();
+  }
+ }
+ c.restore();
+}
 function drawToast9(c,rays,reach,autograph){
- const {line,box,oval,local,dot}=brush(c);
- c.save();c.setTransform(2,0,0,2,0,0);
- c.drawImage(toast9.street,0,0,1200,940);
+ const {line,box,oval,local,dot}=brush(c),s=c.canvas.width/900;
+ c.save();c.setTransform(s,0,0,s,0,0);
+ box(0,0,900,750,paper);
+ letter91(c,'TOME,',35,107,354,99,6.4);
+ letter91(c,'VŠECHNO NEJLEPŠÍ!',35,198,830,84,5.35);
+ c.save();c.translate(716,71);c.rotate(-.11);burst(c,0,0,58,19,amber);
+ letter91(c,'V K U S',-40,0,80,23,1.15,ink);
+ letter91(c,'100 %',-25,21,50,16,.65,ink);
+ c.restore();
+ const x=35,y=240,w=830,h=387;
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.translate(x,y);
+ c.scale(w/1200,w/1200);c.translate(0,-22);
+ c.drawImage(toast9.street,0,0,1200,610);
  c.save();c.translate(600,556);c.scale(1.115,1.115);c.translate(-600,-556);
  oval(591,553,242,14,ink);
  barrel9(c);friends9(c,false,reach);friends9(c,true,reach);
@@ -3151,12 +3339,13 @@ function drawToast9(c,rays,reach,autograph){
   for(let i=-1;i<=1;i++)local(600,292,1,()=>{line(0,-6,0,-29,paper,12);line(0,-6,0,-29,ink,6)},.67*i);
   c.restore()
  }
- c.restore();box(0,610,1200,330,paper);box(0,608,1200,4,ink);
- c.textAlign='left';c.textBaseline='middle';c.fillStyle=ink;c.font='500 43px Arial, sans-serif';c.letterSpacing='-1.1px';
- c.fillText('Svět potřebuje víc lidí s dobrým vkusem.',49,685,1102);
- c.fillText('A já jsem rád, že jednoho takového mám za kamaráda.',49,739,1102);
- c.letterSpacing='-3px';c.font='900 72px Arial, sans-serif';c.fillText('Všechno nejlepší, Tome.',47,846,807);
+ c.restore();c.restore();
+ c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(x,y,w,h);
+ letter91(c,'Svět potřebuje víc lidí s dobrým vkusem.',35,671,502,29,1.15);
+ letter91(c,'A já jsem rád, že jednoho takového mám za kamaráda.',35,714,650,29,1.15);
  if(autograph>0)sign9(c,autograph);
+ dot(849,703,16,amber);
+ c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(1,1,898,748);
  c.restore()
 }
 function clink9(){
@@ -3170,10 +3359,10 @@ function clink9(){
  }
 }
 function gift(fromDuel=false){
- current=-2;view('gift',1);
+ current=-2;view('gift');
  document.documentElement.style.setProperty('--a',amber);
  const art=$('post'),street=document.createElement('canvas');
- street.width=art.width;street.height=art.height;
+ street.width=2400;street.height=1220;
  const ground=street.getContext('2d');ground.scale(2,2);facade9(ground);
  toast9={c:art.getContext('2d'),street,t:0,ink:false,ring:false,drawn:-1};
  drawToast9(toast9.c,1,1,1);
@@ -3224,7 +3413,7 @@ function input(x,y){
 }
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
- if(won){if(current===0){const [x,y]=point(e);if(x/W*600>=320&&x/W*600<=385&&y/H*400>=160&&y/H*400<=250){annoy();dirty=true}}return}
+ if(won){if(current===0){const [x,y]=point(e);if(x/W*600>=301&&x/W*600<=388&&y/H*400>=145&&y/H*400<=250){annoy();dirty=true}}return}
  if(current===1){drag=true;canvas.setPointerCapture(e.pointerId)}
  input(...point(e))
 };
@@ -3256,7 +3445,7 @@ function frame(t){
  const redraw=!slow&&!document.hidden&&t-painted>49;
  if(redraw&&(current===-1||won)){
   painted=t;
-  if(current===-1)for(let i of state.done)if(i>=0&&i<4)liveCity($('atlas').children[i].firstChild.getContext('2d'),i,sceneTime)
+  if(current===-1)for(let i of state.done)if(i>=0&&i<4)liveCity($('atlas').children[i].firstChild.getContext('2d'),i,victoryTime(i))
  }
  if(current===-2&&!document.hidden)toastFrame(dt);
  if(studioMode){if(!document.hidden)studioFrame(dt)}
