@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.6</title>
+<title>The Last Good Font — Narozeninová edice 0.9.7</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -868,14 +868,11 @@ function boat(c,t,mode){
 }
 
 const river=(()=>{
- let bus,noise,now=0,letters=[],drops=[],flashes=[],g;
+ let bus,now=0,letters=[],drops=[],flashes=[],g;
  function soundRig(ctx){
  bus=ctx.createDynamicsCompressor();
  bus.threshold.value=-14;bus.knee.value=9;bus.ratio.value=5;bus.attack.value=.003;bus.release.value=.13;
  bus.connect(ctx.destination);
- noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.5),ctx.sampleRate);
- const data=noise.getChannelData(0);
- for(let i=0;i<data.length;i++)data[i]=2*Math.random()-1
 }
 function gate(t,level,length,attack=.005){
  const a=audio.createGain();a.gain.setValueAtTime(.00001,t);
@@ -888,40 +885,19 @@ function synth(t,f,to,level,length,form='sine'){
  osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(to,t+length*.68);
  osc.connect(gate(t,level,length));osc.start(t);osc.stop(t+length+.01)
 }
-function hiss(t,f,to,level,length,attack=.009){
- const src=audio.createBufferSource(),filter=audio.createBiquadFilter();src.buffer=noise;
- filter.type='bandpass';filter.frequency.setValueAtTime(f,t);filter.frequency.exponentialRampToValueAtTime(to,t+length);
- filter.Q.value=.8;src.connect(filter);filter.connect(gate(t,level,length,attack));src.start(t,Math.random()*.05);src.stop(t+length)
-}
-const at=()=>audio.currentTime;
-function shot(){
- if(!audio||!sound)return;
- if(!bus||bus.context!==audio)soundRig(audio);
- // Gallery pistol: fast crack, short low punch and a metallic spring.
- const t=at(),v=.96+Math.random()*.08;
- hiss(t,6100*v,900,.76,.105,.001);
- hiss(t+.003,1650*v,180,.92,.235,.002);
- synth(t,248*v,46,.49,.19,'triangle');
- synth(t+.008,121*v,52,.29,.26);
- hiss(t+.055,3800,1500,.22,.11,.001);
- synth(t+.056,1470*v,1040*v,.072,.135);
- synth(t+.058,2210*v,1980*v,.032,.105)
-}
 let lastHeavy=-1,lastBubble=-1;
 function plop(z){
  if(!audio||!sound)return;
  if(!bus||bus.context!==audio)soundRig(audio);
- const t=at(),f=(.86+Math.random()*.31)/z;
+ const t=audio.currentTime,f=(.86+Math.random()*.31)/z;
  if(t-lastHeavy>.31){
   lastHeavy=t;lastBubble=t;
-  hiss(t,1050,250,.55,.31);hiss(t+.028,4500,1300,.18,.36);
-  synth(t,96*f,235*f,.4,.21);
+  synth(t,155*f,345*f,.22,.21);
   synth(t+.042,230*f,540*f,.215,.146);
   synth(t+.116,356*f,822*f,.125,.11);
   synth(t+.199,595*f,1170*f,.068,.07)
  }else if(t-lastBubble>.037){
   lastBubble=t;
-  hiss(t,3800,1000,.13,.14);
   synth(t,435*f,983*f,.107,.116)
  }
 }
@@ -1006,7 +982,6 @@ function drawEffects(){
 
  return {
   reset(){letters=[];drops=[];flashes=[];g=$('backdrop').getContext('2d');g.setTransform(1.6,0,0,1.6,0,0)},
-  shot,
   hit(b,id,good){
    const r=b.getBoundingClientRect(),field=$('range5').getBoundingClientRect();
    const x=(r.x+r.width/2-field.x)*1000/field.width,y=(r.y+r.height/2-field.y)*620/field.height;
@@ -2063,7 +2038,7 @@ function fireAt(slot,e){
  const h=hunt,t=h.targets.find(t=>t.slot===slot);
  if(!t||t.dead||h.status!=='live')return;
  const b=h.spots[slot],ok=t.id<splitID;
- audioOn();river.shot();
+ audioOn();
  t.dead=true;t.age=0;t.paint=puncture(b,e);h.score+=ok?100:-100;
  b.disabled=true;b.className='bill pierced';t.paint(0);
  if(ok){h.correct++;h.chain++;h.peak=Math.max(h.peak,h.chain);
