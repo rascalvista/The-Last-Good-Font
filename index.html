@@ -942,7 +942,10 @@ function react(pool){
  if(!b?.length){b=mixList([...pool]);if(b.at(-1)===pool.last)[b[0],b[b.length-1]]=[b.at(-1),b[0]];bags.set(pool,b)}
  pool.last=b.pop();cameo(pool.last)
 }
-let taps=0,lastTap=-Infinity,blink=0,sceneTime=0,speech=0;
+let taps=0,lastTap=-Infinity,blink=0,sceneTime=0,speech=0,annoyance=0,speechUntil=0;
+const annoyed=['¿Qué coño quieres?','¡Joder, tío!','¡Déjame en paz!','¡No me toques los cojones!','¡Vete a tomar por culo!','Ty se fakt nudíš, viď?'];
+function annoy(){const now=performance.now();if(now-lastTap>12000){taps=0;annoyance=0}lastTap=now;if(++taps>=4){taps=0;annoyance=Math.min(annoyed.length,annoyance+1);speechUntil=now+3000;speech=3;fx([310,180],.09);dirty=true;return true}return false}
+function bubble(c,x,y,width,height,p,k,size){if(performance.now()>=speechUntil||!annoyance)return;c.save();c.font='bold '+size+'px sans-serif';const msg=annoyed[annoyance-1],w=c.measureText(msg).width+size,h=size*1.8,bx=Math.max(5,Math.min(width-w-5,x-w/2)),by=Math.max(5,y-h-9),tip=Math.max(bx+9,Math.min(bx+w-9,x));c.fillStyle=p;c.strokeStyle=k;c.lineWidth=size/8;c.lineJoin='round';c.beginPath();c.moveTo(bx,by);c.lineTo(bx+w,by);c.lineTo(bx+w,by+h);c.lineTo(tip+6,by+h);c.lineTo(tip,by+h+9);c.lineTo(tip-6,by+h);c.lineTo(bx,by+h);c.closePath();c.fill();c.stroke();c.fillStyle=k;c.textAlign='center';c.textBaseline='middle';c.fillText(msg,bx+w/2,by+h/2);c.restore()}
 function resting(c){
  const [, ,p,k,a]=cities[0];
  c.save();c.translate(350,217);c.scale(.67,.67);
@@ -967,7 +970,7 @@ function liveCity(c,i,t){
  }
 }
 function cityFrame(){
- g.save();g.scale(W/600,H/400);liveCity(g,current,sceneTime);g.restore()
+ g.save();g.scale(W/600,H/400);liveCity(g,current,sceneTime);if(current===0)bubble(g,350,164,600,400,cities[0][2],cities[0][3],14);g.restore()
 }
 function showLocked(){
  blink=slow?.8:1.04;dirty=true;
@@ -1237,11 +1240,7 @@ function walkTomas(){
  }
  g.save();g.fillStyle=K;g.beginPath();g.ellipse(x,y+3,23,6,0,0,tau);g.fill();g.restore();
  drawTomas(g,x,y,look,pose,parkScale);
- if(speech>0){
-  g.save();g.font='bold 23px sans-serif';const msg='¿Qué coño quieres?',w=g.measureText(msg).width+28,h=40;
-  const bx=Math.max(8,Math.min(W-w-8,x-w/2)),by=Math.max(8,y-144*parkScale-48),tip=Math.max(bx+12,Math.min(bx+w-12,x));
-  g.fillStyle=P;g.strokeStyle=K;g.lineWidth=3;g.lineJoin='round';g.beginPath();g.moveTo(bx,by);g.lineTo(bx+w,by);g.lineTo(bx+w,by+h);g.lineTo(tip+9,by+h);g.lineTo(tip,by+h+13);g.lineTo(tip-9,by+h);g.lineTo(bx,by+h);g.closePath();g.fill();g.stroke();g.fillStyle=K;g.textAlign='center';g.textBaseline='middle';g.fillText(msg,bx+w/2,by+h/2);g.restore();
- }
+ bubble(g,x,y-144*parkScale,W,H,P,K,23);
 }
 
 // The original route and the 4 x 4 switch maze share one renderer and one hint solver.
@@ -1263,7 +1262,7 @@ function tilt(i){return -1+2*i/(walk.length-1)}
 function startPark(){
  spots=classic?oldSpots:grid;walk=classic?oldWalk:layouts;posters=classic?[3,5,4]:[6,9,11];
  gate=spots.length-1;parkScale=classic?1:.83;
- speech=taps=blink=0;here=bits=lean=turns=former=greeting=0;look=1;walking=fall=clue=null;route=[];swing=1;
+ speech=speechUntil=annoyance=taps=blink=0;lastTap=-Infinity;here=bits=lean=turns=former=greeting=0;look=1;walking=fall=clue=null;route=[];swing=1;
  if(classic){
   [other,action]=buttons(['Poradit tah',suggestPark,true],['Naklonit metronom',()=>change()]);
   levers=[action];
@@ -1364,9 +1363,7 @@ function suggestPark(){
 function parkTap(x,y){
  const [tx,ty]=spots[here];
  if(!walking&&!fall&&Math.abs(tx-x)<44&&y>=ty-144*parkScale&&y<=ty+10){
-  const stamp=performance.now();
-  taps=stamp-lastTap<1700?taps+1:1;lastTap=stamp;
-  if(taps>=4){taps=greeting=0;look=-look;speech=3;fx([310,180],.09);dirty=true;return}
+  if(annoy()){greeting=0;look=-look;return}
   if(!greeting){
    greeting=slow?0:.78;dirty=true;
    quip('Slušné vousy. Můžu na ně dát logo?');fx([392,523],.08)
@@ -2310,7 +2307,8 @@ function input(x,y){
  dirty=true
 }
 canvas.onpointerdown=e=>{
- if(!e.isPrimary||won||e.button!==0)return;
+ if(!e.isPrimary||e.button!==0)return;
+ if(won){if(current===0){const [x,y]=point(e);if(x/W*600>=320&&x/W*600<=385&&y/H*400>=160&&y/H*400<=250){annoy();dirty=true}}return}
  if(current===1){drag=true;canvas.setPointerCapture(e.pointerId)}
  input(...point(e))
 };
@@ -2333,7 +2331,7 @@ document.onkeydown=e=>{
 function render(dt=0){
  if(current<0||studioMode)return;
  if(!won)[park,bridge,rose,windows,finalPlay][current](dt);
- if(won)cityFrame()
+ if(won){speech=Math.max(0,speech-dt);cityFrame()}
 }
 let lastBot=-1,painted=-100;
 function frame(t){
@@ -2345,7 +2343,7 @@ function frame(t){
   if(current===-1)for(let i of state.done)if(i>=0&&i<4)liveCity($('atlas').children[i].firstChild.getContext('2d'),i,sceneTime)
  }
  if(studioMode){if(!document.hidden)studioFrame(dt)}
- else if(current>=0&&(dirty||won&&redraw||!won&&(current===0&&(walking||swing<1||fall||greeting||blink||speech)||current===1||current===2&&spin||current===3&&glow||current===4))){
+ else if(current>=0&&(dirty||won&&(redraw||current===0&&speech>0)||!won&&(current===0&&(walking||swing<1||fall||greeting||blink||speech)||current===1||current===2&&spin||current===3&&glow||current===4))){
  dirty=false;render(dt)
  }
  if(current!==-2&&(lastBot!==current||!slow&&Math.floor(t/65)!==Math.floor((t-dt*1000)/65))){
