@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.8</title>
+<title>The Last Good Font — Narozeninová edice 0.9</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -514,6 +514,68 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #buttons .lever7.locked8[aria-pressed=true]:before{box-shadow:0 -6px 0 -2px var(--k),0 -7px 0 -1px currentColor}
 #cameo{max-width:96%;white-space:normal}
 @media(max-width:600px){#studio .bill .sample{font-size:min(7cqw,calc(37cqw / var(--namew)))}}
+/* Strojovna */
+#game[data-play="4"]{max-width:min(100%,1000px,max(540px,calc((100svh - 246px) * 1.35)))}
+#game[data-play="4"] #rival{display:none}
+#game[data-play="4"] h2{font-size:clamp(28px,5svh,51px);letter-spacing:-.055em}
+#game[data-play="4"] #tally{font-family:monospace;font-size:clamp(16px,2.4vw,25px);letter-spacing:-.06em}
+#game[data-play="4"] #place{color:var(--a)}
+#game[data-play="4"] .bottom{min-height:54px;margin-top:12px}
+#game[data-play="4"] #tip{max-width:62ch;flex:1}
+#game[data-play="4"] .btn{min-width:115px;flex:auto;min-height:46px}
+#game[data-play="4"] .actions{min-width:0;width:auto}
+#game[data-play="4"] #press{outline:none;cursor:pointer;touch-action:none}
+#game[data-play="4"] #press[data-kind="0"]{cursor:crosshair}
+#game[data-play="4"] #press[data-kind="3"]{cursor:grab}
+#game[data-play="4"] #press[data-kind="3"]:active{cursor:grabbing}
+#duel{margin:12px auto 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px;display:block}
+#gift{max-width:min(920px,max(590px,calc((100svh - 190px) * 1.27)))}
+#post{cursor:pointer;touch-action:manipulation}
+#gift .actions{flex-wrap:wrap}
+#gift .btn{padding-inline:13px}
+#gift #againBeer{font-weight:bold;font-size:16px;padding:12px}
+#gift #againBeer:hover{text-decoration:underline}
+#gift.appear{animation:appear9 1s ease-out both}
+@keyframes appear9{from{opacity:0}to{opacity:1}}
+@media(max-width:850px){
+ #game[data-play="4"] .bottom{display:flex;align-items:center;gap:12px}
+ #game[data-play="4"] .btn{min-width:82px;padding-inline:9px}
+ #game[data-play="4"] #tip{font-size:15px}
+ #game[data-play="4"] #tip b{font-size:17px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #game[data-play="4"]{max-width:min(100%,max(300px,calc((100svh - 213px) * .76)))}
+ #game[data-play="4"] h2{font-size:clamp(21px,6.35vw,33px)}
+ #game[data-play="4"] #tally{font-size:15px}
+ #game[data-play="4"] #place{font-size:11px}
+ #game[data-play="4"] #tip{font-size:14px}
+ #game[data-play="4"] #tip b{font-size:15px}
+ #game[data-play="4"] .bottom{align-items:flex-start}
+ #game[data-play="4"] .btn{min-width:68px;font-size:14px}
+ #gift .actions{display:grid;grid-template-columns:1fr 1fr}
+ #gift #againBeer{grid-column:1/-1;grid-row:1}
+ #gift .btn{padding-inline:6px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #game[data-play="4"]{max-width:none;grid-template-columns:min(62vw,calc((100svh - 65px) * 1.35)) 1fr;grid-template-rows:auto auto;align-content:center}
+ #game[data-play="4"] #surface{grid-row:1/3}
+ #game[data-play="4"] #head{align-self:end;flex-wrap:wrap}
+ #game[data-play="4"] h2{font-size:22px}
+ #game[data-play="4"] .bottom{display:grid;align-self:start;margin-top:6px}
+ #game[data-play="4"] #tip,#game[data-play="4"] #tip b{font-size:13px}
+ #game[data-play="4"] .btn{min-height:37px}
+}
+@media(min-height:551px){
+ main:has(#game[data-play="4"]){padding-block:clamp(4px,2svh,22px) 6px}
+ header:has(~ #game[data-play="4"]){margin-bottom:clamp(7px,2svh,18px);padding-bottom:7px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #game[data-play="4"] .bottom{gap:7px;margin-top:6px}
+ #game[data-play="4"] #tip{font-size:13px}
+}
+@media(max-height:570px) and (orientation:portrait){
+ #game[data-play="4"] #place{display:none}
+}
 </style></head>
 <body><main>
 <header><div id="brand"><div class="mark"></div><small>Narozeninová edice</small></div><button id="back" class="back" hidden>← Všechna místa</button>
@@ -523,7 +585,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h1>THE LAST<br>GOOD<br>FONT<em>.</em></h1>
 <p id="story"></p>
 <div class="bot"><canvas width="160" height="160" aria-hidden="true"></canvas><div><small>Designator 3000</small><span id="taunt"></span></div></div>
-<button id="finale" hidden class="btn"></button>
+<button id="finale" hidden class="btn"></button><button id="duel" hidden class="plain">Odveta s Designatorem</button>
 </div>
 <section id="shelf"><div class="meter"><span id="progress" class="mono"></span><div class="tokens" id="tokens"></div></div>
 <div id="atlas"></div><button id="versions" class="plain" aria-pressed="false">Původní hry</button></section>
@@ -535,8 +597,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="bottom"><p id="tip" aria-live="polite"></p><div class="actions" id="buttons"></div></div>
 <div id="rival" class="bot"><canvas width="160" height="160" aria-hidden="true"></canvas><div><small>Designator 3000</small><span id="line"></span></div><button id="again" class="plain">↻ Znovu</button></div>
 </section>
-<section id="gift" hidden><canvas id="post" width="1800" height="1500" aria-label="Tomáši, všechno nejlepší k narozeninám!"></canvas>
-<div class="actions"><button class="btn alt" id="replay">Nová hra</button><a class="btn" id="save" download="Pro-Tomase.png">Uložit přání</a></div></section>
+<section id="gift" hidden><canvas id="post" width="2400" height="1880" aria-label="Svět potřebuje víc lidí s dobrým vkusem. A já jsem rád, že jednoho takového mám za kamaráda. Všechno nejlepší, Tome."></canvas>
+<div class="actions"><button class="btn alt" id="replay">Nová hra</button><button id="againBeer">Ještě si ťuknout</button><a class="btn" id="save" download="Pro-Tomase.png">Uložit přání</a></div></section>
 <dialog id="confirm"><b>Rozehrát celé přání znovu?</b><p>Všechna čtyři místa znovu obsadí DESIGNATOR. Uložený obrázek ti zůstane.</p><form method="dialog" class="actions"><button class="btn alt">Zrušit</button><button class="btn" id="clear">Začít znovu</button></form></dialog>
 </main><script>
 'use strict';
@@ -1086,10 +1148,11 @@ function view(section,i){
 function menu(){
  current=-1;won=false;view('home');
  const n=state.done.length;
- $('story').textContent=state.end?'Tomáši, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR si ale nechal poslední slovo přímo na přání.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Tomáši, DESIGNATOR ti polepil přání reklamou. Jsi poslední grafik. Zachraň čtyři místa a získej přání zpátky.';
+ $('story').textContent=state.end?'Tomáši, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR ve strojovně tiskne další a další připomínky. Zastav ho, než ti dojde trpělivost.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Tomáši, DESIGNATOR ti polepil přání reklamou. Jsi poslední grafik. Zachraň čtyři místa a získej přání zpátky.';
  $('taunt').textContent='„'+(state.end?'Kritická chyba. Byl detekován vkus.':['Nechal jsi tam strašně moc místa.','Jedna reklama dolů? Mám zálohu.','Co kdybychom nechali obě verze?','Mám ještě jeden malý požadavek.','Můžeš mi ještě zvětšit logo?'][n])+'“';
  $('progress').textContent=n===4?'Všechna místa obnovena':'Vyber místo · '+n+' / 4';
- $('finale').hidden=n!==4;$('finale').textContent=state.end?'Otevřít přání':'Poslední zásah';
+ $('finale').hidden=n!==4;$('finale').textContent=state.end?'Otevřít přání':'Do strojovny →';
+ $('duel').hidden=!state.end||n!==4;
  $('tokens').replaceChildren();
  for(let i=0;i<4;i++){let el=document.createElement('b'),ok=state.done.includes(i);el.textContent=ok?letters[i]:'·';el.className=ok?'on':'';$('tokens').append(el);
  let b=$('atlas').children[i];b.lastChild.lastChild.className=ok?'checked':'arrowOut';b.children[1].hidden=ok;b.ariaLabel=cities[i][0]+' – '+gameLabel(i)+(ok?' – obnoveno':'');b.querySelector('small').textContent=gameLabel(i)}
@@ -1115,7 +1178,7 @@ function win(){
  if(!state.done.includes(current))state.done.push(current);persist();
  $('tally').textContent='✓ '+letters[current];$('again').hidden=true;
  note(['Výhled je zase zdarma.','Most je volný.','Gaudí má zpátky svá okna.','V Jihlavě je zase tma.'][current],'Získáváš písmeno '+letters[current]+'.');
- quip(['Fajn. Tak zpoplatním aspoň západ slunce.','Ale teď je přece vidět most!','Původní verze? Po všech těch úpravách?','Tak já ty neony vrátím.'][current]);
+ quip(['A kam teď dáme logo partnera?','Ale teď je přece vidět most!','Pošli mi to prosím ještě v CMYKu.','Tak já ty neony vrátím.'][current]);
  react(cheers);
  fx([330,415,494,660],.145);
  buttons([state.done.length===4&&!state.end?'Do finále':'Zpět na místa',()=>state.done.length===4&&!state.end?boss():menu()])
@@ -1338,7 +1401,7 @@ function land(){
  const i=posters.indexOf(here);
  if(i>=0&&!(bits&(1<<i))){
   bits|=1<<i;fall={j:here,t:0,dir:look};fx([410,530,650],.082);
-  quip(['Tenhle formát měl nejlepší proklik.','Za chvíli mi nezbude ani jeden zákazník.','Kdo mi teď zaplatí elektřinu?'][count(bits)-1]);
+  quip(['Tenhle formát měl nejlepší proklik.','Tu prázdnou plochu si někdo objednal?','Aspoň QR kód. Někam do oblak.'][count(bits)-1]);
   route=[]
  }else fx([328],.07);
  if(route.length)return crossNext();
@@ -1468,7 +1531,7 @@ function startBridge(){
  vertical=true;line=430;turn=elapsed=scar=errors=0;mode='aim';drag=false;smog=layer(noise);
  [other,action]=buttons(['Otočit řez',rotate,true],['Odříznout',cut]);
  note('Odkryj 90 % mostu.','První řez je připravený. Odřízni šrafovanou část, zatímco oko spí.');
- quip('Logo jsem zvětšil jen o tři sta procent.')
+ quip('Logo se tam vešlo. Most už moc ne.')
 }
 function rotate(){if(mode!=='aim')return;vertical=!vertical;let [l,h]=range();position((l+h)/2);fx([310,260],.06)}
 function cut(){
@@ -1479,12 +1542,12 @@ function cut(){
 function finishCut(hit){
  action.disabled=other.disabled=false;mode='aim';
  if(hit){errors++;scar=.28;note('Oko zachytilo čáru.','Zkus to znovu, až se bude vzdalovat. Odkrytá plocha ti zůstává.');
- quip('Za mě bych tam ten banner ještě nechal.');fx([180,105],.13,'triangle');return}
+ quip('Tohle už nám schválil marketing.');fx([180,105],.13,'triangle');return}
  box=split();turn++;fx([410,610],.13);tally(area(box)+' / 90 %');
  if(area(box)>=90)return win();
  vertical=box.r-box.x>box.b-box.y;let [a,b]=range();position((a+b)/2);
  if(Math.abs((vertical?eye.x:eye.y)-line)<55)position(a+(b-a)*.30);
- note(turn===1?'Oko se probudilo.':'Odřízni další kus reklamy.','Tahem posuň čáru. Spusť řez, když se oko vzdaluje.');quip(turn===1?'Zapínám sledování pohybu očí.':'To bílé místo se tam vážně nechá?')
+ note(turn===1?'Oko se probudilo.':'Odřízni další kus reklamy.','Tahem posuň čáru. Spusť řez, když se oko vzdaluje.');quip(turn===1?'Víš, kolik stál ten výlep?':'To bílé místo se tam vážně nechá?')
 }
 function bridge(dt){
  scar=Math.max(0,scar-dt);
@@ -1529,7 +1592,7 @@ function startRose(){
  rings=[5,6,6];shown=rings.slice();delta=[0,0,0];spin=0;ringHelp=-1;moves=0;
  buttons(['Poradit tah',roseHint,true]);
  note('Srovnej tři značky nahoru.','Klepni na prstenec nebo jeho číslo vpravo. Otáčí se i nejbližší prstenec uvnitř.');
- quip('Z vitráže jsem udělal reklamní kolotoč.')
+ quip('Zkus ještě variantu na šířku.')
 }
 function roseHint(){
  if(spin)return;
@@ -1541,7 +1604,7 @@ function twist(j){
  ringHelp=-1;moves++;shown=rings.slice();delta=[0,0,0];delta[j]=1;if(j<2)delta[j+1]=-1;
  rings=rings.map((n,i)=>(n+delta[i]+8)%8);spin=1;fx([330+j*70],.13,'triangle');
  if(moves===1)note('Dostaň všechny tři značky pod šipku.','Vnější prstenec ovládá prostřední. Prostřední otáčí vnitřním.');
- if(moves===7)quip('Už se mi z toho točí logo.')
+ if(moves===7)quip('Takhle to bylo v té předminulé, viď?')
 }
 function rose(dt){
  if(spin){spin=Math.max(0,spin-dt*(slow?90:6));if(!spin){
@@ -1595,7 +1658,7 @@ function pressLamp(j){
  fx([lamps&(1<<j)?240:455],.13,'triangle');
  if(!lamps)return win();
  if(lampHistory.length===4)quip('To světlo je vidět až z dálnice!')
- if(count(lamps)<4)quip('Ještě je čas přidat blikání.')
+ if(count(lamps)<4)quip('Ve dne to vypadalo líp.')
  note('Zhasni všechny neony.','Přepínají se i sousední okna. Tlačítkem můžeš poslední tah vrátit.')
 }
 function undoLamp(){if(lampHistory.length){lamps=lampHistory.pop();other.disabled=!lampHistory.length;mark=-1;glow=0;dirty=true;fx([195]);note('Tah vrácen.','Zhasni všechna okna včetně sousedních.');}}
@@ -1636,13 +1699,17 @@ $('versions').onclick=()=>{
 };
 function launchRequested(){
  const key=new URLSearchParams(location.search).get('hra'),i=['letna','pisma','barvy','oko'].indexOf(key);
- if(i>=0)openCity(i)
+ if(i>=0)openCity(i);
+ if(key==='finale')boss();
+ if(key==='prani')gift()
 }
 function mixList(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
 function leaveStudio(){
+ if(studioMode===4)duel=null;
+ $('gift').classList.remove('appear');
  studioMode=0;stage.hidden=true;stage.replaceChildren();canvas.hidden=false;
  $('game').removeAttribute('data-play');$('surface').removeAttribute('style');
  stage.onpointerdown=stage.onpointerup=stage.onpointercancel=stage.onpointermove=null;
@@ -1656,9 +1723,11 @@ function enterStudio(i){
 }
 function studioFrame(dt){
  if(studioMode===1)shootFrame(dt);
- if(studioMode===2)glassFrame()
+ if(studioMode===2)glassFrame();
+ if(studioMode===4)pressFrame(dt)
 }
 function studioKey(e){
+ if(studioMode===4)return pressKey(e);
  if(e.repeat&&!(studioMode===2&&e.key.startsWith('Arrow')))return;
  if(studioMode===1&&/^[1-6]$/.test(e.key))fireAt(+e.key-1);
  if(studioMode===3){
@@ -1726,7 +1795,7 @@ function showNames(w){
  if(w){
   $('wanted7').classList.add('flash7');
   fx([466,622],.075);
-  quip(w===1?'Nová várka. Tentokrát jsou všechna prémiová.':'Posledních pět. Nešlo by to ještě proložit?')
+  quip(w===1?'Nová várka. Tentokrát jsou všechna prémiová.':'Těchhle pět vyhrála anketa v účtárně.')
  }
 }
 function startShooter(){
@@ -1813,7 +1882,7 @@ function shootFrame(dt){
  if(h.time<h.secs||river.pending())return;
  h.status='over';
  const msg=h.score+' b. · zásahy '+h.correct+'/15 · omyly '+h.wrong;
- if(h.score>=500)return restored('shoot',h.score,msg,'A mně přišel ten most tak hezky nečitelný.');
+ if(h.score>=500)return restored('shoot',h.score,msg,'Ale teď je přece vidět most!');
  react(groans);const high=rememberScore('shoot',h.score);
  $('intro5').hidden=false;
  $('intro5').innerHTML='<div class="placard"><small>Cíl 500 bodů</small><div class="bold">'+h.score+' bodů</div>Rekord '+high+' b.</div>';
@@ -1874,7 +1943,7 @@ function startGlass(){
   if(d<275)lockGlass()
  };
  w.onlostpointercapture=w.onpointercancel=e=>{if(glass.index===e.pointerId)glass.index=null};
- quip('Vybral jsem paletu podle monitoru v tiskárně.');
+ quip('Barvu ti pošlu. Mám ji doma na zdi.');
  prepGlass()
 }
 function wheelPoint(e){
@@ -1912,7 +1981,7 @@ function prepGlass(){
  $('switchTime').disabled=false;
  $('wheel').style.cursor=v.ready?'pointer':'crosshair';
  timeLabel();tally('Tip '+(v.n+1)+' / 3');
- if(v.n===0)quip(['U mě na monitoru je to skoro stejné.','Přidám trochu šedi. Tu má každý rád.','Protiklady se přitahují. I na billboardu.','Vzal jsem je všechny. Byly vedle sebe.','Tři barvy? Na co máme těch šestnáct milionů?','Ještě čtyři barvy a jdeme do tisku.'][v.level]);
+ if(v.n===0)quip(['U mě na monitoru je to skoro stejné.','Potřebuju to sytější. Ale pořád pastelové.','Protiklady se přitahují. I na billboardu.','Vzal jsem je všechny. Byly vedle sebe.','Tři barvy? Na co máme těch šestnáct milionů?','Ještě čtyři barvy a jdeme do tisku.'][v.level]);
  if(v.ready){
   [action]=buttons(['Spustit',beginGlass]);
   note('Sjednoť obě poloviny vitráže.','Šest kol po třech tipech. Cíl je průměr 60 %. Čas začne prvním kliknutím.')
@@ -2232,61 +2301,905 @@ function advanceProof(){
  if(!v.long)state.nextBatch=((state.nextBatch??0)+1)%3;
  const key=v.long?'fullProof':'proof',msg=v.correct+' z '+v.deck.length+' správně · '+v.score+' b.';
  const target=v.long?22:7;
- if(v.correct>=target)return restored(key,v.score,msg,v.correct===v.deck.length?'Žádná chyba? Reklamuju grafika.':'Toho by si klient stejně nevšiml.');
+ if(v.correct>=target)return restored(key,v.score,msg,v.correct===v.deck.length?'Takže to můžu poslat rovnou do tisku?':'Toho by si klient stejně nevšiml.');
  react(groans);rememberScore(key,v.score);
  note(msg,'Na záchranu Jihlavy potřebuješ '+target+' správných odpovědí. Zkus další sérii.');
  [action]=buttons(['Další série',()=>startProof(false)])
 }
 
-function postcard(){
- const c=$('post').getContext('2d');c.save();c.scale(2,2);
- const paper='#f6f1e2',ink='#1b1b19',red='#e43c27';
- c.fillStyle=paper;c.fillRect(0,0,900,750);
- type(c,'TOMÁŠI,',34,81,104,ink,'left',520);
- type(c,'VŠECHNO NEJLEPŠÍ!',34,176,87,ink,'left',832);
- c.save();c.translate(765,71);c.rotate(-.11);burst(c,0,0,62,19,red);type(c,'V K U S',0,-7,26,paper);type(c,'100 %',0,17,17,paper);c.restore();
- for(let i=0;i<4;i++){let x=35+(i%2)*419,y=241+(i>>1)*198;
- c.save();c.fillStyle=cities[i][2];c.fillRect(x,y,410,189);c.translate(x+63,y);c.scale(.4725,.4725);city(c,i);c.restore();
- c.strokeStyle=ink;c.lineWidth=2;c.strokeRect(x,y,410,189);
- c.save();c.translate(x+25,y+172);c.rotate(-Math.PI/2);type(c,cities[i][0].toUpperCase(),0,0,18,cities[i][3],'left',158,'monospace');c.restore()}
- type(c,'Ať máš v životě dost volného místa',36,667,36,ink,'left',824);
- type(c,'na všechno, co máš rád.',36,712,36,ink,'left',762);
- c.fillStyle=red;c.beginPath();c.arc(837,703,19,0,tau);c.fill();c.restore()
+// Final press. One stack per kind, six shuffled sets, no two consecutive actions alike.
+const requests9=[
+ ['Nesmyslné požadavky','Rozřízni papír','Přejeď přes list čtyřikrát prstem nebo tažením myši. Můžeš řezat tam i zpět.',[
+ 'Můžeš to udělat modernější, ale zároveň tradičnější?',
+ 'Můžeš to udělat víc wow?',
+ 'Potřebuju, aby to bylo nadčasové. Teď hodně frčí zlatá.',
+ 'Můžeš ten odstín udělat trochu dražší?',
+ 'Všichni konkurenti mají ošklivé logo. Nechci moc vyčnívat.',
+ 'Vypadá to profesionálně. Nešlo by to trochu polidštit?']],
+ ['Zaručené rady','Rozmlať papír','Rychle klepej na list nebo mačkej mezerník. Každá rána se počítá.',[
+ 'Synovec mi to udělá v Canvě.',
+ 'Nemohlo by to být víc prémiové?',
+ 'Použij všechny barvy našeho loga.',
+ 'To prázdné místo jsme si taky zaplatili?',
+ 'Je to moc minimalistické. Za ty peníze bych tam čekal víc věcí.',
+ 'Rozpočet nemáme, ale kreativně tě nijak neomezujeme.']],
+ ['Zásahy klienta','Tref koš třikrát','Klepni nebo stiskni mezerník v barevném poli. Žlutá stačí, zelená přidá trpělivost.',[
+ 'Zkusil jsem si to večer trochu upravit v PowerPointu.',
+ 'Posílám logo v Excelu.',
+ 'Logo v křivkách nemám, ale mám ho vyfocené.',
+ 'Font jsem vybral podle toho, jak hezky vypadá jeho název.',
+ 'Můžeš mi poslat otevřená data? Drobnosti si už upravím sám.',
+ 'Nechci tě ovlivňovat, ale tady jsem ti něco načrtnul.']],
+ ['Nekonečné korektury','Zmuchlej papír','Táhni ze středu listu podle zvýrazněné šipky. Na klávesnici použij šipky.',[
+ 'Manželce se víc líbila ta první verze.',
+ 'Nechám ti úplně volnou ruku. Tady mám jen pár připomínek.',
+ 'Líbí se mi to. Jen bych změnil barvy, font a kompozici.',
+ 'Ještě to pošlu do rodinné skupiny.',
+ 'Už je to schválené. Jen se na to ještě musí podívat šéf.',
+ 'Na mobilu to vypadá dobře. Ale já mám jiný mobil.']]
+];
+let duel=null;
+const lastRequest='Počkej! Ještě jsem to neukázal manželce.';
+const dirs9=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'];
+const pct9=t=>clamp(t,0,1),smooth9=t=>pct9(t)**2*(3-2*pct9(t));
+function queue9(){
+ const stacks=requests9.map(f=>mixList(f[3].slice())),orders=[];
+ for(let n=0;n<6;n++){
+  let set=n?mixList([0,1,2,3]):[0,1,2,3];
+  if(set[0]===orders.at(-1)?.kind)[set[0],set[1]]=[set[1],set[0]];
+  for(let kind of set)orders.push({kind,text:stacks[kind][n]})
+ }
+ return orders
 }
-let stamp,phase,section,misses,pause,bad,beat;
-const ads=['PŘIDAT STÍN','VĚTŠÍ LOGO','JEŠTĚ VĚTŠÍ'];
 function boss(){
- current=4;won=false;view('game',1);section=misses=pause=phase=0;bad=false;
- $('place').textContent='Designator 3000';$('name').textContent='Poslední korektura';$('again').hidden=false;
- note('Zastav logo uvnitř rámu.','Klepni, až se celý zubatý znak vejde do přerušovaného čtverce. Třikrát a máš vyhráno.');
- quip('Už jen tři drobnosti. Pak to můžeme poslat do tisku.');
- [action]=buttons(['Zastavit logo',stopStamp]);postcard();render()
+ current=4;won=false;view('game',1);
+ $('place').textContent='Strojovna  /  Designator 3000';$('name').textContent='Poslední korektura';
+ $('again').hidden=true;$('game').dataset.play='4';
+ studioMode=4;stage.hidden=false;canvas.hidden=true;
+ stage.innerHTML='<canvas id="press" tabindex="0" role="application"></canvas>';
+ const field=$('press');
+ duel={field,c:field.getContext('2d'),order:queue9(),index:0,patience:100,t:0,hit:0,shake:0,sting:0,sparks:[],trail:[],paused:false,roll:Math.floor(Math.random()*3),notice:'',bonus:0};
+ field.onpointerdown=pressDown;field.onpointermove=pressMove;
+ field.onpointerup=e=>{pressMove(e);endDrag9(e)};
+ field.onpointercancel=field.onlostpointercapture=endDrag9;
+ resize9();next9();showControls9();pressFrame(0)
 }
-function radius(){return 61+84*(1+Math.cos(phase))}
-function stopStamp(){
- if(pause||won)return;
- pause=.68;bad=radius()>105;action.disabled=true;
- if(bad){react(groans);misses++;quip('Skvělé. Tuhle velikost bych nechal.');note('Logo přesahuje.','Zkus to znovu, až se celý znak zmenší do rámu.');fx([220,143],.14,'triangle')}
- else{section++;misses=0;fx([330,495,660],.11);tally(section+' / 3');
- quip(['','A co kdyby to víc vyskočilo?','Asi jsem ti omylem poslal staré připomínky.','Kritická chyba. Byl detekován vkus.'][section]);
- note('Sedí!',section===1?'Ještě dvakrát zastav logo v rámečku.':'Už jen jednou.');if(section===3){note('Přání zachráněno!','Všechno nejlepší, Tomáši.');cameo('¡A tomar por culo, Designatore! A teď na pivo.');pause=1.6}}
+$('duel').onclick=boss;
+function resize9(){
+ const b=duel;if(!b)return;
+ const narrow=matchMedia('(max-width:620px) and (orientation:portrait)').matches;
+ if(narrow===b.small)return;
+ const oldWidth=b.w;
+ b.small=narrow;b.w=narrow?760:1000;b.h=narrow?1000:740;b.cx=b.w/2;
+ b.top=narrow?279:223;b.ph=narrow?326:224;b.pw=684;b.cy=b.top+b.ph/2;
+ b.bottom=b.h-(narrow?142:107);b.panel=b.top+b.ph;
+ b.field.width=2*b.w;b.field.height=2*b.h;b.c.setTransform(2,0,0,2,0,0);
+ b.gear=makeFactory(b);
+ if(oldWidth){
+  b.drag=null;b.sparks=[];b.trail=[];b.parts.forEach(q=>q.xy.forEach(p=>p[1]*=b.ph/(narrow?224:326)));
+  b.page=print9(b,b.phase==='last'?lastRequest:undefined);if(b.paused||b.phase==='lost')draw9(b)
+ }
 }
-function finalPlay(dt){
- if(pause){pause=Math.max(0,pause-dt);if(!pause){
- if(section===3){state.end=true;persist();gift();return}
- phase=0;bad=false;action.disabled=false
- }}else phase+=dt*(2.45+section*.87)*(slow?.64:1)*Math.max(.45,1-misses*.15);
- const {p,k,a,rect,line}=tools(g,1);rect(0,0,W,H,p);
- g.save();g.translate(500,310);g.rotate(-.074);g.drawImage($('post'),-355,-296,710,592);g.strokeStyle=k;g.lineWidth=3;g.strokeRect(-355,-296,710,592);g.restore();
- for(let j=section;j<3;j++)ad(g,1,ads[j],j===1?741:250,106+j*189,410,79,j===1?.26:-.18,j===2?2:0);
- rect(378,188,244,244,p);g.strokeStyle=bad?a:k;g.lineWidth=6;g.setLineDash([14,8]);g.strokeRect(395,205,210,210);g.setLineDash([]);
- let r=radius();villain(g,500,310,r/51,p,k,a,clock);
- if(r<=105){for(let x of [381,619])for(let y of [191,429]){line(x,y,x+(x<500?34:-34),y,11,a);line(x,y,x,y+(y<310?34:-34),11,a)}}
- action.textContent=pause?(bad?'Přesah!':'Sedí!'):r<=105?'Teď!':'Zastavit logo';tally(section+' / 3')
+window.addEventListener('resize',resize9);
+function next9(){
+ const b=duel,{kind,text}=b.order[b.index];
+ const grace=clamp(2+text.length*.054,3,6),n=Math.floor(b.index/4),height=b.ph/2;
+ Object.assign(b,{kind,text,phase:'feed',elapsed:0,grace,read:grace,time:0,hits:0,drag:null,flight:null,aim:0,
+  goal:[4,8+Math.round(.8*n),3,6][kind],marks:[],directions:[],trail:[],scrunch:0,parts:[{xy:[[-342,-height],[342,-height],[342,height],[-342,height]],x:0,y:0}]});
+ while(b.directions.length<6){
+  const k=Math.floor(Math.random()*4);
+  if(k!==b.directions.at(-1))b.directions.push(k)
+ }
+ b.field.dataset.kind=kind;b.field.ariaLabel=text+' '+requests9[kind][2];
+ b.page=print9(b);
+ tally(String(b.index+1).padStart(2,'0')+' / '+b.order.length);
+ note(requests9[kind][1]+'.',requests9[kind][2]);
+ noise9('feed')
 }
-function gift(){
- current=-2;view('gift');postcard();$('save').href=$('post').toDataURL('image/png');fx([262,330,392,523,659,784],.17)
+function showControls9(){
+ const b=duel;
+ [action]=buttons([b.paused?'Pokračovat':'Pauza',pause9,!b.paused]);
+ if(b.paused)note('Pauza','Připomínky počkají.');
+ else note(requests9[b.kind][1]+'.',requests9[b.kind][2])
 }
+function pause9(){
+ const b=duel;if(!b||!['feed','play','flight','success'].includes(b.phase))return;
+ b.paused=!b.paused;b.drag=null;b.trail=[];showControls9();draw9(b)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&duel&&!duel.paused)pause9()});
+function noise9(id,pitch=0){
+ if(!audio||!sound)return;
+ const now=audio.currentTime;
+ const [hz,end,len,vol,lo]=({
+  cut:[8200,620,.19,.27,0],fold:[5200,1100,.11,.24,100],hit:[3000,70,.15,.45,110],
+  feed:[2100,230,.23,.09,68],rim:[3600,2400,.052,.11,430],drop:[1200,160,.12,.19,173],
+  boom:[1900,60,.75,.48,66],pop:[7000,370,.6,.35,300]
+ })[id];
+ const a=audio.createBuffer(1,Math.ceil(len*audio.sampleRate),audio.sampleRate),m=a.getChannelData(0);
+ for(let i=0;i<m.length;i++)m[i]=(Math.random()*2-1)*(id==='cut'||id==='fold'?.62+.38*Math.cos(i*.003):1);
+ const src=audio.createBufferSource(),gate=audio.createGain(),filter=audio.createBiquadFilter();src.buffer=a;
+ filter.type='lowpass';filter.frequency.setValueAtTime(hz,now);filter.frequency.exponentialRampToValueAtTime(end,now+len);
+ gate.gain.setValueAtTime(vol,now);gate.gain.exponentialRampToValueAtTime(.0001,now+len);
+ src.connect(filter);filter.connect(gate);gate.connect(audio.destination);src.start();
+ if(lo){
+  let o=audio.createOscillator(),v=audio.createGain();
+  o.frequency.setValueAtTime(lo+pitch,now);o.frequency.exponentialRampToValueAtTime(id==='rim'?lo*.81:38,now+len);
+  v.gain.setValueAtTime(vol*.52,now);v.gain.exponentialRampToValueAtTime(.0001,now+len);
+  o.connect(v);v.connect(audio.destination);o.start();o.stop(now+len)
+ }
+}
+function pressKey(e){
+ const b=duel;if(!b)return;
+ if(e.code==='KeyP'){e.preventDefault();if(!e.repeat)pause9();return}
+ if(b.paused||b.phase==='lost')return;
+ if(e.target.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))return;
+ if(!dirs9.includes(e.key)&&!['Space','Enter'].includes(e.code))return;
+ e.preventDefault();if(e.repeat||b.phase!=='play')return;
+ const n=dirs9.indexOf(e.key);
+ if(b.kind===3&&n>=0)fold9(n);
+ if(b.kind===0&&n>=0){
+  const a=n*Math.PI/2+.24*(b.hits-1),u=Math.cos(a)*345,v=Math.sin(a)*205;
+  slice9(-u,-v,u,v)
+ }
+ if(n<0)tap9(0,0)
+}
+function pos9(e){
+ const b=duel,r=b.field.getBoundingClientRect();
+ return [(e.clientX-r.left)*b.w/r.width-b.cx,(e.clientY-r.top)*b.h/r.height-b.cy]
+}
+function pressDown(e){
+ const b=duel;if(!b||e.button!==0||!e.isPrimary)return;
+ e.preventDefault();audioOn();b.field.focus({preventScroll:true});
+ if(b.paused||b.phase!=='play')return;
+ const [x,y]=pos9(e);
+ if(b.kind===1||b.kind===2){tap9(x,y);return}
+ b.field.setPointerCapture(e.pointerId);
+ b.drag={id:e.pointerId,x,y,lastX:x,lastY:y,ux:0,uy:0,latched:false};
+ if(!b.kind)b.trail=[{x,y,t:b.t}]
+}
+function endDrag9(e){if(duel?.drag?.id===e.pointerId)duel.drag=null}
+function pressMove(e){
+ const b=duel,d=b?.drag;if(!d||e.pointerId!==d.id||b.paused||b.phase!=='play')return;
+ const [x,y]=pos9(e),dx=x-d.x,dy=y-d.y;
+ if(b.kind===3){
+  if(Math.hypot(dx,dy)<(b.small?61:42))return;
+  b.drag=null;fold9(Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3));return
+ }
+ const sx=x-d.lastX,sy=y-d.lastY;
+ if(Math.hypot(sx,sy)<2)return;
+ b.trail.push({x,y,t:b.t});
+ // A reversal starts a fresh stroke without needing to lift a finger.
+ if(d.latched&&sx*d.ux+sy*d.uy<-.23*Math.hypot(sx,sy)){
+  d.latched=false;d.x=d.lastX;d.y=d.lastY
+ }
+ d.lastX=x;d.lastY=y;
+ const u=x-d.x,v=y-d.y,r=Math.hypot(u,v);
+ if(!d.latched&&r>70&&slice9(d.x,d.y,x,y)){
+  d.latched=true;d.ux=u/r;d.uy=v/r
+ }
+}
+function clip9(points,dist){
+ const out=[];
+ for(let j=0;j<points.length;j++){
+  const a=points[j],p=points[(j+1)%points.length],u=dist(a),v=dist(p);
+  if(u>=0)out.push(a.slice());
+  if((u>=0)!==(v>=0))out.push([a[0]+(p[0]-a[0])*u/(u-v),a[1]+(p[1]-a[1])*u/(u-v)])
+ }
+ return out
+}
+function slice9(x,y,x1,y1,assist=true){
+ const b=duel,len=Math.hypot(x1-x,y1-y),dx=(x1-x)/len,dy=(y1-y)/len;
+ let cuts=0,newParts=[];
+ for(let part of b.parts){
+  const dist=p=>(p[1]+part.y-y)*dx-(p[0]+part.x-x)*dy;
+  const extent=part.xy.map(p=>(p[0]+part.x-x)*dx+(p[1]+part.y-y)*dy);
+  const d=part.xy.map(dist);
+  if(Math.max(...extent)<-6||Math.min(...extent)>len+6||Math.min(...d)>-1||Math.max(...d)<1){newParts.push(part);continue}
+  for(let side of [-1,1]){
+   const xy=clip9(part.xy,p=>side*dist(p));
+   newParts.push({xy,x:part.x-dy*side*9,y:part.y+dx*side*9})
+  }
+  cuts++
+ }
+ // Snap a repeat stroke in an existing seam to one of the two paper edges.
+ if(!cuts&&assist&&b.hits>0){
+  for(const z of [21,-21,40,-40]){
+   if(slice9(x-dy*z,y+dx*z,x1-dy*z,y1+dx*z,false))return true
+  }
+ }
+ if(!cuts)return false;
+ b.parts=newParts;
+ if(cuts>1){b.patience=Math.min(100,b.patience+cuts-1);flash9(cuts+'× ŘEZ')}
+ b.slash={x,y,dx,dy,t:b.t};b.shake=.08;b.hits++;noise9('cut');
+ scraps9(b.cx+clamp(x1,-325,325),b.cy+clamp(y1,-100,100),6);
+ progress9();return true
+}
+function fold9(n){
+ const b=duel;
+ if(n!==b.directions[b.hits]){b.sting=.32;fx([154,115],.07,'triangle');hurt9(3);return}
+ b.scrunch=.16;b.hits++;noise9('fold',b.hits*18);
+ b.shift=[Math.cos(n*Math.PI/2),Math.sin(n*Math.PI/2)];progress9()
+}
+function tap9(x,y){
+ const b=duel;
+ if(b.kind===1){
+  b.hits++;b.shake=.21;noise9('hit',b.hits*9);
+  x=clamp(x,-274,274);y=clamp(y,-b.ph*.37,b.ph*.37);
+  b.marks.push([x+(Math.random()-.5)*53,y+(Math.random()-.5)*49,Math.random()*tau]);
+  scraps9(b.cx+x,b.cy+y,6);progress9()
+ }else if(b.kind===2){
+  // The target spans 16% of the track, with a 4% sweet spot. Time freezes in flight.
+  const delta=Math.abs(b.aim-.5),grade=delta<=.0200001?2:delta<=.0800001?1:0;
+  b.flight={grade,variant:grade===1?(b.roll++%3):0,side:b.aim<.5?-1:1,span:[.86,1.49,.72][grade],rim:false};
+  b.phase='flight';b.elapsed=0;noise9('fold')
+ }
+}
+function flash9(s){duel.notice=s;duel.noticeTime=.63}
+function progress9(){
+ const b=duel;
+ if(b.hits<b.goal)return;
+ b.phase='success';b.elapsed=0;b.drag=null;b.patience=Math.min(100,b.patience+4);
+ if(b.kind<2){scraps9(b.cx,b.cy,slow?8:54,true);noise9(b.kind?'hit':'cut')}
+ if(b.kind!==3)impact9();
+}
+function impact9(){
+ const b=duel;b.hit=.32;
+ scraps9(b.cx,b.top-111,slow?4:18,false,true);
+ fx([250,370,495],.069,'triangle');
+}
+function hurt9(n){
+ const b=duel;b.patience=Math.max(0,b.patience-n);
+ if(b.patience>0)return;
+ b.phase='pop';b.elapsed=0;b.drag=null;b.shake=.3;
+ scraps9(b.cx,b.cy,slow?5:38,true);noise9('pop');buttons();
+ note('Došla ti trpělivost.','Všechna získaná písmena ti zůstávají.')
+}
+function scraps9(x,y,n,letters=false,hot=false){
+ const b=duel;
+ if(slow)n=Math.min(4,n);
+ for(let j=0;j<n;j++){
+  const vx=(Math.random()-.5)*(hot?660:870),vy=-Math.random()*(hot?290:500);
+  b.sparks.push({x,y,vx,vy,t:0,spin:(Math.random()-.5)*14,life:slow?.16:.36+Math.random()*.55,
+   fill:hot||j%3===0?red:j%3===1?paper:ink,letter:letters&&j%3===0?b.text[(j*5)%b.text.length]:'',size:4+Math.random()*13})
+ }
+}
+function tick9(b,dt){
+ b.t+=dt;b.elapsed+=dt;
+ for(let k of ['hit','shake','sting','noticeTime','scrunch'])b[k]=Math.max(0,(b[k]||0)-dt);
+ b.sparks=b.sparks.filter(s=>(s.t+=dt)<s.life);
+ b.trail=b.trail.filter(s=>b.t-s.t<.15);
+ if(b.phase==='feed'){
+  if(b.elapsed>=(slow?.06:.34)){b.phase='play';b.elapsed=0}
+ }else if(b.phase==='play'){
+  b.time+=dt;
+  b.aim=(1-Math.cos(b.time/.425))/2;
+  if(b.read>0)b.read=Math.max(0,b.read-dt);
+  else hurt9(dt*(6.2+3.8*b.index/23))
+ }else if(b.phase==='flight'){
+  const f=b.flight,u=b.elapsed/f.span;
+  if(f.grade===1&&u>.37&&!f.rim){noise9('rim');f.rim=true}
+  if(u<1)return;
+  b.phase='play';b.elapsed=0;b.flight=null;
+  b.time=0;b.aim=0;
+  if(f.grade){
+   b.hits++;noise9('drop');fx(f.grade===2?[575,880]:[380],.076);
+   if(f.grade===2){b.patience=Math.min(100,b.patience+3);b.bonus++;b.hit=.23;flash9('ČISTĚ! +3')}
+   else flash9('S ODŘENÝMA UŠIMA');
+   progress9()
+  }else{
+   b.sting=.32;flash9('VEDLE! −5');fx([165,110],.085,'triangle');hurt9(5)
+  }
+ }else if(b.phase==='success'){
+  if(b.kind===3&&b.elapsed>=.34&&!b.thrown){b.thrown=true;impact9();noise9('hit')}
+  if(b.elapsed>=(b.kind===3?.79:.54)){
+   b.thrown=false;b.index++;
+   if(b.index<b.order.length)next9();
+   else{
+    b.phase='last';b.elapsed=0;b.page=print9(b,lastRequest);b.field.ariaLabel=lastRequest;
+    buttons();note('Všech 24 připomínek je pryč.','');tally('24 / 24')
+   }
+  }
+ }else if(b.phase==='last'&&b.elapsed>2.65){
+  b.phase='crash';b.elapsed=0;b.shake=.32;
+  noise9('boom');scraps9(b.cx,b.top-103,68,true);scraps9(b.cx,b.cy,35);
+  if(state.done.length===4){state.end=true;persist()}
+ }else if(b.phase==='crash'&&b.elapsed>2.42){
+  gift(true)
+ }else if(b.phase==='pop'&&b.elapsed>1.45){
+  b.phase='lost';[action]=buttons(['Odveta',boss]);b.field.ariaLabel='Došla ti trpělivost. Zkus odvetu.'
+ }
+}
+function pressFrame(dt){
+ const b=duel;
+ if(!b||b.paused||b.phase==='lost')return;
+ tick9(b,dt);
+ if(duel)draw9(b)
+}
+
+// Poster artwork for the press. Cache the static pipework separately from moving parts.
+function makeFactory(b){
+ const c=document.createElement('canvas');c.width=b.field.width;c.height=b.field.height;
+ const g=c.getContext('2d');g.scale(2,2);
+ const {path,box,line,dot,oval,local}=brush(g);
+ box(0,0,b.w,b.h,ink);
+ g.translate(b.cx,b.top-223);
+ box(-535,-95,1070,365,paper);
+ dot(0,189,222,red);
+ for(let s of [-1,1]){
+  g.save();g.scale(s,1);
+  // High windows, bent pipes and the silhouette of the printing hall.
+  path('M198 212V104L317 49V105L440 47V105L535 53V274H186Z');
+  for(let x of [214,337,460])for(let i=0;i<5;i++){
+   box(x+i*18,123,12,53,i===1&&x===337?red:paper)
+  }
+  path('M520 3H472Q424 3 424 51V208M516 -33H475Q385 -33 385 56V200',null,ink,19);
+  line(372,39,398,39,ink,6);line(411,72,437,72,ink,6);
+  path('M272 -75V-9Q272 35 314 35H354Q373 35 373 54V92',null,ink,5);
+  path('M122 -77V-15C122 84 235 -38 235 108',null,ink,7);
+  path('M104 -84V-18C104 106 222 -21 222 115',null,ink,3);
+  box(355,203,190,377,ink);line(357,231,504,231,paper,3);
+  for(let j=0;j<2;j++){
+   const x=385+j*70;
+   for(let q=0;q<4;q++)line(x-8,342+12*q,x+11,326+12*q,paper,4);
+   dot(x,270,5,paper);dot(x,402,5,paper)
+  }
+  for(let x=360;x<507;x+=22)line(x,193,x+9,179,red,8);
+  g.restore()
+ }
+ return c
+}
+function machine9(b){
+ const c=b.c,{path,box,line,dot,oval,local}=brush(c),t=slow?0:b.t;
+ const damage=b.index+Math.floor(b.bonus/3),crash=b.phase==='crash'?smooth9(b.elapsed/1.26):0,hit=slow?0:b.hit/.32;
+ c.save();c.translate(b.cx,b.top-223);
+ for(let s of [-1,1]){
+  c.save();c.scale(s,1);c.translate(0,crash*244);
+  // Elbow joints, gauges and corrugated roller housings.
+  const loose=damage>=(s<0?8:16),key=s<0?'leftArm':'rightArm';
+  if(loose&&b[key]===undefined)b[key]=b.t;
+  const flop=loose?(slow?1:pct9((b.t-b[key])/.55)):0;
+  if(flop<1){
+   local(183+flop*145,141+flop*flop*330,1,()=>{
+    path('M-28 3 L37 -91 H91 L24 4Z',ink,paper,3);
+    line(6,-7,51,-72,red,9);
+    path('M54 -88 L164 -10 L147 21 L43 -52Z',ink,paper,3);
+    for(let i=0;i<3;i++)line(89+i*11,-57+i*8,77+i*11,-41+i*8,paper,3);
+    dot(57,-70,25,ink,paper,3);dot(57,-70,17,red);dot(57,-70,7,ink);
+    box(133,-15,47,45,ink,paper,3);line(143,5,170,5,red,7)
+   },flop*2.35)
+  }else{
+   path('M187 133Q260 12 312 123',null,paper,6);
+   path('M187 133Q260 12 312 123',null,ink,3);
+   if(Math.cos(t*10)>0)for(let i=0;i<3;i++)line(315+i*5,130,304+i*15,146+i*3,red,3)
+  }
+  box(130,113,176,77,ink,paper,3);box(144,125,153,51,red);
+  for(let i=0;i<7;i++)box(164+i*12,126,5,50,ink);
+  dot(276,151,24,ink);dot(276,151,19,paper);dot(276,151,5,ink);
+  local(276,151,1,()=>line(0,4,0,-15,ink,4),Math.cos(t*4)*.35+damage*.063-.7);
+  c.restore()
+ }
+ local(0,108+crash*394,1,()=>{
+  path('M-160 82V-32L-112 -82H112L160 -32V82Z',ink,paper,4);
+  for(let s of [-1,1]){
+   for(let k=0;k<4;k++)box(105*s-10,-24+13*k,20,5,damage>=12&&k>1?red:paper);
+   dot(s*140,53,5,paper)
+  }
+  dot(0,0,85,red);dot(0,0,79,ink);dot(0,0,75,paper);
+  villain(c,0,0,1.51*(1-hit*.17),paper,ink,red,slow?0:t);
+  if(damage>=12)path('M-145 -33l17 19 -7 17 20 24 -5 19 29 22',null,paper,3);
+  if(damage>=20)path('M83 -81l-5 25 27 9 -10 15 13 12 -11 42',null,red,5);
+  if(hit>.67){c.fillStyle=red;c.fillRect(-28,-3,56,6)}
+ },crash*.63+hit*.082*Math.sin(b.t*59)+(damage>=18?Math.sin(t*7)*.035:0));
+ c.save();c.translate(0,crash*365);c.rotate(-crash*.32);
+ path('M-373 240V205L-348 184H348L373 205V240Z',ink,paper,3);
+ box(-355,198,710,29,red);
+ for(let i=-1;i<=1;i+=2){
+  dot(335*i,212,9,ink);line(329*i,212,341*i,212,paper,2);
+  for(let j=0;j<6;j++){
+   const u=89+j*30;
+   line(u*i,220,(u+9)*i,204,ink,9)
+  }
+ }
+ box(-318,205,636,13,ink);
+ box(-72,198,144,26,paper);
+ type(c,'D — 3 0 0 0',0,212,18,ink,'center',136,'monospace');
+ c.restore();c.restore()
+}
+function print9(b,last){
+ const canvas=document.createElement('canvas');canvas.width=b.pw*2;canvas.height=b.ph*2;
+ const c=canvas.getContext('2d'),{box,path,line,dot}=brush(c);c.scale(2,2);
+ const w=b.pw,h=b.ph,caption=last?'POSLEDNÍ SLOVO':requests9[b.kind][0].toUpperCase(),s=b.small;
+ box(0,0,w,h,paper);box(0,0,w,5,red);
+ path('M642 0H684V42Z',ink);path('M642 0V42H684Z',red);
+ const margin=s?31:24,y=s?54:39;
+ for(let x of [16,w-16])for(let j=y+41;j<h-10;j+=28)dot(x,j,3.8,ink);
+ line(33,y+margin,651,y+margin,ink,2.4);
+ type(c,caption,35,y,s?29:22,red,'left',525,'monospace');
+ type(c,last?'!':'N° '+String(b.index+1).padStart(2,'0'),623,y,s?26:21,ink,'right',100,'monospace');
+ const phrase='„'+(last||b.text)+'“',words=phrase.split(' ');
+ let size=s?50:43,lines;
+ do{
+  c.font='900 '+size+'px Arial, sans-serif';lines=[''];
+  for(let word of words){
+   const n=lines.length-1,trial=(lines[n]+' '+word).trim();
+   if(c.measureText(trial).width>593||/^(a|v|s|k|u|i|z|o)$/i.test(word)&&c.measureText(trial).width>510)lines.push(word);
+   else lines[n]=trial
+  }
+  if(lines.length*size*1.085<h-y-margin-21)break;
+  size--
+ }while(size>28);
+ const center=(h+y+margin)/2;
+ lines.forEach((v,i)=>type(c,v,w/2,center+(i-(lines.length-1)/2)*size*1.085+1,size,ink,'center',598));
+ return canvas
+}
+function sheet9(b){
+ const c=b.c,{box,line,path,dot,local}=brush(c),s=b.phase==='success'?b.elapsed:0,last=b.phase==='last';
+ const feed=(b.phase==='feed'||last)&&!slow?smooth9(b.elapsed/.29):1;
+ const w=342,h=b.ph/2;
+ const stamp=()=>c.drawImage(b.page,-w,-h,w*2,h*2);
+ c.save();c.translate(b.cx,b.cy);c.beginPath();c.rect(-b.cx,-h,b.w,b.ph+59);c.clip();c.translate(0,(feed-1)*b.ph);
+ if(b.kind===0&&!last){
+  for(let [i,part] of b.parts.entries()){
+   c.save();c.translate(part.x,part.y);
+   if(s&&!slow){c.translate(((i%3)-1)*s*190,s*s*1750);c.rotate((i%2?1:-1)*s*1.1)}
+   c.beginPath();part.xy.forEach(p=>c.lineTo(...p));c.closePath();c.clip();stamp();c.restore()
+  }
+  const r=b.slash;
+  if(r&&b.t-r.t<.15)line(r.x-r.dx*900,r.y-r.dy*900,r.x+r.dx*900,r.y+r.dy*900,red,5);
+ }else if(!last&&b.kind===3){
+  if(!s){
+   const scale=1-b.hits*.112,z=slow?0:b.scrunch/.16;
+   c.translate((b.shift?.[0]||0)*z*35,(b.shift?.[1]||0)*z*35);
+   c.scale(scale,scale);c.rotate((b.hits%2?1:-1)*b.hits*.035);
+   c.beginPath();
+   for(let side of [-1,1])for(let j=0;j<12;j++)c.lineTo(side*(w-2*w*j/11),side*(h-b.hits*(j%3)*3));
+   c.closePath();c.clip();stamp();
+   for(let j=0;j<b.hits;j++){
+    c.save();c.translate(-260+j*105,8);c.rotate((j%2?1:-1)*.43);
+    path('M-45 0L39 -200L-12 0L-32 157Z',ink);path('M-12 0L44 -41L6 64L-32 157Z',red);c.restore()
+   }
+  }
+ }else if(!last&&b.kind===1){
+  if(!s){
+   const z=b.shake/.21;
+   c.scale(1-b.hits*.014-z*.03,1-b.hits*.021);
+   c.rotate((b.hits%2?1:-1)*z*.043);
+   stamp();
+   c.beginPath();c.rect(-w,-h,w*2,h*2);c.clip();
+   for(let [x,y,a] of b.marks)local(x,y,1,()=>{
+    burst(c,0,0,26,10,ink,a);dot(0,0,9,red);
+    for(let k=0;k<4;k++)local(0,0,1,()=>path('M-3 -14L-11 -64L-2 -60L-6 -104L5 -52L-5 -54L4 -16Z'),a+k*1.57)
+   });
+   if(z>.24&&b.marks.length){const [x,y]=b.marks.at(-1);burst(c,x,y,53*z,9,red)}
+  }
+ }else{
+  if(last||!s){
+   stamp();
+   if(!last&&b.kind===2){
+    for(let j=1;j<=2-b.hits;j++)box(-w+8*j,h+7*j-4,684-16*j,4,paper)
+   }
+  }
+ }
+ c.restore()
+}
+function wad9(c,x,y,r,a){
+ const {path,local}=brush(c);
+ local(x,y,r/30,()=>{
+  path('M-27 -12L-11 -28L8 -26L26 -13L30 8L10 28L-14 25L-29 11Z',paper,ink,3);
+  path('M-27 -12L-6 -4L-11 -28L4 -10L19 -15L9 -4L23 10L0 2L-15 19L-8 3Z',ink);
+  path('M11 5L21 12L4 26Z',red)
+ },a)
+}
+function basket9(b,y){
+ const c=b.c,{box,path,oval,local,line,dot}=brush(c);
+ const f=b.flight,u=f?pct9(b.elapsed/f.span):0;
+ const x=b.cx+244,level=y-6;
+ local(x,level,1,()=>{
+  path('M-60 0L-46 65H46L60 0Z',red,paper,4);
+  for(let i=-2;i<=2;i++)line(i*20,13,i*15,55,ink,6);
+  oval(0,0,62,12,ink,paper,4)
+ });
+ for(let i=0;i<3-b.hits-(f?1:0);i++)wad9(c,b.cx-265+i*46,y+24*(i%2),22,i);
+ if(!f)return;
+ const t=f.grade===1?Math.min(u/.37,1):f.grade===2?u:Math.min(u*1.25,1);
+ let bx=b.cx-237+(481+(f.grade===1?52*f.side:f.grade?0:115*f.side))*t;
+ let by=level-10-Math.sin(Math.PI*t)*184;
+ if(f.grade===1&&t>=1){
+  const v=(u-.37)/.63,z=pct9(v/.8);
+  if(f.variant===0){bx=x+f.side*52*Math.cos(2.6*Math.PI*z)*(1-z*.67);by=level-12+Math.sin(z*8)*9}
+  if(f.variant===1){bx=x+f.side*52*Math.cos(Math.PI*z*2.35)*(1-.55*z);by=level-11-Math.abs(Math.sin(z*Math.PI*2.35))*54*(1-z*.85)}
+  if(f.variant===2){bx=x+f.side*(53+4*Math.sin(z*17)-37*z**7);by=level-15-Math.sin(z*17)*3}
+  by+=pct9((v-.8)/.2)**2*61
+ }else if(f.grade===2)by+=pct9((u-.83)/.17)**2*61;
+ else if(!f.grade&&u>.8){by+=((u-.8)*5)**2*175;bx+=f.side*(u-.8)*110}
+ c.save();
+ if(f.grade&&by>level-15){c.beginPath();c.rect(0,0,b.w,level+9);c.clip()}
+ if(u<.13){
+  local(bx,by,1,()=>{
+   const r=1-u/.13;box(-27-r*25,-20-r*18,54+r*50,40+r*36,paper,ink,3);
+   line(-20,0,19,0,ink,4);line(-20,-8,12,-8,red,4)
+  },u*6)
+ }else wad9(c,bx,by,21,u*13);
+ c.restore()
+}
+function controls9(b){
+ const c=b.c,{box,line,dot,path,local}=brush(c),tight=b.small;
+ const z=b.panel,D=b.bottom-z,x=b.cx,h=b.hits,y=z+D*.52;
+ const label=(t,xx,yy,size,col=paper,w=660)=>type(c,t,xx,yy,size,col,'center',w);
+ if(b.kind===2){
+  const pos=z+D*.32,l=46,r=b.w-92,v=b.bottom-(tight?54:39);
+  basket9(b,pos);
+  label(b.noticeTime?b.notice:'HOD  '+Math.min(h+1,3)+' / 3',x,pos+7,tight?31:28,paper,305);
+  box(l,v-14,r,28,paper);box(l+r*.42,v-14,r*.16,28,'#ffc429');box(l+r*.48,v-14,r*.04,28,'#109468');
+  for(let n of [.42,.48,.52,.58])line(l+r*n,v-14,l+r*n,v+14,ink,2);
+  const a=l+r*b.aim;
+  line(a,v-24,a,v+24,ink,10);line(a,v-24,a,v+24,red,5);
+  local(a,v-24,1,()=>path('M-13 -8H13L0 6Z',red));
+ }else if(b.kind===3){
+  const span=tight?103:96;
+  for(let n=0;n<6;n++){
+   const done=n<h,hot=n===h;
+   local(x+(n-2.5)*span,y,tight?1.09:1,()=>{
+    box(-40,-40,80,80,hot?red:done?ink:paper,done?paper:ink,2);
+    if(done)path('M-15 0L-3 13L20 -15',null,paper,6);
+    else local(0,0,1,()=>path('M-25 -5H4L-6 -16L1 -24L26 0L1 24L-6 16L4 5H-25Z',hot?paper:ink),b.directions[n]*Math.PI/2);
+    if(hot)path('M-11 60H11L0 48Z',paper)
+   })
+  }
+  if(b.phase==='success'){
+   const t=pct9(b.elapsed/.34);
+   if(t<1)wad9(c,b.cx+Math.sin(t*Math.PI)*76,b.cy-(b.cy-b.top+118)*t,64-38*t,t*12)
+  }
+ }else{
+  const w=Math.min(b.w-145,592),step=w/b.goal;
+  label(b.noticeTime?b.notice:(b.kind?'ROZMLÁTIT':'ROZŘÍZNOUT')+'   '+h+' / '+b.goal,x,y-21,tight?43:36);
+  for(let j=0;j<b.goal;j++){
+   const a=x-w/2+j*step;
+   box(a+4,y+18,step-8,20,j<h?red:ink,j<h?red:paper,2)
+  }
+ }
+ if(b.phase==='play'&&b.read>0){
+  const w=b.pw*b.read/b.grace;
+  box(x-w/2,z+2,w,6,red)
+ }
+}
+// One profile appears on the gauge, in the burst and in the toast.
+function tomFace(c,x,y,scale,color,level=0,t=0,pop=0){
+ const {path,dot,line,local}=brush(c),angry=level>1;
+ c.save();c.translate(x,y);c.scale(scale,scale);c.lineJoin='round';c.lineCap='round';
+ if(level>=3&&!slow)c.translate(Math.sin(t*56)*(level-2)*1.3,0);
+ if(level>=3){
+  for(let j of [-1,1])local(j*46,-10+4*Math.sin(t*12),1,()=>path('M0 0Q-7 -4 -1 -11T-1 -24M9 4Q4 0 9 -7T10 -17',null,color,3))
+ }
+ path('M-31 -26Q-11 -45 24 -30L28 -20L28 -9L37 1L30 5L28 21L11 36L-16 29L-28 9Z',paper,ink,3.8);
+ path('M-26 -21L-10 -25L-12 5L-28 7Z',color);
+ if(pop>0){
+  for(let j=0;j<7;j++){
+   const r=Math.sin(j*16+1),p=Math.min(pop,1);
+   dot(r*p*55,-18-74*p+6*j,p*(18+j),paper,ink,2.4)
+  }
+  path('M-30 -25H26L22 -21H-27Z',ink)
+ }
+ local(-pop*40,-pop*142,1,()=>{
+  path('M-31 0L-34 -25Q-34 -44 -16 -45L13 -48Q30 -49 35 -38Q40 -29 30 -24L-10 -24L-15 -4Z',ink,ink,3);
+  path('M-9 -39Q-3 -34 6 -35M6 -41Q11 -35 19 -35M21 -41L28 -36',null,color,3)
+ },-pop*1.6);
+ path('M-16 -1Q-32 -19 -32 0Q-31 9 -20 9',paper,ink,3);
+ dot(-25,10,5.2,ink);dot(-25,10,2.1,paper);
+ path('M-18 -8L-11 0Q-7 8 1 7Q9 0 16 3Q27 1 30 6L32 19Q32 37 22 40Q6 43 -8 33Q-18 25 -19 6Z',ink,ink,2);
+ path(angry?'M3 -18L14 -13M22 -13L26 -16':'M-3 -13Q4 -18 13 -15M21 -14Q25 -16 28 -15',null,ink,3.6);
+ if(level>=2&&Math.cos(t*14)>.43)line(6,-8,13,-8,ink,3);
+ else dot(8,-8,2.9,ink);
+ dot(25,-8,2.5,ink);
+ path('M16 -9L21 -1L15 0',null,ink,2.4);
+ path(level===0?'M4 10Q15 14 26 10Q16 25 4 10Z':level===1?'M9 13H25V16H9Z':level===2?'M8 17Q16 5 26 16L25 18Q17 14 8 19Z':'M6 17L11 10L24 11L27 17L22 20L11 19Z',paper);
+ if(level>=3)line(10,15,25,15,ink,1.7);
+ c.restore()
+}
+function meters9(b){
+ const c=b.c,{box,line,dot}=brush(c),s=b.small,z=b.bottom,x=b.cx,d=b.h-z,y=z+d*.5;
+ box(0,z,b.w,d,paper);
+ const level=b.patience>75?0:b.patience>50?1:b.patience>28?2:b.patience>12?3:4;
+ dot(s?78:61,y,s?56:42,red);
+ tomFace(c,s?78:61,y+3,s?1.16:.93,red,level,b.t);
+ const l=s?157:127,r=x-26,ms=s?24:22;
+ const name=(v,a,b)=>type(c,v,a,y-17,ms,ink,'left',b-a,'monospace');
+ name('TRPĚLIVOST',l,r);name('DESIGNATOR 3000',x+26,b.w-25);
+ box(l,y+6,r-l,20,paper,ink,2.5);box(l,y+6,(r-l)*b.patience/100,20,level>1?red:ink);
+ const gap=(x-52)/24,remain=24-b.index-(b.phase==='success'?1:0);
+ for(let i=0;i<24;i++)box(x+26+i*gap,y+5,gap-2,22,i<remain?red:ink)
+}
+function draw9(b){
+ const c=b.c,{box,line,path,local}=brush(c);
+ c.save();c.drawImage(b.gear,0,0,b.w,b.h);
+ if(!slow&&b.shake>0)c.translate(Math.sin(b.t*122)*b.shake*66,Math.cos(b.t*108)*b.shake*47);
+ machine9(b);
+ const over=b.phase==='pop'||b.phase==='lost';
+ if(!over&&b.phase!=='crash'){
+  sheet9(b);
+  if(b.phase!=='last')controls9(b)
+ }
+ c.restore();meters9(b);
+ c.save();
+ for(let [j,z] of b.trail.entries())if(j>0)line(b.cx+b.trail[j-1].x,b.cy+b.trail[j-1].y,b.cx+z.x,b.cy+z.y,red,9-32*(b.t-z.t));
+ if(b.sting>0){c.strokeStyle=red;c.lineWidth=b.sting*60;c.strokeRect(0,0,b.w,b.h)}
+ if(over){
+  const h=b.cy+(b.small?114:69);
+  box(0,b.top,b.w,b.h-b.top,ink);local(b.cx,h,1,()=>{
+   burst(c,0,0,159,18,red,slow?0:b.elapsed*.1);
+   tomFace(c,0,0,2.65,red,4,b.t,pct9(b.elapsed*2.7))
+  });
+  type(c,'¡JODER!',b.cx,h+181,62,paper);
+  type(c,'DOŠLA TI TRPĚLIVOST',b.cx,h+240,32,paper,'center',b.w-56,'monospace')
+ }
+ for(let s of b.sparks){
+  const t=s.t;
+  local(s.x+s.vx*t,s.y+s.vy*t+638*t*t,1,()=>{
+   if(s.letter)type(c,s.letter,0,0,s.size*2.6,s.fill);
+   else box(-s.size/2,-s.size/2,s.size,s.size*1.44,s.fill)
+  },s.spin*t)
+ }
+ if(b.phase==='crash'){
+  c.globalAlpha=smooth9((b.elapsed-1)/1.4);box(0,0,b.w,b.h,paper)
+ }
+ if(b.paused){
+  box(0,0,b.w,b.h,'rgba(24,25,22,.86)');
+  type(c,'Pauza',b.cx,b.h/2,80,paper);
+ }
+ c.restore()
+}
+
+// The last card is a small, animated three-ink print. It is also rendered at
+// the exact moment the glasses meet for the downloadable, full-size PNG.
+const amber='#eba624';
+let toast9=null;
+function pubSign(c){
+ // Single-stroke lettering from the fascia, drawn on its own baseline.
+ const glyphs={
+ A:'M0 40L9 0L18 40M4 25H14',
+ U:'M0 0V31Q0 40 9 40Q18 40 18 31V0',
+ T:'M0 0H18M9 0V40',
+ O:'M0 9Q0 0 9 0Q18 0 18 9V31Q18 40 9 40Q0 40 0 31Z',
+ M:'M0 40V0L9 26L18 0V40',
+ Š:'M17 7C15 -4 0 -2 0 8C0 18 18 22 18 32C18 43 2 43 0 33M4 -9L9 -5L14 -9',
+ K:'M0 0V40M18 0L0 21L18 40'
+ };
+ const {path}=brush(c);c.save();c.translate(271,101);c.transform(1,-.048,0,1,0,0);c.scale(1.13,1);
+ for(let letter of 'AUTOMAT MATUŠKA'){
+  if(glyphs[letter])path(glyphs[letter],null,paper,2.1);
+  c.translate(letter===' '?17:27,0)
+ }
+ c.restore()
+}
+function facade9(c){
+ const {path,box,line,dot,oval,local}=brush(c);
+ box(0,0,1200,940,paper);
+ dot(887,211,213,amber);
+ for(let j=0;j<3;j++)local(1054+j*44,90+j%2*22-j*7,.9,()=>path('M-12 -7L0 0L13 -10',null,ink,4));
+ // Receding avenue and the paving of the corner.
+ path('M0 375L953 333L1200 344V610H0Z',paper);
+ path('M824 491L960 351L1036 351L1200 381V416L1046 373L971 365Z');
+ for(let i=0;i<5;i++){
+  const x=975+Math.pow(i,2)*12;
+  local(x,352+i*i*5,.36+i*.26,()=>{
+   line(0,0,0,-166,ink,9);dot(0,-153,48,ink);dot(-22,-104,40,ink);dot(32,-111,36,ink);
+   path('M0 -63L0 -152M0 -91L-25 -119M0 -119L23 -143',null,paper,3)
+  })
+ }
+ path('M1200 594L877 515L948 493L1200 527Z',amber);
+ path('M0 466L816 466L1200 543L1200 554L815 473L0 474Z');
+ path('M758 610L947 380L934 380L727 610Z',ink);
+ path('M-20 558L854 480L743 498L0 577Z',ink);
+ // White corner house. The upper windows, black sign and awnings follow
+ // the perspective of the street, while the characters face each other.
+ path('M-8 -8H807L963 74V342L807 469L-8 400Z',paper,ink,4);
+ path('M807 -8L963 74V343L807 469Z',amber,ink,4);
+ path('M807 41L963 111V151L807 135Z',ink);
+ path('M807 27L963 99M807 145L963 158',null,ink,3);
+ path('M0 89L774 42Q798 41 807 41V135L0 170Z');
+ path('M0 76L807 27M0 180L807 145',null,ink,3);
+ pubSign(c);
+ for(let i=0;i<5;i++){
+  const x=86+i*153,y=46-x*.05;
+  box(x,y-78,65,78,ink);line(x+31,y-72,x+31,y,paper,5);
+  line(x-7,y+6,x+72,y+2,ink,4)
+ }
+ // Shop sign on the corner, and the little street plate.
+ box(751,3,44,16,amber,ink,2);
+ local(772,90,.9,()=>{
+  path('M-12 -7Q-20 -17 -11 -21Q-6 -28 0 -22Q10 -23 10 -16Q17 -13 12 -7ZM-10 -6V17H10V-6M10 -4H17V9H10M-4 -1V11M3 -1V11',null,paper,2.6)
+ });
+ for(let i=0;i<4;i++){
+  const x=829+i*37,s=1-i*.13;
+  local(x,175+i*3,s,()=>{
+   path('M0 0L22 1V193L0 212Z');
+   path('M0 0L22 1L41 49H14Z',paper,ink,3)
+  })
+ }
+ for(let i=0;i<6;i++){
+  const x=25+i*125,y=208-x*.037,h=138+i*9;
+  box(x,y,83,h,ink);line(x+42,y,x+42,y+h,paper,3);
+  line(x-2,y+h,x+86,y+h,amber,7);
+  path('M'+x+' '+y+'l-23 51 24 -1 0 18 -25 0Z',ink);
+  local(x,y,1,()=>{
+   path('M0 0L84 -3L61 49L-28 51Z',paper,ink,3);
+   path('M-28 51L61 49V56L-28 58Z',amber,ink,2)
+  });
+ }
+ path('M0 375L807 433V469L0 400Z',ink);
+ box(525,244,117,185,ink);box(535,254,97,162,paper);box(540,259,87,152,ink);
+ line(584,259,584,411,paper,3);line(553,345,574,345,amber,5);
+ for(let x of [271,339]){line(x,343,x+16,319,paper,2);line(x+9,343,x+25,319,paper,2)}
+ path('M-10 410L807 475L944 362',null,ink,4);
+ // The tree next to the barrel.
+ oval(158,463,131,12,ink);
+ path('M139 461L149 223L71 157L82 140L155 197L156 79L174 70L171 207L254 119L267 127L169 233L168 461Z',ink);
+ for(let [x,y,r] of [[-2,146,101],[66,122,89],[103,35,142],[203,12,76],[18,261,53],[51,199,50],[136,116,76]])dot(x,y,r,ink);
+ path('M161 190L161 52M161 150L102 99V34M101 99L55 52M161 115L211 66V21',null,paper,4);
+ for(let [x,y,r] of [[-2,4,50],[56,30,26],[28,89,29],[198,4,28]])dot(x,y,r,amber);
+}
+function barrel9(c){
+ const {local,path,box,line,oval}=brush(c);
+ local(600,405,.92,()=>{
+  path('M-67 0Q-90 76 -66 153Q0 179 66 153Q90 76 67 0Z',amber,ink,5);
+  for(let i=-2;i<=2;i++){
+   let x=i*24;
+   path('M'+x+' 7 Q'+(x*1.29)+' 88 '+x+' 158',null,ink,3)
+  }
+  path('M-66 6Q-85 95 -65 151L-42 159Q-56 104 -48 14Z');
+  for(let [w,y] of [[72,27],[76,77],[73,128]])path('M-'+w+' '+y+'q'+w+' 21 '+w*2+' 0',null,ink,11);
+  oval(0,0,68,13,ink);oval(0,0,61,8,paper);
+  for(let y of [34,84,135])line(-56,y,-38,y+3,paper,2.6)
+ })
+}
+function adamFace(c){
+ // Adam. Soft waves, short sideburns and a close-trimmed beard.
+ const {path,dot,line}=brush(c);
+ const face='M-29 -22Q-27 -39 3 -39Q27 -40 31 -20L31 1L28 17Q21 29 12 30Q-3 32 -17 22L-25 9L-30 6Z';
+ const hair='M-31 1Q-41 -27 -28 -34Q-28 -41 -16 -42Q-11 -50 2 -45Q10 -49 19 -43Q29 -43 30 -35Q37 -31 31 -19Q27 -26 18 -25Q11 -24 2 -27Q-7 -30 -13 -25Q-20 -21 -19 -4L-24 -2L-25 -9Z';
+ path(face,paper,paper,11);path(hair,ink,paper,11);
+ path(face,paper,ink,3.8);path(hair,ink,ink,2.4);
+ path('M-28 9Q-41 0 -33 -7Q-29 -11 -23 -6L-21 1',paper,ink,3.5);
+ path('M-26 -34Q-22 -38 -15 -36M-11 -38Q-5 -41 2 -37M7 -38Q15 -38 19 -33',null,amber,2.5);
+ path('M-10 -12Q-5 -16 6 -13M20 -13Q26 -15 29 -12',null,ink,3.3);
+ path('M-8 -6Q-3 -9 5 -6M21 -6Q25 -8 29 -6',null,ink,2.1);
+ dot(2,-5.7,2.65,ink);dot(26,-5.7,2.4,ink);
+ path('M15 -8L19 1L14 3',null,ink,2.3);
+ path('M-22 4Q-15 17 1 21Q14 29 25 19L29 13Q25 30 12 32Q-1 35 -17 23Z');
+ path('M-5 12Q-1 4 11 5Q24 4 26 12Q20 9 11 9Q2 8 -5 12Z');
+ path('M0 12Q13 19 24 11Q12 23 0 12Z');
+ line(9,20,14,20,ink,2.3)
+}
+function friends9(c,tom,reach){
+ const {path,line,dot,box,local}=brush(c),sign=tom?-1:1;
+ c.save();c.translate(tom?752:448,558);c.scale(sign,1);c.lineJoin='round';c.lineCap='round';
+ const outline=(d,f=ink,w=3.5)=>{path(d,null,paper,10);path(d,f,ink,w)};
+ // Chinos, feet and the shell-toe sneakers.
+ for(let k of [-1,1]){
+  const off=k>0?23:-22;
+  local(off,k>0?-7:0,1,()=>{
+   outline(k>0?'M-19 -144L12 -145L13 -99L23 -21L-4 -15L-16 -75Z':'M-20 -145L21 -145L12 -84L-3 -18L-29 -18L-24 -96Z',tom?ink:amber);
+   const x=k>0?7:-18;
+   local(x,0,1,()=>{
+    outline('M-14 -20H10L21 -14Q38 -12 37 -2L34 2H-15Z',paper,3.1);
+    line(-12,-4,34,-4,ink,2);
+    if(!tom){
+     for(let j=0;j<3;j++)line(1+j*6,-15,6+j*6,-8,ink,3);
+     path('M22 -13L26 -4',null,ink,2)
+    }else line(11,-15,16,-11,ink,2.4)
+   })
+  })
+ }
+ outline('M-21 -280H15L18 -220H-22Z',paper);
+ const shirt='M-18 -241L-51 -222L-57 -172L-43 -169L-46 -130L41 -127L37 -177L51 -187L34 -228L15 -241Q7 -228 -18 -241Z';
+ outline(shirt,tom?paper:ink,4);
+ if(tom){
+  c.save();c.clip(new Path2D(shirt));
+  for(let n=-4;n<=4;n++)line(n*14-3,-242,n*14+1,-114,amber,6.6);
+  c.restore();path(shirt,null,ink,3.5);
+  path('M-19 -242L10 -211L-14 -220L-21 -215Z M10 -211L14 -241L27 -222Z',paper,ink,3.2);
+  line(11,-207,17,-181,ink,3.7);
+  for(let i=0;i<2;i++){dot(10+i*3,-199+i*14,7.2,ink);line(7+i*3,-201+i*14,10+i*3,-203+i*14,paper,1.3)}
+ }else path('M-18 -240Q-3 -226 15 -240',null,paper,2.8);
+ // Relaxed hand in pocket.
+ outline('M-54 -179L-65 -145Q-66 -138 -60 -133L-39 -116L-25 -125L-43 -146L-34 -169Z',paper,3.4);
+ path('M-46 -117L-24 -128',null,ink,4);
+ path('M-49 -222Q-55 -217 -60 -175L-29 -164L-23 -201',tom?paper:ink,ink,3);
+ if(tom){line(-58,-137,-44,-149,ink,8);dot(-48,-142,7,ink);dot(-48,-142,4,paper)}
+ if(tom)line(-41,-202,-49,-179,amber,6);
+ line(-53,-181,-30,-173,tom?ink:paper,2.4);
+ // Pivot from the shoulder to the handle. The glass rims meet at x=600.
+ const mx=100+reach*33,my=-186-reach*33,ex=55+reach*12,ey=-151-reach*17;
+ const arm='M34 -202L'+(ex+3)+' '+(ey-13)+'L'+(mx-26)+' '+(my-4)+'L'+(mx-15)+' '+(my+10)+'L'+(ex+6)+' '+(ey+13)+'Q'+ex+' '+(ey+16)+' '+(ex-9)+' '+(ey+8)+'L18 -179Z';
+ outline(arm,paper,3.8);
+ path('M30 -229L56 -193L29 -172L15 -185',tom?paper:ink,ink,3.4);
+ if(tom)line(27,-210,42,-192,amber,6.5);
+ line(29,-179,48,-195,tom?ink:paper,2.6);
+ local(mx,my,1,()=>{
+  path('M-17 -12H-28Q-36 -12 -36 -3V3Q-36 11 -28 11H-17',null,ink,8);
+  path('M-17 -12H-28Q-36 -12 -36 -3V3Q-36 11 -28 11H-17',null,paper,3);
+  path('M-19 -24H19L15 25H-15Z',paper,ink,3.7);
+  path('M-15 -14H15L12 19H-12Z',amber);
+  line(-9,-7,-8,12,paper,3);
+  path('M-19 -16V-24Q-18 -32 -9 -29Q-3 -36 6 -29Q18 -32 19 -24V-16Z',paper,ink,3);
+  path('M-38 3Q-41 -2 -32 -9L-23 -8Q-15 -5 -21 4L-29 10Z',paper,ink,3)
+ });
+ local(0,tom?-268:-278,1.29,()=>{
+  if(tom){
+   path('M-34 2Q-44 -46 -20 -46L8 -48Q33 -50 35 -39Q42 -24 30 -23L29 -10L36 1L32 13Q35 40 19 41Q-8 43 -21 19L-29 11Z',paper,paper,10);
+   tomFace(c,0,0,1,amber)
+  }
+  else adamFace(c)
+ },-.06+reach*.08);
+ c.restore()
+}
+function sign9(c,fraction){
+ const {path}=brush(c);c.save();c.translate(905,803);c.rotate(-.08);c.lineCap='round';c.lineJoin='round';
+ c.beginPath();c.rect(-8,-33,260*fraction,140);c.clip();
+ path('M2 63 Q34 5 61 2 Q59 14 43 63 M9 42 L71 32 M87 34 C74 16 53 60 66 58 Q83 56 106 3 Q89 34 86 55 Q86 63 107 42 C114 31 130 23 129 36 C123 22 98 57 112 57 Q120 56 132 34 Q122 62 136 54 L153 32 L145 57 C180 11 173 35 165 56 C193 22 194 24 187 45 C181 63 209 46 221 39 M20 82 Q127 65 235 74',null,ink,5.6);
+ c.restore()
+}
+function drawToast9(c,rays,reach,autograph){
+ const {line,box,oval,local,dot}=brush(c);
+ c.save();c.setTransform(2,0,0,2,0,0);
+ c.drawImage(toast9.street,0,0,1200,940);
+ c.save();c.translate(600,556);c.scale(1.115,1.115);c.translate(-600,-556);
+ oval(591,553,242,14,ink);
+ barrel9(c);friends9(c,false,reach);friends9(c,true,reach);
+ if(rays>0){
+  c.save();c.globalAlpha=rays;
+  for(let i=-1;i<=1;i++)local(600,292,1,()=>{line(0,-6,0,-29,paper,12);line(0,-6,0,-29,ink,6)},.67*i);
+  c.restore()
+ }
+ c.restore();box(0,610,1200,330,paper);box(0,608,1200,4,ink);
+ c.textAlign='left';c.textBaseline='middle';c.fillStyle=ink;c.font='500 43px Arial, sans-serif';c.letterSpacing='-1.1px';
+ c.fillText('Svět potřebuje víc lidí s dobrým vkusem.',49,685,1102);
+ c.fillText('A já jsem rád, že jednoho takového mám za kamaráda.',49,739,1102);
+ c.letterSpacing='-3px';c.font='900 72px Arial, sans-serif';c.fillText('Všechno nejlepší, Tome.',47,846,807);
+ if(autograph>0)sign9(c,autograph);
+ c.restore()
+}
+function clink9(){
+ if(!sound||!audio)return;
+ const t=audio.currentTime;
+ for(let [f,d,a] of [[884,.56,.05],[1380,.45,.06],[2130,.34,.044],[3020,.23,.031],[4310,.12,.02],[1298,.37,.036]]){
+  const tone=audio.createOscillator(),gain=audio.createGain();tone.type='sine';tone.frequency.value=f;
+  const start=t+(f===1298?.036:0);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(a,start+.002);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+d);tone.connect(gain);gain.connect(audio.destination);tone.start(start);tone.stop(start+d+.02)
+ }
+}
+function gift(fromDuel=false){
+ current=-2;view('gift',1);
+ document.documentElement.style.setProperty('--a',amber);
+ const art=$('post'),street=document.createElement('canvas');
+ street.width=art.width;street.height=art.height;
+ const ground=street.getContext('2d');ground.scale(2,2);facade9(ground);
+ toast9={c:art.getContext('2d'),street,t:0,ink:false,ring:false,drawn:-1};
+ drawToast9(toast9.c,1,1,1);
+ $('save').href=art.toDataURL('image/png');
+ if(fromDuel)$('gift').classList.add('appear');
+ if(slow)toast9.t=3;
+ else toastFrame(0)
+}
+function toastFrame(dt){
+ const a=toast9;
+ if(!a||a.done)return;
+ a.t+=dt;
+ if(a.t-a.drawn<1/36)return;
+ a.drawn=a.t;
+ if(a.t>=1.55&&!a.ring){clink9();a.ring=true}
+ const u=smooth9((a.t-.85)/.7)-smooth9((a.t-2)/.78)*.83;
+ const shine=smooth9((a.t-1.48)/.12)-smooth9((a.t-1.95)/.43);
+ if(slow)drawToast9(a.c,1,1,1);
+ else drawToast9(a.c,shine,u,a.ink?1:pct9((a.t-1.78)/1.13));
+ if(a.t>=3){a.ink=true;a.done=true}
+}
+$('post').onclick=$('againBeer').onclick=()=>{
+ if(!toast9)return;
+ audioOn();toast9.t=slow?3:.82;toast9.drawn=-1;toast9.ring=toast9.done=false
+};
+
 $('replay').onclick=()=>$('confirm').showModal();
 $('clear').onclick=()=>{state={done:[],end:false};persist();menu()};
 function tally(text){if($('tally').textContent!==text)$('tally').textContent=text}
@@ -2306,7 +3219,7 @@ function input(x,y){
  else if(Math.abs(x-864)<83&&y>153&&y<516)twist(clamp(Math.round((y-213)/121),0,2))
  }else if(current===3&&x>=188&&x<812&&y>=126&&y<602){
  pressLamp(Math.floor((x-188)/156)+4*Math.floor((y-126)/119))
- }else if(current===4)stopStamp();
+ }
  dirty=true
 }
 canvas.onpointerdown=e=>{
@@ -2333,7 +3246,7 @@ document.onkeydown=e=>{
 };
 function render(dt=0){
  if(current<0||studioMode)return;
- if(!won)[park,bridge,rose,windows,finalPlay][current](dt);
+ if(!won)[park,bridge,rose,windows][current](dt);
  if(won){speech=Math.max(0,speech-dt);cityFrame()}
 }
 let lastBot=-1,painted=-100;
@@ -2345,11 +3258,12 @@ function frame(t){
   painted=t;
   if(current===-1)for(let i of state.done)if(i>=0&&i<4)liveCity($('atlas').children[i].firstChild.getContext('2d'),i,sceneTime)
  }
+ if(current===-2&&!document.hidden)toastFrame(dt);
  if(studioMode){if(!document.hidden)studioFrame(dt)}
  else if(current>=0&&(dirty||won&&(redraw||current===0&&speech>0)||!won&&(current===0&&(walking||swing<1||fall||greeting||blink||speech)||current===1||current===2&&spin||current===3&&glow||current===4))){
  dirty=false;render(dt)
  }
- if(current!==-2&&(lastBot!==current||!slow&&Math.floor(t/65)!==Math.floor((t-dt*1000)/65))){
+ if(current!==-2&&current!==4&&(lastBot!==current||!slow&&Math.floor(t/65)!==Math.floor((t-dt*1000)/65))){
  const c=$(current===-1?'home':'rival').querySelector('canvas').getContext('2d');c.clearRect(0,0,160,160);
  villain(c,80,80,1.54,P,K,A,clock);lastBot=current
  }
