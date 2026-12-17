@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice</title>
+<title>The Last Good Font — Narozeninová edice 0.5</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -70,7 +70,290 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
  main{width:96%;padding:5px 0}header{margin-bottom:8px;padding-bottom:4px}#game{max-width:none;display:grid;grid-template-columns:min(60vw,calc(160svh - 100px)) 1fr;gap:8px 18px;align-items:center}#surface{grid-column:1;grid-row:1/4}#head,.bottom,#rival{grid-column:2;margin:0}h2{font-size:27px}.bottom{display:grid;gap:6px}.btn{min-height:37px;padding:6px 9px;font-size:14px}#rival{font-size:13px;padding-top:5px;min-height:0}#rival canvas{width:30px}#tip,#tip b{font-size:14px}#tally{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head>
+/* Narozeninová edice / městské hry */
+.cityLabel small{display:block;font:600 clamp(12px,1.15vw,15px)/1.15 Arial,sans-serif;letter-spacing:-.02em;text-transform:none;margin-top:5px}
+#versions{font-size:14px;font-weight:bold;padding:10px 0;display:block;margin-left:auto}
+#game[data-play]{max-width:min(100%,max(675px,calc(155svh - 560px)))}
+#game[data-play="3"]{max-width:970px}
+#game[data-play] .bottom{min-height:74px}
+#game[data-play] .actions{min-width:132px}
+#game[data-play] .actions:empty{display:none}
+#studio{font-variant-numeric:tabular-nums}
+#studio canvas{touch-action:manipulation}
+#studio #wheel,#studio #signs,#studio .bill,#game[data-play="3"] #buttons button.alt{touch-action:none}
+.timebar{height:5px;background:var(--p);overflow:hidden}
+#meterInk{height:100%;background:var(--a);transform-origin:left center}
+.glassTools,.proofTools,.captions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.glassTools,.proofTools{padding:0 16px;min-height:44px;border-bottom:1.6px solid;font-weight:700}
+.proofTools b,.glassTools b{font-size:18px;letter-spacing:-.035em}
+#switchTime,#allProofs{padding:12px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:bold}
+#allProofs,#stars{color:var(--a)}
+/* Two proof cards */
+#options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px}
+.option{border:2px solid;text-align:center;transition:box-shadow .12s}
+.option span{display:block;font:700 19px/40px monospace;letter-spacing:-.04em}
+.option.right span{color:var(--p);background:var(--k)}
+.option.wrong{border-color:var(--a);color:var(--a)}
+#ticks,#chips{display:flex;gap:4px;padding:0 18px 17px}
+#ticks i,.chip{flex:1;height:7px;border:1px solid}
+#ticks .active{background:var(--a);border-color:var(--a)}
+#ticks .ok{background:var(--k)}
+#ticks .fail{background:repeating-linear-gradient(-40deg,transparent 0px,transparent 2px,var(--a) 2px,var(--a) 4px);border-color:var(--a)}
+@media(hover:hover){.option:hover{box-shadow:0 0 0 4px var(--a)}}
+/* Window and spectrum */
+#lightTable{display:grid;grid-template-columns:47% 53%;place-items:center;padding:1.5%}
+#arch{width:100%;position:relative}
+.captions{justify-content:center;gap:0;letter-spacing:-.035em;font-weight:700}
+.captions span{width:50%;text-align:right;padding:0 12px}
+.captions span+span{text-align:left;border-left:2px solid}
+.chip{height:14px;border:1.5px solid}
+.chip.active{outline:2px solid;outline-offset:1px}
+#wheel{cursor:crosshair;touch-action:none}
+/* Moving signs */
+#game[data-play="1"]{max-width:min(100%,max(600px,calc(147svh - 575px)))}
+#range5{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:1000/598;container-type:inline-size}
+#backdrop{width:100%;height:100%;object-fit:cover}
+.wanted{display:grid;grid-template-columns:13% 26% 18% 21% 22%;place-items:center;border-bottom:2px solid;padding:7px 4px;line-height:1;height:55px;container-type:inline-size}
+.wanted strong{background:var(--k);color:var(--p);font-weight:900;padding:.36em .3em;font-size:3.1cqw}
+.sample{font-family:var(--label),Arial,sans-serif;line-height:1.08;display:inline-block;font-size:4.7cqw;font-weight:400;letter-spacing:-.015em}
+.s0{font-family:'Comic Sans MS','Chalkboard SE',Signal0,cursive;font-size:4.1cqw}
+#intro5,#signs{position:absolute;inset:0;display:grid;place-items:center}
+#intro5{background:rgba(18,19,17,.15)}
+.placard{width:90%;padding:3% 3% 2.5%;background:var(--p);border:2px solid;box-shadow:6px 6px var(--k);transform:rotate(-2deg);text-align:center}
+.placard .bold{font-size:7.8cqw;line-height:1;margin:1% 0 3%}
+.placard small{font-size:2.9cqw;letter-spacing:.08em}
+.row5{display:flex;justify-content:space-between;align-items:center;gap:1%;border-top:1.6px solid;padding:2.6% 0;font-size:3.4cqw}
+.row5 b{font-size:3.3cqw}.row5 .sample{font-size:4.1cqw}.row5 .s0{font-size:3.65cqw}
+.row5.safe{padding-bottom:.8%}.row5.safe .sample{font-size:3.3cqw}
+#signs{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);padding:1% 2%;gap:1%;cursor:crosshair}
+.bill{position:relative;visibility:hidden;width:94%;height:77%;cursor:crosshair;transform:rotate(var(--tilt));color:var(--k)}
+.bill.up,.bill.hit{visibility:visible}
+.bill.up{background:var(--p);border:.6cqw solid;box-shadow:.8cqw .8cqw 0 var(--k);animation:pop5 .16s ease-out both}
+.bill > div{height:100%;display:grid;place-items:center}
+.bill .sample{font-size:7.2cqw;pointer-events:none}
+.bill .s0,.bill .s8{font-size:6.25cqw}
+.bill i{display:block;position:absolute;left:0;right:0;bottom:0;background:var(--a);height:.94cqw;animation:shrink5 var(--life) linear forwards;transform-origin:left center}
+.bill small{position:absolute;top:-1.6cqw;left:-1.6cqw;background:var(--k);color:var(--p);width:4cqw;height:4cqw;line-height:4cqw;font-size:2.5cqw}
+.bill.hit:disabled{opacity:1;pointer-events:none;animation:hit5 .38s ease-out forwards}
+.bill.hit strong{display:inline-block;font-size:7cqw;background:var(--k);color:var(--p);padding:0 .2em;transform:rotate(-6deg)}
+.bill.hit.penalty strong{background:var(--a)}
+#signs[inert] .bill i{animation-play-state:paused}
+@keyframes shrink5{to{transform:scaleX(0)}}
+@keyframes pop5{from{transform:translateY(25%) rotate(0) scale(.8)}to{transform:rotate(var(--tilt))}}
+@keyframes hit5{to{transform:translateY(-46%) scale(1.25);opacity:.2}}
+@media(max-width:850px){
+ #game[data-play] .bottom{min-height:0;gap:9px}
+ #game[data-play] #rival{margin-top:10px;padding-top:8px;min-height:55px}
+ #game[data-play] .actions{width:100%}
+ #game[data-play] .actions .btn{min-height:46px}
+ #game[data-play] #tip{max-width:none}
+ #game[data-play] #head{align-items:center}
+ #game[data-play] #tally{font-size:17px}
+ #game[data-play] h2{font-size:clamp(25px,7vw,34px)}
+ #game[data-play] #tip b{margin-bottom:1px}
+ #options{gap:9px;padding:10px}
+ #ticks,#chips{gap:3px;padding:0 10px 11px}
+ .glassTools,.proofTools{padding:0 11px;min-height:40px}
+ .glassTools b,.proofTools b{font-size:16px}
+ .wanted{height:43px}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #range5{aspect-ratio:1.07}
+ .bill{height:65%}
+ #options{grid-template-columns:1fr;gap:8px;padding:10px;justify-items:center}
+ .option{width:min(100%,calc(79svh - 226px));min-width:238px;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:stretch}
+ .option span{grid-row:1;grid-column:1;display:grid;place-items:center;writing-mode:vertical-rl;font-size:16px;line-height:30px}
+ .option canvas{grid-column:2;grid-row:1;align-self:center}
+ .option:not(.wrong):not(.right) span{writing-mode:horizontal-tb}
+ #game[data-play="3"] #tip{min-height:63px}
+ #game[data-play="3"] #rival{font-size:14px}
+ #lightTable{display:flex;flex-direction:column;padding:0 0 2%}
+ #arch{width:100%;display:flex;justify-content:center;align-items:center}
+ #glassView{width:min(49%,21svh)}
+ .captions{position:absolute;inset:0;justify-content:space-between;font-size:14px}
+ .captions span{width:26%;text-align:center;padding:0 2px}
+ .captions span+span{text-align:center;border:0}
+ #wheel{width:min(90%,40svh)}
+ .chip{height:11px}
+ #switchTime,#allProofs{font-size:13px}
+}
+@media(max-height:735px) and (orientation:portrait){
+ main:has(#game[data-play]){padding-top:4px}
+ header:has(~ #game[data-play]){margin-bottom:7px;padding-bottom:1px}
+ #game[data-play] #head{margin-bottom:6px}
+ #game[data-play] #tip,#game[data-play] #tip b{font-size:15px}
+ #game[data-play="3"] #tip{min-height:50px}
+ #game[data-play] .bottom{margin-top:8px}
+ #game[data-play] .actions .btn{min-height:42px;padding:7px}
+ #wheel{width:min(84%,36svh)}
+ #glassView{width:17svh}
+ #range5{aspect-ratio:1.25}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #game[data-play]{max-width:none;grid-template-columns:min(59vw,calc(140svh - 114px)) minmax(0,1fr);gap:6px 14px}
+ #game[data-play="1"]{max-width:none}
+ #game[data-play="3"]{max-width:none;grid-template-columns:60vw minmax(0,1fr)}
+ #game[data-play] .bottom{display:grid}#game[data-play] .actions .btn{padding:6px 7px;min-height:37px;font-size:14px}
+ #game[data-play] #tip,#game[data-play] #tip b{font-size:14px}
+ #game[data-play] #tally{font-size:14px}
+ #game[data-play] h2{font-size:22px}
+ #game[data-play] #rival{font-size:12px;gap:6px;margin-top:0}
+ #game[data-play] #rival canvas{display:none}
+ .wanted{height:36px}
+ #game[data-play] .glassTools,#game[data-play] .proofTools{min-height:32px}
+ .option span{font-size:14px;line-height:24px}
+ .captions{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.bill.up,.bill.hit:disabled{animation:none!important}}
+
+h1{letter-spacing:-.075em;line-height:.84}
+#versions:after{content:" →"}
+.cityLabel .arrowOut,.cityLabel .checked{position:relative;display:block;width:.66em;height:.66em;border-top:.11em solid;border-right:.11em solid;flex-shrink:0;margin-right:3px}
+.cityLabel .arrowOut:after{content:'';position:absolute;top:-.07em;right:-.04em;width:.91em;height:.1em;background:currentColor;transform:rotate(-45deg);transform-origin:95% center}
+.cityLabel .checked{height:.36em;width:.72em;border:0;border-bottom:.12em solid;border-left:.12em solid;transform:rotate(-45deg) translateY(-.1em)}
+@media(min-width:851px){#game[data-play="2"]{max-width:min(100%,max(565px,calc(148svh - 585px)))}}
+@media(max-width:600px) and (orientation:portrait){
+ #wheel{width:min(86%,max(209px,calc(57svh - 180px)))}
+ #glassView{width:min(44%,max(103px,calc(27svh - 82px)))}
+ #game[data-play] h2{letter-spacing:-.055em}
+ #game[data-play] #head{margin-bottom:8px}
+ #game[data-play] .bottom{margin-top:10px}
+ #game[data-play] .btn{font-size:15px}
+ #game[data-play="2"] #tip{min-height:64px}
+}
+@media(max-width:365px){#game[data-play] #tally{font-size:15px}#game[data-play] h2{font-size:23px}
+#game[data-play] .btn{font-size:14px}.glassTools b,.proofTools b{font-size:14px}#switchTime,#allProofs{font-size:12px}
+#game[data-play="2"] #tip{min-height:58px}}
+@media(max-width:850px),(max-height:550px) and (orientation:landscape){
+ .bottom{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-height:736px) and (max-height:800px) and (orientation:portrait){
+ main:has(#game[data-play]){padding-top:10px}
+ header:has(~ #game[data-play]){margin-bottom:10px}
+ .option{width:min(100%,calc(76svh - 226px))}
+}
+@media(max-height:628px) and (orientation:portrait){
+ #wheel{width:32svh}
+ #glassView{width:15svh}
+ #game[data-play="2"] #chips{display:none}
+ #game[data-play="2"] .bottom{gap:4px;margin-top:5px}
+ #game[data-play="2"] #tip{min-height:0}
+ #game[data-play="3"] .option{min-width:0;width:min(100%,calc(68svh - 178px))}
+ #game[data-play="3"] #tip{min-height:58px}
+ #game[data-play="3"] .bottom{gap:4px}
+}
+
+/*
+Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue) ComicNeue-LightItalic.ttf: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue) ComicNeue-Regular.ttf: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue) ComicNeue-Italic.ttf: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue) ComicNeue-Bold.ttf: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue) ComicNeue-BoldItalic.ttf: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)
+Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font), with Reserved Font Name "Lobster".
+Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names "Creepster"
+Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
+Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Signal0;src:url(data:font/woff2;base64,d09GMgABAAAAAAUYAA4AAAAACOAAAATHAAIAxAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbYhwgBmAAbBEICohohzABNgIkAywLGAAEIAWCNgcgGx0HUZQPTgHg54FtLHwUtlfh6Yk1FCt7hjXqLThMKOt/4dOyIZ7/577fPve93zDMlMbxMPIwU1EirTDigEoTikeKiv9QnTZbaiaoQKUpfFKSI578eXDeoRIXD8eHLOUdYCvvf4Bw6hOX0+akemx5icUZ/VitsWnZBk4wsDV1gXUJBdoFyFm2DQkrCxbP/O1Us4CdEAwBqut2RK8BuY4BK5Rg27tmiDBa+Gb03d+tI8KAAFplTDlVxgDMEICpaNF+tQq9lfXrN7xEBBWn2/wWWYd6qjOIo+d3kdzQIwUU0o+rjo8SG/mtyWyqukw0PwmxA/JdI+k19MIgVTWFXqQMzoITeNDPljWWAlCmMdm6MmjDN7hjayZNGDagtxDBSATzaKEPWmbOvy+P5INdT/Pxqn9kvGDjelo4TkUuLn05Hh5tCpWKldNo7I03pXvZG+eBsjm2hgUMO2JrePIElFEo7I2+vbPahQ/o5AkbhaoxgJUvYk7+4VmjYeVUnygWir9EYIAKN6c3BSWf+BXeLQQjT8LUqU/HFeptxcCZdeIP2Sl6t3J3IHkPfoFkfMCO05sa0NyymARlqfRmYVF0sAWIQn3G6ZcLCczICc5cSQrCoHegXe67wnmZ6RhSkiuTvMPTAJrjgdLcGjh2Nm06gszwSmHl1AVby1IlcsV256LdPwTLvWw963f3Av8cuH7A0Xjc3CQHL+R8qEtBrLxXAd6UPeG+/Z/3m7Ha1rkuKDxgrS3BSexDyysfGoBm6C4OzfIw21hrhLoZVNqaagb5qGmHm3g0EDlwtwi8TfVFRg5gl7HEsWeWG/cSx9fp9itSVjdxM1AUN9N2xkUJZvq5aOt5xCvbxmS5WuIPcXy9vIbmUjqW1koykraq7oQoodhwOz3zwBQtM5DOXc3H1Wiv66utHmFqY1iR5G6rYk9MH0OHqCAmloeO4baEormWpI+6cag6OGeM1NePMrIyLY91N9A2E/vwFUIS4vwyWPSCop9kfFTkFEpE5ZT15YiQxIuWryJ1DEEc/i4dA90BhHcxRvoFRBS6gxia0R2EIz/fByIYb8MueAciMrQxzo6Vv3/fNDTIxDYklAneLocOIIfKsJDwsJSrGgmRUD/BoZYoIPYoUphdCnTAgxjP5+tBLxBcRE4H3iaaeuaawjnxYAUOIXiHb8aF0/OIKLIxEsfrrOuFb8QDEmOIsXaCqa1pQaKdiX6IqU68sd07Jem3SPj/l3ZVlhG20BOVPJF0U1H+igmBQUYvDSULHCJB3nCXFSgtu00kOKS5E22t9AyDHbxcfCz1RduIuH5uRhcGPmkp5Xk8gVzuwW9mrCejZOOmqC0kAEF5+/uUR0K5jf4Z7uYH3td4B98HJo9Ndb/V25oSvYon9vUhlyw4uGcI8dhgjRjNLaTOsSUB5Q+ZUK37yaYGbUr0NjLiu+YtwDBoc4UB4lKvC7i0/XjmXRMjnjWlz8t0o5tuSdOx4MzcQ49umcweq0altgM0qFGnRYwXSikQy85BIwO4kPnQBN2sQ9oqYF+jOSl2tcm4YWa5mMHdjAQNqjIcq7FqP6RkkZEpChJr1esx2nQaHF/VOvYwxzPP4gjqu7aFSS8XwwXSUyZkB6TKgEZaEz3h7G7jgwg=) format('woff2');font-display:swap}
+@font-face{font-family:Signal1;src:url(data:font/woff2;base64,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) format('woff2');font-display:swap}
+@font-face{font-family:Signal2;src:url(data:font/woff2;base64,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) format('woff2');font-display:swap}
+@font-face{font-family:Signal3;src:url(data:font/woff2;base64,d09GMgABAAAAAAVEAA4AAAAACIAAAATxAAIZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmAAXBEICogMhk0BNgIkAyALEgAEIAWDEAcgG7oGIxE2a29qEPxFgm2I2n6oFyI40WSpNQqb23Nw2La9EGpbB4tHQmSA7yz6/htBtN/r7L0fIFBJW8uAtiqujJ5cWciwkBWq+g3gtXblLQOrJeg+38oX4fce5uA2gUvJxIt4SJhoW84PgPxfAri6VL+OH/DXWBEK4pe296nWQEq3VuiNH6hZiqVTQEISqsAYRd2mihfRj+xBApWAJIQSIVCuU7dYsmzNFqUKkAMwrs8EyV/1mYNXzmmFSbsLMRJVikgDyQ2r+35iH/FZkRlOWnd0+xZ/LHI5K/MV3QwLLaZBH0uvDAnONcoEKljx6mqlkmKLHHTUcedczjFOXHpy/ttbr7z02IPiWVzk1JxSCmpRQawnvn/U5OmZJIS4tr2SXrRatINlFIRp1VwIYthd5ACD0BtXAHD9skrdzylykMXhdc+BkxUcfngeBFs73QYWViYGAwgsrSOBLS3swg11EAj37ooQP7B4dmCFw08bSOf167BQp5QFfR7owgCEV3doec+NsMCsvoGNHI0vWIjfdgkgbN6AQijKTnzCIkAcADnJsgFGYBfCTbnhMRwec752s+EbANU+DhJWr4cyT97fidSLHX4YQRYw8fp1VgzBeGQdCkHogXjbKGfTW9LuGedHkNs4qOrbFWkf4+tm5dYRgVDyxLbhk+OLAFiWrDE2Ktv0mRN27eNiIb7gaCxvhD0HTi42cPh5ECQSQBfCTT2kaW0JQldw+Ktay/cDTNSPtgBA3KjwMtzQMBU3DBIWRwFwptn3c///rTGp6Hf58RkBnDOzYhl0BC3ZpNSUJJ3/8tx0XpHWMfObqMwXjHvyPFGSnvlGExMYuqwqrfh7dpuT4+8pCxW5AEzvCJAEgz4/QstOjYhXbpqv+fz0s93ogXCqSLZATJ0xWRmtEWROVUZRR2qBMyGvIbF5fO1x/pIJFQXuCiktpb02p5kMuesjNhcg7tK+NlewmVGJ/OYnBhGc0PS9TnYIYjLgleItWsAAdXJ0/uH5JLhwl406HnjQImrEH1fJ7W+Et9yozM3T1VAzluO3VShpKx5kZvso4yAcyBbOp2fCyxNoQx5BzxTgCcEw7XcK26DRNzBMETDhrWwvasqRfE3l7weRsXJ96QygMba3Xva27VZZboxv4ym8ScdgzVtdacyRLopR20O7af9LxcmtlX3ps5MimeMWuVGbPSlkzt3QWltsgM9nMLRRM9RQlg+xccLYJXy4Ghc2NqsKpz7m8GLakQ9SVU1TZvSxKGa0MtdkYHknxuYAkgPDOAl7KTvLqu6ur4xcH7mFf2eGBmZyKtpuvkZRIorC85NlKGkpKOQoqyTZ5an4rBipmTobBSNUqZv5LDStLGLBbs8DAqnt2Se38I5vzeN/aQ3pKwy/X//wb+W8EW/zV+mSPlAsgaAdlNITiKhY/2udUmDIpBjN8/gMDgStNL6Ox+0WxapCjKveyJWaJlPD+mJfiV0yUaAG+CQIodonMrHfvNm8t0CFIgurvzum1xinWV/4rlehu812E4CaIW2tQZEJYZdKHocVaWCbG2e/deWlmDs5cFuVlbf12vWjgjeMlalxPKv2IVWNyHYiJCgq1yvX1qbkIyGZbUV7olk26kjnOQbG/jH6J+hVa3NHH1Nz9GdCqjk/qQab7epSk4fE8/JoKQymByDX0cKPj0pxs7qu9lt5UAAAAA==) format('woff2');font-display:swap}
+@font-face{font-family:Signal4;src:url(data:font/woff2;base64,d09GMgABAAAAAAQMAA8AAAAAB6gAAAO0AAQAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgXAcSgZgP1NUQVRaAFQRCAqDOIJ5ATYCJAMcCxAABCAFg0AHIBtUBgieg3GbHM4RGkVqtJkQ+j8L8fCwVnt/ZHdOJSGinsiXEQsVmoUmnsxKY3/Ky39BndIpjawwmUJf1hnQrm/fJ7n/Adhx966z+r+pUzmWiw2QucGimqeM5dktjokP8lykpQ1RuUIFKhckINap3ciSRKKTyn0yZ/AjKVALSISQC4FqU3Si58yrbQWf3VNIBuH7ESeF8CNDWAHhaKhciAaTHN6LFODQF25AMEpczKoUwo5NgkJiAxq7IJZKALoBACoEAOSVUwn0qKjBACCkyhJEMheLTCo/gwKlUpmctk4fycjYQdXjMIA4dlaOwBohRAfgqSoVwsV8SXIZcvLR9BPcmlXJSy+S/a9OniKRIQBg1eq6FjhgIVy+/t8FFF+SLUBAti1/iR4YIRRStKIwBHn8BD9NZAKc3y/CBCEOnhmSEYVIJc0CEEhiIjggBDGWvAykEknMBAiQQIgDj6DNAGoVEpmFOAoIrsjyZsxeW22ysQAAISpqQCiDepRxA08BGSDMlRORDfB0o53cZ6aYmaOrdKZYaNbXrNZqP9IYzq0LdbrqVRoNNz5qa1brX3Uf0mg+HKaZqrqN1foPnaw2ryAHNVtCzfROGHmsHpJd5hCb66xv3GjMPc+225p1HTGT2JZrLrDH/hOqOv206bv0JeTvRtq/y4W2079XLyEunl1Mfd14WHGlbP2axlcbWk9f9lqd1JG6QFReVy+ryJhuWDpUuBgX1ae1+T/855js07N01f0aOH1zeWy/L+3hErP60o51+Mxo/+XF92I3iyRjAwXD6elCWLAt+BYTINwg7vdsTWXSa6yCS+XZuaLyWYh+0v9u+7udNrFBaa8znA3fo78HDNvFnbh4eCc077mi1Xc+WWyzDtW08ms2L7PU/zBrVmVOTm0dAK4hkJk17heTOuCY+9OaKsDP8eUbAP+q8jXQWimbKVkLqQQEv7HIZ7hwofsKGIKy45lEZVIAy7PbVmb/YUFabEHySWt6CZYjUDYACQKG6jySiqwKXazEUK9LTBTuoekZzSDmxjmGlGCIUOuzKcaCtXviBPDyUZwI1kGcgYnilcxkG61QQkllCiImJIKxkiVKko7VSoTDqqKAcRBWI0RJgjMCYxUZg4koITxWJBEMU+FlS5BASAwTGTMs3ggluQQIT46XQEwpo7TEOagwRCZVMaV5Nqodl86LKSmwUsVLDJvmoIyTbtypMoxINNx24OTgBiqY2AghZnm70zhJUh10FQyccXPQuw1RoID/V+CFAQ==) format('woff2');font-display:swap}
+@font-face{font-family:Signal5;src:url(data:font/woff2;base64,d09GMgABAAAAAAPwAA8AAAAAByAAAAOWAAMD1wAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgQwcNgZgP1NUQVRaAEwRDAqDRIMzATYCJAMUCwwABCAFgzIHIBv8BUCO0SdjwFGPJw7Uc0TEw//v72mfc+/9/w3ENE5MjgqFbixlEksBq1cfry41pXl/2X29noXUS3L81VszvSCiE1NnZLaMTtllyu/+T+VsTSzBdZYYxGwtinUNKujWUwx20gfspL5yC7i9ZAWQ6pymJnq4QzIBOoVnZxcYDUghVCEw0io5jLeUVDWB54ExRQeeRxReC54n+6kBPBnD32PsBK8YwJylqFJNIy2cHa0iTLyBrPQfMcYDTIcxUuz1IiwlhDgb+xpJTBATJATFQqDWS/lEo91oiSDmacNQXhASWDwI+Be276gtBawBHcB/Dg8vJCCgrm/3MJ+REDoFkxlhGeYcRyUUDM4dkSgKg47Rfh1KwBiYyBdCRigOCEGszCcoUkYYQIDk7DwambG1wEidlHYbQNCKY+ua+5v9tf6w3xUACKnT9T07hAZGYgQu4zMAqIBUpJzRTFynuLoaO16y23hzArOvj5uarFtsNt6dobm3p5aW5tYOx1kZJsaMNVlPEDrHlutvRWpBZ6LVxpusj+r0dD1YYPA4brclvYgYCL5rsTD7IISSCbCNThvT2dsfY/2Hbs2P2BeHzINv+d39zc693hmqubNt6MU98efo155aMTWJLShJ5OXkun/Pl8VUrmah2klbGA5gPpPO+2/Z+DLMZSzho7x/qU7D7tb272W+tlVjXo7iGKfdqR3QXqmT9hM++G25FDjS6LaaxJzM+tCkUo+BiAWmJma0r6gmuzY2qtVhGPInuIwUfpg7eNowMfG8Yf6gV0ZchrfO/OHTepf8rH7+sNRv3aXIbSiprTk+J2vOT2xzHypyKXCnSR3NidnZTYnaz+VGIWxxxpfhLxctcb9yzjHE69ZPOKpstknas5lTuaEA4DyEUs7etzl+7bXL+t3N6gCe/XaIAeBzec4xWPc/6p8BYYQEwfDk/9G0+awtrX86Mmhl08H4l8zXWWfrok352GiBZhUjELBptCuKqBbAHSwIY92B1HmESwRXQLPUBzSACQWz9MuCQln7B2GswxhimXtEJdyyvULEoDEKmUhCYQnixIuHNZHwsAbEAIIisDoKQoPHorB8QygJoVBhYSQUNUiVIVYskYySDBkQg0Xox6cJQqTDExAGlCqWct92o7F0+qlUMla4RjKRQT+dZAUIHU4LnsIaJQywRDF1NJNl1jSaIEUrGZdLXpNvrj+n1Yqvv68c9d5NxjICeg2OAAAA) format('woff2');font-display:swap}
+@font-face{font-family:Signal6;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ0AA8AAAAAB5QAAAPcAAQaXgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgUIcKgZgP1NUQVQqAFwRCAqERINeATYCJAMcCxAABCAFgxQHIBsXBgguBmM3TXSrs9TK6ETIm3VCfvT+/BAP/3+o973MSdm8RHJi0fJYtLTWEy5owXq8ZAVuxT78/3eje9/M/IYS6gSSSJZ1Ek5xgdZsRfZAr5psFsSRyhns7sWa6qTqf3But7Q93UP9syiUJJYokUzjFTFtJLJaCtpO/ssCTJ2qCeVisVzO1yJdYBHZHdvfQg/aQU9vXNA5BdYCrcUK6rVtyVEEe0iCCzlcuIg9euwhAroASSoS2jY2cKeAsDhgvmTXlgNTB/9GzzNWXQ5kdE4XuaZ4vox71YiK8l5cbHlBrUkyOgYNTXTfGo1QTTex74wocaoOQjWJuJsIAfmJJQE42/4grsEmoovgUT7K21NDLWxCpIbqkfsDtQMSBxAgj6gJgA2UNAlTCCzg3gsKaxGAJAh0AxIqgToabMc7gb4p+ZRLtjylajQUwThn27Jh0bSJkA3e1CIWhAXoQwt+APwDgCpAipAccw0YNIswY8SGXz0QtOv5pI3c74C73G4JzklVZJUBGO6VYLnvTz5iw9p67Wi6CxkwnMox8oRgWGfXyyy10OBWnwSdgyyPtBa91XnW6Fdo6ci2r0UUEqnI4YqbyaOZDhgeIbhLvg9JNKLAQHDtFiSCSLb0etxOi57P/L7l83fMRzpvGe5Ht+ZI54sbLYOWnKq3TKOmJOlo0SJP84ZY8zjzuiKP1LRiDxtcwf2/2VDsmdouX2nh+8XNK3LpSrPQLyoZgSWK2TWFl9bBJNjfOlY75sIKfGAyf8aRzgsEfEFeDpaUkBXO1NMPVEwb1PFnCmAZlfQxoOIqbrsvVFTBBcXLPznpr4Mi6paZerGW3JF2zI9WxQJywWVZKhEI7aRUqpUNLtttE/hECcvzVYWVW/0/lfIsmbz+w+lXcpCDpVVgtKFlUGY4L6DYMib+LY+tYdEnGYne/3d9G+uAKB0UX3kPGgeaBdYbRFpFtsd7j1r7OfoB4AMC1VmGaVuDWSbL7R8ZRb8B8PtjE0OAv2DvC+CXf3qh9oAoAQKH3MovqoVLoY+o1CCOgcRkCFjHDvjxYxIUuEQP4acfBBBoOExFq1UtL5RVCuAbYMRr9eFj+uLNxzv44XYXK2gQoBtCAonmXdtXhUpNqhUpUKiWmg0r1hyoxSmEUYtUo0G2UnnUolSrUAyTG1vsrU6tQhWq1VAzwqJalWq4sGSpQBE5qE4OC7kqlLm/rVChQClMvgrlatWwTK0HCDAWu2i1HIwDn5gDCbD0ahE/W82OBWtWbLkqkI9qhcAaqawYjjOLWbYs5MHUc2KqoJE2KzDWnOVLlwjzLQBK+ZVSNgA=) format('woff2');font-display:swap}
+@font-face{font-family:Signal7;src:url(data:font/woff2;base64,d09GMgABAAAAAAOIAA0AAAAABjQAAAM4AAEaoAAAAAAAAAAAAAAAAAAAAAAAAAAAG1YcKgZgAEwRDAqDDIJwATYCJAMUCwwABCAFg1QHIBspBQCehbFjbUQikWudq69LPHx/b577S+PttAZrVnuKRzQTwAoYkgg+g8/LnyS7BfgqODVWrTdbQd8+Cb7rJvQ/gHbtgB86Fx9NCyjSRjqyYVCkR+KBjqIQ384/gf5pNJD3Fnwift1qDOP6FC31dEKPrhSgY80TPYtls6C2EDRJoYYH/B0ac0mDFArw1HjoBRQoFbxUC8Upk66stmWPGYTA4bywps+CD+WFrwPEyEfmv9hGfVVgaHUFmrR5DM0AwkaHaxoLgtVUJf7voObkj1MHAAEUGX8PYIoGGchBD4PCDTz+oKOARmMJcJqSIN5ptlsyN/eXA02VfJI6oAR0oAKvgG8AFF2X0qjKQU1HxUqkDo27qqbSxGmjnLNPCVeaeI5T/S+sXM96nomf3r25X7xQnnxmSojfbtx54EQ9hRfR96wzv+xrTdonX5xGTSSYMIsfXnKAonILNx5UVqZVoVL0XVKe3Eu6c0fLutl3n255F/U+DfwPVezjrJq26sYLE71TrfI1/SLqLFNinCpiAoNl0wWfgo4wwRU5wszgVOMdxmaGATucU45t/10wFSio9JzP/fDF9t9k/MHDNbw5o1yHOIsI1g9W71qNpxMGR+OutHcc0eB4jGhsPJMwNB5/paMd0dAo/gryXqK+joN79nQc7hvoPLJ7d+chPFUfnl0ZDqnUuWUk3GXkpe91Ta8vSu2YmrP7N3v9jzVGisqvOxJaiyZdAAgQk22fpRlsqXrwNwVj+YcAf4slMoD/hNCnsEuFN38PKIpoQED9+T8HKLawY114g0LosoiFY6GEBZ4+0itlCMnlYAeh5KcEdNCxWgEGVSgC0QNinqIWOjxNISznzN6cB54vLRxdOawThSPTrkGVCpWaEPZEHBCe3Hlw53Jt4YEQakc0aZeGU0tASoxgNash0KgDEa1DFQnxokWI1v1NKhEZJBpJNGipWp+IxZFqQqQQqCNBWGIJNOFYckWwqohISDV2us3TTS2XqJv2TaYELCKVjIT0blcBzm6OQtyoqg4SHlzfdmYWVDyPQC0/kTi1xB373HkLQuSSaNRkqZTTF6KrNKpMObLpck6zBqKHMQBprG0gAA==) format('woff2');font-display:swap}
+@font-face{font-family:Signal8;src:url(data:font/woff2;base64,d09GMgABAAAAAASwAA8AAAAACHAAAARVAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgXgcMAZgP1NUQVREAFQRCAqFVIRhATYCJAMkCxQABCAFgwwHIBvoBqOibjBKowj+SMjJ8FqJEEtZYrkpRzAUEcviZChv/MgtHp7f339r73sf7/8jJUYoFDkpEomq79eJUwKbUCckNiOdoTxrigWclZKuiJRMV8LvjJyZtL373kv4aupUzliWx3DuLQS5IAVXB61Ne1jstaClXrFA0c4hXqBywaoRrGu37UKXf/l5NK9tLXkJY4+LwBAghdAVAn0LJKOvWFVYCZx3dyrFwHm/kiMCzkdQTAqc0aEUgTi8VykFhgiEWk9X6AqJrnQUHect6OgQSrX+8lelv3Pl6+gvlF9O7T8L5W957x1dClOfOkKlFNtaagsINahkrKVdX5wDRiNsTffitLsl+9xcT1yLHGQtYP06TmwTHhmEPLywLRvSIHBgI6x6XFrUW+IBAnJa4piOJoSuxARUzEY9tZ+PUQAHj6NiihuK2hgUiMmJoxIy3AEESFSYgCYwAd0SwJCuVNsIxSGDlYLKSymvK7fLYdkra2VFwL2FKMVohB4YB2jwllj8sUMhxVIxZpyjv4MlTQqxoKM2rWZvn9c09eub2nEmdTimxZW3xgMyoPq6zmREA7J1oNXGFZ2uaVwncTBwo7W88qg6Q6KsPrbVuLxhaxrDa67cfdn2en6bAY2mGdEFV+GkSasB3+JwGlc7Bjy+LUN6SXLr9CtdXNF2nYTnxfs1ra0ZT5FA1ZQ2vuaqxmTkOmXw2sPpe/6YbOMqr2mNB1fAwNUHGko/cplMmKZUTSbOBFcdIbnHP6ECHwv8luPzbTSub4C3bF0/TeR9n/AiwJJgDQ9/lBJc7vwwRnyz2zO1e1zVHRFlkFIXhOTBDDiHE1A+39AXM+zi/iHQnyQccmh1UaDcoHEqp6CntCy/ZzC7vKQvPa+nxsje6GID61qQ27mAgLvuwY4hfunZXozgVKej5XV5shCQ67y6ij8QxWWlssPj+OWRO65ps5G+pyzCjUGOQfVITmFPaVlhz0h2ddVodkF3eWlBz2hOZb8/4Z0OI95phL8/4ZOGwD7pROBz3CjoEMQXLiz8NEotzi36769BVh+UGyHLZruGRT9xsPHazDTKslwMhCPii2QhxTEKh+oIKbfY0jfyj72t93amYZbVQCwcnlAoDwbeBi2C1tZ3O1qvSA/f5UCJPN0y5WjHZHUHALh0WaDH1We/Z7ZYJP7umtA+wos/TsDbtcmkbvlX8RMX2hIE/6unuqNrTMV3W0W2lwUCTA6zKQV8sx2U563JedPjtDVpwzbO6wr0zEEFAYsaA5WojQDX0WAY5TpMXffR6h6tAVumeYi0IaEAQ94EKA5xKjA36tNluTP2TwYZuU5KAjx8GEg4hjBhIJX4OCBFZKQwKhxKSigMpJSSjBAHS0+mUQPgk+kqmAGxSYzc7I2HQPAIjI5MjQnGIiOByKcmJsCBQVURQyG7I4Eq8upSyorFSmdRjK06oiKgekgcGOOUqMEpGMmD+fMCLOUZboaSogHlmkUEAAAA) format('woff2');font-display:swap}</style></head>
 <body><main>
 <header><div id="brand"><div class="mark"></div><small>Narozeninová edice</small></div><button id="back" class="back" hidden>← Všechna místa</button>
 <button class="sound" id="sound" aria-pressed="true" aria-label="Zvuk"><i><b></b><b></b><b></b><b></b></i><span>Zvuk</span></button></header>
@@ -82,12 +365,12 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 <button id="finale" hidden class="btn"></button>
 </div>
 <section id="shelf"><div class="meter"><span id="progress" class="mono"></span><div class="tokens" id="tokens"></div></div>
-<div id="atlas"></div></section>
+<div id="atlas"></div><button id="versions" class="plain" aria-pressed="false">Původní hry</button></section>
 </section>
 <section id="game" hidden>
 <div id="head"><div><small id="place"></small><h2 id="name"></h2></div><div id="tally"></div></div>
 <div id="surface"><canvas width="2000" height="1240" id="art" tabindex="0"></canvas>
-<div id="cameo"><canvas id="face" width="32" height="32"></canvas><span></span></div></div>
+<div id="studio" hidden></div><div id="cameo"><canvas id="face" width="32" height="32"></canvas><span></span></div></div>
 <div class="bottom"><p id="tip" aria-live="polite"></p><div class="actions" id="buttons"></div></div>
 <div id="rival" class="bot"><canvas width="160" height="160" aria-hidden="true"></canvas><div><small>Designator 3000</small><span id="line"></span></div><button id="again" class="plain">↻ Znovu</button></div>
 </section>
@@ -244,6 +527,7 @@ function buttons(...items){
  return items.map(([name,fun,alt])=>{let b=document.createElement('button');b.className='btn'+(alt?' alt':'');b.textContent=name;b.onclick=fun;dest.append(b);return b})
 }
 function view(section,i){
+ leaveStudio();
  for(let id of ['home','game','gift'])$(id).hidden=id!==section;
  $('brand').hidden=section!=='home';$('back').hidden=section==='home';$('cameo').classList.remove('show');
  [P,K,A]=i===undefined?['#f6f1e2','#1b1b19','#e73a22']:cities[i].slice(2);
@@ -260,12 +544,12 @@ function menu(){
  $('finale').hidden=n!==4;$('finale').textContent=state.end?'Otevřít přání':'Poslední zásah';
  $('tokens').replaceChildren();
  for(let i=0;i<4;i++){let el=document.createElement('b'),ok=state.done.includes(i);el.textContent=ok?letters[i]:'·';el.className=ok?'on':'';$('tokens').append(el);
- let b=$('atlas').children[i];b.lastChild.lastChild.textContent=ok?'✓':'↗';b.children[1].hidden=ok;b.ariaLabel=cities[i][0]+(ok?' – obnoveno':'')}
+ let b=$('atlas').children[i];b.lastChild.lastChild.className=ok?'checked':'arrowOut';b.children[1].hidden=ok;b.ariaLabel=cities[i][0]+' – '+gameLabel(i)+(ok?' – obnoveno':'');b.querySelector('small').textContent=gameLabel(i)}
 }
 function makeAtlas(){
  cities.slice(0,4).forEach(([name,sub,p,k,a],i)=>{
  const btn=document.createElement('button');btn.className='city';btn.style.cssText='--paper:'+p+';--ink:'+k+';--delay:'+(slow?0:.55+i*.24)+'s';
- btn.innerHTML='<canvas width="900" height="600"></canvas><canvas class="stain" width="900" height="600"></canvas><div class="cityLabel">'+name+'<span></span></div>';
+ btn.innerHTML='<canvas width="900" height="600"></canvas><canvas class="stain" width="900" height="600"></canvas><div class="cityLabel"><div>'+name+'<small></small></div><span></span></div>';
  for(let j=0;j<2;j++){let c=btn.children[j].getContext('2d');c.scale(1.5,1.5);if(j)stain(c,i);else city(c,i)}
  btn.onclick=()=>openCity(i);$('atlas').append(btn)
  })
@@ -274,6 +558,7 @@ function openCity(i){
  current=i;won=false;view('game',i);$('place').textContent=cities[i][0];$('name').textContent=cities[i][1];
  $('tally').textContent='';$('again').hidden=false;fx([196,294],.105,'triangle');
  art=layer(c=>{c.scale(W/600,H/400);city(c,i)});
+ if(i>0&&!classic)return enterStudio(i);
  [startPark,startBridge,startRose,startWindows][i]();
  canvas.ariaLabel=$('tip').innerText;render()
 }
@@ -547,6 +832,499 @@ function windows(dt){
  glow=Math.max(0,glow-dt);tally(count(lamps)+' / 16')
 }
 
+// City challenges. Both routes earn the same letter, so old saves still work.
+let classic=false,studioMode=0;
+const stage=$('studio'), names5=['Výhled za příplatek','Odstřel písem','Barvy vitráže','Oko grafika'];
+function gameLabel(i){return classic?cities[i][1]:names5[i]}
+$('versions').onclick=()=>{
+ classic=!classic;
+ $('versions').textContent=classic?'Zpět k novým hrám':'Původní hry';
+ $('versions').setAttribute('aria-pressed',String(classic));
+ menu();fx([410,550])
+};
+function launchRequested(){
+ const key=new URLSearchParams(location.search).get('hra'),i=['letna','pisma','barvy','oko'].indexOf(key);
+ if(i>=0)openCity(i)
+}
+function mixList(a){
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function leaveStudio(){
+ studioMode=0;stage.hidden=true;stage.replaceChildren();canvas.hidden=false;
+ $('game').removeAttribute('data-play');$('surface').removeAttribute('style');
+ stage.onpointerdown=stage.onpointerup=stage.onpointercancel=stage.onpointermove=null;
+ stage.onclick=null;stage.className='';
+}
+function enterStudio(i){
+ studioMode=i;stage.hidden=false;canvas.hidden=true;
+ $('game').dataset.play=String(i);
+ $('name').textContent=gameLabel(i);
+ [null,startShooter,startGlass,startProof][i]()
+}
+function studioFrame(dt){
+ if(studioMode===1)shootFrame(dt);
+ if(studioMode===2)glassFrame(dt)
+}
+function studioKey(e){
+ if(e.repeat&&!(studioMode===2&&e.key.startsWith('Arrow')))return;
+ if(studioMode===1&&/^[1-6]$/.test(e.key))fireAt(+e.key-1);
+ if(studioMode===3){
+ if(['ArrowLeft','1','a','A'].includes(e.key))chooseProof(0);
+ if(['ArrowRight','2','b','B'].includes(e.key))chooseProof(1);
+ if(e.key==='Shift')overlayFix(true)
+ }
+ if(studioMode===2&&e.key.startsWith('Arrow')){e.preventDefault();glassAdjust(e.key,e.shiftKey)}
+ if(['Enter',' '].includes(e.key)&&!['back','again','sound','switchTime','allProofs'].includes(e.target.id)){
+ if(e.target.tagName==='BUTTON'&&e.target!==action&&!(studioMode===3&&proof.picked!==-1&&e.target.classList.contains('option')))return;
+ e.preventDefault();if(action&&!action.disabled)action.click()
+ }
+}
+document.addEventListener('keyup',e=>{if(studioMode===3&&e.key==='Shift')overlayFix(false)});
+function best(key){return state.records?.[key]??0}
+function rememberScore(key,value){
+ state.records??={};state.records[key]=Math.max(best(key),value);persist();
+ return best(key)
+}
+function restored(key,score,summary,remark){
+ const high=rememberScore(key,score);
+ leaveStudio();win();render();
+ note(summary,'Získáváš písmeno '+letters[current]+'. Rekord '+high+(current===2?' %.':' b.'));
+ quip(remark);
+ canvas.ariaLabel=summary;
+ const back=$('buttons').firstChild;
+ let play=document.createElement('button');play.className='btn alt';play.textContent='Ještě jednou';play.onclick=()=>openCity(current);
+ back.before(play)
+}
+function setMeter(percent){
+ const el=$('meterInk');if(el)el.style.transform='scaleX('+clamp(percent,0,1)+')'
+}
+const measureBar='<div class="timebar"><div id="meterInk"></div></div>';
+
+
+// Popping signs. The posted brief, not the typeface itself, defines an intruder.
+const signs=['Comic Sans','Lobster','Creepster','Bangers','Inter','Roboto','Oswald','Lato','Montserrat'];
+let hunt;
+function sample(i){return '<span class="sample s'+i+'" style="--label:Signal'+i+'">'+signs[i]+'</span>'}
+function startShooter(){
+ hunt={status:'ready',score:0,correct:0,wrong:0,secs:24,targets:[],spots:[],chain:0,peak:0};
+ stage.innerHTML=`<div class="wanted"><strong>+100</strong>${[0,1,2,3].map(sample).join('')}</div>
+ <div id="range5"><canvas id="backdrop" width="1600" height="992"></canvas>
+ <div id="signs"></div><div id="intro5"><div class="placard"><small>Směrovky na most</small><div class="bold">Co sem nepatří?</div>
+ <div class="row5"><b>+100</b>${[0,1,2,3].map(sample).join('')}</div>
+ <div class="row5 safe"><b>−100</b>${[4,5,6,7,8].map(sample).join('')}</div></div></div></div>${measureBar}`;
+ $('backdrop').getContext('2d').drawImage(art,0,0,1600,992);
+ for(let i=0;i<6;i++){
+ const b=document.createElement('button');b.className='bill';b.disabled=true;
+ b.onpointerdown=e=>{if(e.button===0){e.preventDefault();fireAt(i)}};
+ b.onclick=e=>{if(e.detail===0)fireAt(i)};
+ $('signs').append(b);hunt.spots.push(b)
+ }
+ tally('24 s');
+ note('Střílej jen po čtyřech písmech nahoře.','Správný zásah +100, omyl −100. Cíl je 500 bodů.');
+ quip('Na most bych dal něco hravého. Třeba Creepster.');
+ [action]=buttons(['Spustit střelnici',runHunt])
+}
+function runHunt(){
+ if(studioMode!==1)return;
+ const h=hunt;h.status='live';h.time=0;h.step=0;h.queue=[];
+ for(let wave=0;wave<3;wave++){
+ const n=4+wave,order=mixList([...Array(n).fill(1),...Array(n).fill(0)]);
+ let bad=mixList([0,1,2,3]),good=mixList([4,5,6,7,8]);
+ for(let j=0;j<2*n;j++){
+ const list=order[j]?bad:good;
+ let v=list.shift();list.push(v);
+ h.queue.push({at:wave*7.5+j*7.5/(2*n),id:v,life:2.85-wave*.38})
+ }}
+ $('intro5').hidden=true;stage.className='live';
+ [action]=buttons(['Pauza',holdHunt,true]);
+ note('Střílej po písmech z horní lišty.','Cíl je 500 bodů. Klepni na ceduli nebo použij klávesy 1 až 6.');
+ shootFrame(0)
+}
+function holdHunt(){
+ const h=hunt;if(studioMode!==1||!['live','hold'].includes(h.status))return;
+ const paused=h.status==='live';h.status=paused?'hold':'live';$('intro5').hidden=!paused;
+ if(paused)$('intro5').innerHTML='<div class="placard"><div class="bold">Pauza</div>Terče počkají.</div>';
+ action.textContent=paused?'Pokračovat':'Pauza';$('signs').inert=paused
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&studioMode===1&&hunt.status==='live')holdHunt()
+});
+function fireAt(slot){
+ const h=hunt,t=h.targets.find(t=>t.slot===slot);
+ if(!t||t.dead||h.status!=='live')return;
+ const b=h.spots[slot],ok=t.id<4;
+ t.dead=true;t.until=h.time+.38;h.score+=ok?100:-100;b.disabled=true;
+ if(ok){h.correct++;h.chain++;h.peak=Math.max(h.peak,h.chain);fx([390+Math.min(h.chain,8)*46,735],.065,'triangle');
+ if(h.chain===4)quip('Dobře. Mám ještě tučnější verzi.');
+ if(h.correct===10)quip('Zbývá mi už jen WordArt.')}
+ else{h.chain=0;h.wrong++;quip('Díky! '+signs[t.id]+' jsem chtěl vyhodit taky.');fx([196,103],.13,'triangle')}
+ b.className='bill hit'+(ok?'':' penalty');
+ b.innerHTML='<strong>'+(ok?'+100':'−100')+'</strong>';
+ tally(h.score+' b. · '+Math.ceil(h.secs-h.time)+' s')
+}
+function shootFrame(dt){
+ const h=hunt;if(h.status!=='live')return;
+ h.time=Math.min(h.secs,h.time+dt);
+ setMeter(1-h.time/h.secs);
+ tally(h.score+' b. · '+Math.ceil(h.secs-h.time)+' s');
+ for(const t of h.targets){
+ if(t.until>h.time)continue;
+ const b=h.spots[t.slot];b.className='bill';b.disabled=true;
+ if(!t.dead&&t.id<4)h.chain=0
+ }
+ h.targets=h.targets.filter(t=>t.until>h.time);
+ while(h.step<h.queue.length&&h.time>=h.queue[h.step].at){
+ const t=h.queue[h.step++],free=mixList([0,1,2,3,4,5].filter(n=>!h.targets.some(u=>u.slot===n)));
+ if(!free.length)break;
+ t.slot=free.find(j=>j!==h.last)??free[0];h.last=t.slot;t.until=h.time+t.life;
+ const b=h.spots[t.slot];
+ b.style.setProperty('--tilt',((Math.random()-.5)*8)+'deg');b.style.setProperty('--life',t.life+'s');
+ b.innerHTML='<div>'+sample(t.id)+'</div><small>'+(t.slot+1)+'</small><i></i>';
+ b.className='bill up';b.disabled=false;h.targets.push(t)
+ }
+ if(h.time<h.secs)return;
+ h.status='over';
+ const msg=h.score+' b. · zásahy '+h.correct+'/15 · omyly '+h.wrong;
+ if(h.score>=500)return restored('shoot',h.score,msg,'A mně přišel ten most tak hezky nečitelný.');
+ const high=rememberScore('shoot',h.score);
+ $('intro5').hidden=false;
+ $('intro5').innerHTML='<div class="placard"><small>Cíl 500 bodů</small><div class="bold">'+h.score+' bodů</div>Rekord '+high+' b.</div>';
+ note(msg,'Nejsi si jistý? Počkej na další ceduli.');
+ quip('Ještě je místo na druhou řadu cedulí.');
+ [action]=buttons(['Další pokus',()=>{startShooter();runHunt()}])
+}
+
+// A stained-glass proof. Turn for hue, move radially for chroma.
+let glass, timedInk=false;
+const tint=(h,s)=>'hsl('+h+' '+s+'% 52%)';
+const angleOf=(x,y)=>(Math.atan2(y,x)*180/Math.PI+450)%360;
+const rad=a=>(a-90)*Math.PI/180;
+function startGlass(){
+ const a=Math.random()*360;
+ glass={round:0,colors:Array.from({length:8},(_,i)=>[(a+i*137.5+Math.random()*34)%360,i<4?100:[66,39,82,53][i-4]+Math.random()*10-5]),points:[],index:null};
+ stage.innerHTML=`<div class="glassTools"><b id="process"></b><button id="switchTime" aria-pressed="false"></button></div>
+ <div id="lightTable">
+ <div id="arch"><canvas width="840" height="728" id="glassView"></canvas>
+ <div class="captions"><span>Vzor</span><span>Tvůj odstín</span></div></div>
+ <canvas width="1080" height="1080" tabindex="0" aria-label="Barevný kruh. Táhni nebo použij šipky a potvrď tlačítkem." id="wheel"></canvas>
+ </div><div id="chips"></div>${measureBar}`;
+ $('switchTime').onclick=()=>{timedInk=!timedInk;timeLabel();setMeter(timedInk?glass.t/10:1)};
+ const w=$('wheel');
+ w.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||glass.locked)return;
+ w.setPointerCapture(e.pointerId);glass.index=e.pointerId;dye(e)
+ };
+ w.onpointermove=e=>{if(glass.index===e.pointerId&&!glass.locked)dye(e)};
+ w.onlostpointercapture=w.onpointercancel=w.onpointerup=()=>glass.index=null;
+ quip('Vybral jsem osm odstínů podle monitoru v tiskárně.');
+ prepGlass()
+}
+function timeLabel(){
+ $('switchTime').textContent=timedInk?'Čas '+Math.ceil(glass.t)+' s · vypnout':'Bez času · zapnout 10 s';
+ $('switchTime').setAttribute('aria-pressed',String(timedInk))
+}
+function prepGlass(){
+ const v=glass;v.locked=false;v.dirty=true;v.t=10;v.touched=false;v.sat=v.round>=4;
+ v.h=(v.colors[v.round][0]+80+Math.random()*200)%360;v.s=v.sat?70:100;
+ $('process').textContent=(v.sat?'Odstín + sytost':'Odstín')+' · '+(v.round%4+1)+'/4';
+ $('wheel').style.cursor='crosshair';$('switchTime').disabled=false;
+ timeLabel();setMeter(1);
+ tally((v.round+1)+' / 8');
+ note('Sjednoť barvy. Cíl je 60 %.',v.sat?'Kolem dokola měníš odstín, ke středu ubíráš sytost.':'Táhni po kruhu, až zmizí předěl uprostřed vitráže.');
+ if(v.round===4)quip('Teď přidám trochu šedi. Tu má každý rád.');
+ [action]=buttons(['Potvrdit barvu',lockGlass]);action.disabled=true;
+ if(v.round===0||v.round===4)buildDisc();
+ chips();paintGlass()
+}
+function chips(){
+ $('chips').innerHTML=glass.colors.map(([h,s],i)=>'<div class="chip '+(i===glass.round?'active':'')+'" style="'+(i<glass.points.length?'background:'+tint(h,s):'')+'"></div>').join('')
+}
+function buildDisc(){
+ const disc=document.createElement('canvas');disc.width=disc.height=1080;
+ const c=disc.getContext('2d');c.scale(3,3);c.translate(180,180);
+ const rim=c.createConicGradient(-Math.PI/2,0,0);
+ for(let i=0;i<=12;i++)rim.addColorStop(i/12,tint(i*30,100));
+ c.beginPath();c.arc(0,0,162,0,tau);c.fillStyle=rim;c.fill();
+ if(glass.sat){
+ const grey=c.createRadialGradient(0,0,0,0,0,162);grey.addColorStop(0,'rgb(133,133,133)');grey.addColorStop(1,'rgba(133,133,133,0)');
+ c.fillStyle=grey;c.fill()
+ }
+ c.lineWidth=1.5;c.strokeStyle=K;c.stroke();
+ for(let i=0;i<60;i++){c.rotate(tau/60);c.beginPath();c.moveTo(0,-166);c.lineTo(0,i%5?-170:-176);c.stroke()}
+ glass.disc=disc
+}
+function paintGlass(){
+ const v=glass,[h,s]=v.colors[v.round],color=tint(v.h,v.s);
+ const c=$('wheel').getContext('2d');c.clearRect(0,0,1080,1080);c.drawImage(v.disc,0,0);
+ c.save();c.scale(3,3);c.translate(180,180);
+ function mark(h,s,r,filled){
+ const d=1.62*s,x=Math.cos(rad(h))*d,y=Math.sin(rad(h))*d;
+ c.beginPath();c.arc(x,y,r,0,tau);
+ if(filled){c.fillStyle=K;c.fill()}
+ c.strokeStyle=K;c.lineWidth=5;c.stroke();c.strokeStyle='#fff';c.lineWidth=2.5;c.stroke()
+ }
+ mark(v.h,v.s,10,false);
+ if(v.locked)mark(h,s,4,true);
+ c.restore();
+ const m=$('glassView').getContext('2d');m.save();m.scale(2,2);
+ const {dot,rect,line}=tools(m,2);rect(0,0,420,364,P);
+ // Two lobes share one edge, so a perfect match erases the seam.
+ m.translate(210,179);
+ for(let j=0;j<16;j++){
+ m.rotate(tau/16);
+ m.beginPath();m.moveTo(0,-112);m.quadraticCurveTo(-55,-147,0,-174);m.quadraticCurveTo(55,-147,0,-112);
+ m.fillStyle=j%2?P:A;m.fill();m.lineWidth=4;m.strokeStyle=K;m.stroke();
+ dot(0,-154,5,K)
+ }
+ dot(0,0,146,K);dot(0,0,141,P);dot(0,0,134,K);
+ m.beginPath();
+ for(let i=0;i<12;i++){
+ let t=tau*i/12;
+ m.arc(92*Math.cos(t),92*Math.sin(t),36,t-1.11,t+1.11)
+ }
+ m.closePath();m.clip();rect(-150,-150,150,300,tint(h,s));rect(0,-150,150,300,color);
+ m.restore();v.dirty=false
+}
+function selectDye(h,s){
+ const v=glass;if(v.locked)return;
+ v.h=(360+h)%360;v.s=v.sat?clamp(s,0,100):100;v.touched=true;v.dirty=true;action.disabled=false
+}
+function dye(e){
+ const b=$('wheel').getBoundingClientRect(),x=360*(e.clientX-b.left)/b.width-180,y=360*(e.clientY-b.top)/b.height-180;
+ const d=Math.hypot(x,y);selectDye(d<.01?glass.h:angleOf(x,y),d/1.62)
+}
+function glassAdjust(key,fine){
+ const n=fine?1:4,v=glass;
+ selectDye(v.h+(key==='ArrowLeft'?-n:key==='ArrowRight'?n:0),v.s+(key==='ArrowUp'?n:key==='ArrowDown'?-n:0))
+}
+function glassFrame(dt){
+ const v=glass;if(v.locked)return;
+ if(v.dirty)paintGlass();
+ if(timedInk&&v.touched){
+ const last=Math.ceil(v.t);v.t=Math.max(0,v.t-dt);setMeter(v.t/10);
+ if(Math.ceil(v.t)!==last)timeLabel();
+ if(!v.t)lockGlass()
+ }}
+function accuracy(h,s,u,z){
+ const gap=Math.min(Math.abs(u-h),360-Math.abs(u-h));
+ const e=Math.hypot(gap*Math.sqrt(s*z)/100,(s-z)*.88);
+ return clamp(Math.round(100-Math.max(0,e-1.6)*1.75),0,100)
+}
+function lockGlass(){
+ const v=glass;if(!v.touched||v.locked)return;
+ v.locked=true;v.index=null;const [h,s]=v.colors[v.round],score=accuracy(h,s,v.h,v.s);
+ v.points.push(score);paintGlass();chips();
+ $('wheel').style.cursor='default';$('switchTime').disabled=true;
+ fx(score>=85?[392,494,660]:[294,330],.085);
+ tally(score+' %');
+ note((score===100?'Přesná shoda!':score>=85?'Výborný odhad.':score>=65?'Těsně vedle.':'Tady je ještě rozdíl.')+' '+score+' %','Tečka ukazuje vzor, kroužek tvoji volbu.');
+ [action]=buttons([v.round===7?'Výsledek':v.round===3?'Přidat sytost':'Další barva',()=>{
+ if(v.round<7){v.round++;prepGlass();return}
+ const mean=Math.round(v.points.reduce((a,b)=>a+b)/8);
+ if(mean>=60)return restored('glass',mean,'Průměrná shoda '+mean+' %','Tohle mi vyšlo na displeji úplně jinak.');
+ rememberScore('glass',mean);tally(mean+' %');note('Průměrná shoda '+mean+' %. Cíl je 60 %.','Zkus porovnat obě poloviny bez časového limitu.');
+ [action]=buttons(['Zkusit bez času',()=>{timedInk=false;startGlass()}])
+ }])
+}
+
+// 12 original print and UI layouts. Each has three independent defects.
+// Coordinates refer to a 360 × 202 proof and also drive the review loupe.
+const faults=[
+ [['Vinylová deska má být kulatá.',18,28,139,145],['Druhý řádek začíná jinde než zbytek textu.',157,78,185,40],['Tečka za číslem utekla pod účaří.',274,133,61,44]],
+ [['Čas promítání splývá s podkladem.',10,124,145,59],['Číslo řady má jiný řez než číslo sedadla.',263,36,74,60],['Spodní perforace nenavazuje na horní.',222,127,51,70]],
+ [['Prostřední šipce chybí polovina hrotu.',278,72,65,58],['Prostřední šipka má silnější tah.',278,72,65,58],['Dolní šipka nesedí na ose textu.',277,137,68,59]],
+ [['Jedna cena přetéká z lístku.',240,102,119,50],['Jedna cena není zarovnaná doprava.',201,96,146,52],['Mezi cenou a Kč schází mezera.',218,139,126,49]],
+ [['Kolečko spínače vyjelo z dráhy.',246,74,108,52],['Jeden vypínač má jiné rohy.',245,134,106,58],['Prostřední popisek je výš než vypínač.',16,65,225,62]],
+ [['Název výstavy zasahuje do data.',18,88,228,104],['V názvu je mezera uprostřed slova.',12,93,248,62],['Jeden znak v názvu vyskočil nad ostatní.',96,16,56,70]],
+ [['Jeden záběr ztratil původní poměr stran.',129,42,103,125],['Mezi fotkami má být stejně místa.',101,37,136,135],['Prostřední fotka je o kousek níž.',125,38,109,141]],
+ [['Číslo spoje se nevejde do značky.',12,41,95,85],['Tečka neleží na lince mezi zastávkami.',142,123,80,54],['Jeden popisek není pod svou zastávkou.',119,157,128,40]],
+ [['Čas zprávy překrývá její text.',178,77,151,63],['Odpověď je nalepená na levý okraj bubliny.',100,133,79,51],['Druhá bublina má jinak zaoblené rohy.',302,133,45,57]],
+ [['V první řadě se dvě sedadla překrývají.',195,62,92,42],['Jedna řada má menší rozestup.',54,99,248,79],['Jedno sedadlo vybočuje ze sloupce.',104,139,58,50]],
+ [['Nápis se nevejde do tlačítka.',16,116,331,72],['Text tlačítka je posunutý ke kraji.',24,116,310,71],['Symbol plus má nestejně dlouhá ramena.',262,115,74,67]],
+ [['Značka má přes sebe druhý, posunutý otisk.',11,17,144,158],['V názvu Reformát chybí čárka nad A.',192,85,45,63],['Mezi R a E je mezera, E se dotýká F.',182,43,80,54]]
+];
+const topics=['Gramodeska','Vstupenka','Směr k bráně','Kavárna','Nastavení','Výstava','Fotopás','Jízdní řád','Zprávy','Místenky','Tisk','Značka'];
+function drawLayout(c,id,level,show=false){
+ const d='#201f3c',p='#fff0ce',a='#ab9afa',e=level===0,m=level===1,f=level===2;
+ c.save();c.scale(3,3);
+ function box(x,y,w,h,fill=d,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
+ function disc(x,y,r,fill=d){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=fill;c.fill()}
+ function stroke(x,y,u,v,s=2,col=d){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=s;c.strokeStyle=col;c.stroke()}
+ function txt(t,x,y,size,fill=d,weight=700,align='left',font='Arial, sans-serif',max=355){
+ c.fillStyle=fill;c.font=weight+' '+size+'px '+font;c.textBaseline='middle';c.textAlign=align;c.fillText(t,x,y,max)
+ }
+ function mono(t,x,y,size=15,fill=d){txt(t,x,y,size,fill,700,'left','monospace')}
+ function arrow(x,y,w,skipHead){stroke(x-15,y,x+13,y,w);c.lineJoin='miter';c.beginPath();c.moveTo(x+1,y-12);c.lineTo(x+14,y);if(!skipHead)c.lineTo(x+1,y+12);c.lineWidth=w;c.strokeStyle=d;c.stroke()}
+ function center(t,x,y,n,col=d){txt(t,x,y,n,col,700,'center')}
+ box(0,0,360,202,p);
+ switch(id){
+ case 0:
+ box(0,0,360,202,a);c.save();c.translate(88,100);c.scale(e?.59:1,1);
+ disc(0,0,70);for(let r of [62,55,48,41]){c.beginPath();c.arc(0,0,r,3.54,5.05);c.strokeStyle=p;c.lineWidth=1.5;c.stroke()}
+ disc(0,0,26,p);disc(0,0,6);c.restore();
+ mono('LP / 33 RPM',175,37);txt('NOČNÍ',175,75,35);txt('LINKA',m?197:175,109,35);
+ stroke(175,133,333,133,2);mono('STRANA',175,157);txt('01',275,156,25);disc(310,f?172:162,3);break;
+ case 1:
+ box(0,0,360,202,d);box(9,12,342,178,p,7);box(245,12,106,178,a);
+ disc(245,12,11);disc(f?231:245,190,11);
+ for(let i=0;i<11;i++)box(i>6&&f?230:244,29+i*14,2,7);
+ mono('KINO / JIHLAVA',25,39);txt('PREMIÉRA',24,91,36,d,900,'left','Arial',205);
+ box(23,126,134,46,d);txt('20.30',37,151,31,e?'#393653':p);
+ mono('ŘADA',270,40);txt('04',270,74,37,d,m?400:800);stroke(269,101,328,101);
+ mono('SEDADLO',270,120,13);txt('12',270,151,37);break;
+ case 2:
+ ['Brána','Centrum','Náměstí'].forEach((s,i)=>{const y=36+i*65;
+ box(8,y-28,344,56,i===1?a:p);disc(34,y,15);center(i+1,34,y+1,17,p);txt(s,67,y+1,27);
+ c.save();c.translate(311,y+(i===2&&f?9:0));arrow(0,0,m&&i===1?10:4,e&&i===1);c.restore()});break;
+ case 3:
+ box(0,0,360,52,d);txt('KAFE U BRÁNY',21,28,24,p);disc(323,23,11,a);stroke(308,38,338,38,3,p);
+ ['Espresso','Filtr','Cappuccino'].forEach((s,i)=>{
+ const y=82+i*41;
+ txt(s,21,y,22,d,400);txt([55,65,79][i]+(f&&i===2?'':' ')+'Kč',i===1?(e?381:m?309:338):338,y,22,d,700,'right');
+ if(i<2)stroke(21,y+19,338,y+19,1.3,a)
+ });break;
+ case 4:
+ ['Vibrace','Zvuky','Reklamy'].forEach((s,i)=>{let y=39+i*62;
+ txt(s,23,y-(f&&i===1?9:0),25);box(257,y-18,77,36,i===2?a:d,m&&i===2?3:18);disc(e&&i===1?251:i===2?276:315,y,13,p);
+ if(i<2)stroke(23,y+31,333,y+31,1.5,a)
+ });break;
+ case 5:
+ box(0,0,360,202,a);disc(286,62,48,d);box(238,62,96,117,d);
+ for(let i=0;i<4;i++){stroke(247+i*22,161,289+i*13,54,4,p)}
+ txt('P',17,56,65);txt('A',58,56,65);txt('P',103,f?45:56,65);txt('ÍR',146,56,65);
+ txt(m?'ŽI JE':'ŽIJE',17,e?151:123,63,d,900,'left','Arial',214);mono('VÝSTAVA  /  5. 5.',21,171,17);break;
+ case 6:
+ box(0,0,360,202,d);
+ for(let j=0;j<12;j++){box(11+j*29,10,16,10,p,2);box(11+j*29,182,16,10,p,2)}
+ for(let i=0;i<3;i++){c.save();c.translate(12+115*i+(i===1&&m?10:0),36+(i===1&&f?8:0));
+ box(0,0,106,130,p);c.beginPath();c.rect(0,0,106,130);c.clip();
+ c.fillStyle=a;c.beginPath();c.ellipse(53,53,i===1&&e?18:36,36,0,0,tau);c.fill();
+ for(let j=0;j<4;j++){let h=33+((i+j)%3)*14;box(2+j*28,130-h,23,h,d);box(7+j*28,136-h,5,10,p);box(16+j*28,136-h,5,10,p)}
+ c.restore()}break;
+ case 7:
+ mono('SPOJ  /  PŘES MĚSTO',18,22);box(18,44,77,65,d,9);center('12',57,80,e?77:43,p);txt('Na výstaviště',112,80,30,d,700,'left','Arial',230);
+ stroke(42,143,315,143,6);[43,180,314].forEach((x,i)=>{let y=i===1&&m?126:143;disc(x,y,11);disc(x,y,5,a);
+ center(['Tržnice','Vltavská','Výstaviště'][i],x+(f&&i===1?16:0),176,16)
+ });break;
+ case 8:
+ box(0,0,360,202,a);disc(36,34,21);center('T',36,35,23,p);txt('Tomáš',69,36,24);
+ box(15,69,309,50,p,19);txt('Zvětšíme to logo?',32,95,21,d,400);mono('9.41',e?167:259,95,15);
+ box(110,131,235,54,d,f?5:19);txt('Ani o pixel.',m?110:128,159,21,p);mono('9.42',276,159,15,p);break;
+ case 9:
+ box(0,0,360,202,d);box(66,20,228,4,p);center('PLÁTNO',180,42,15,a);
+ for(let i=0;i<3;i++)for(let j=0;j<6;j++){
+ const x=58+j*43+(i===0&&j===5&&e?-23:i===2&&j===1&&f?9:0),y=69+i*41-(i===2&&m?12:0);
+ box(x,y,29,25,(i===1&&j===3)?a:p,5);box(x+1,y+28,27,3,a)
+ }break;
+ case 10:
+ box(0,0,360,202,a);mono('NÁKLAD',25,29);
+ txt('250 ks',22,77,46);box(253,40,66,41,p);box(261,49,66,41,d);box(269,58,66,41,p);
+ box(25,122,310,57,d,6);center('PŘIDAT TISK',m?126:158,153,e?52:24,p);
+ stroke(282,151,310,151,4,p);stroke(296,f?143:137,296,f?159:165,4,p);break;
+ case 11:
+ function symbol(x,y,col){box(x,y,57,57,col);disc(x+86,y+28,28,col);disc(x+28,y+86,28,col);box(x+58,y+57,56,57,col)}
+ if(e)symbol(31,53,a);symbol(20,42,d);
+ txt('R',161,75,44);txt('E',f?205:193,75,44);txt('FOR',223,75,44);
+ txt(m?'MAT':'MÁT',161,119,44);stroke(161,151,325,151,4);break;
+ }
+ if(show&&level>=0){
+ const [,x,y,w,h]=faults[id][level];c.lineWidth=5;c.strokeStyle=p;c.strokeRect(x,y,w,h);
+ c.setLineDash([6,4]);c.lineWidth=3;c.strokeStyle=d;c.strokeRect(x,y,w,h)
+ }
+ c.restore()
+}
+
+let proof;
+function proofDeck(batch){
+ const phases=[[],[],[]];
+ topics.forEach((s,id)=>phases[(id+batch)%3].push(id));
+ return phases.flatMap((group,level)=>mixList(group).map(id=>[id,level]))
+}
+function startProof(long=false){
+ const batch=state.nextBatch??0;
+ let deck=proofDeck(batch);
+ if(long)for(let k=1;k<=2;k++){
+ const next=proofDeck(batch+k);
+ if(next[0][0]===deck.at(-1)[0])[next[0],next[1]]=[next[1],next[0]];
+ deck.push(...next)
+ }
+ proof={deck,long,round:0,correct:0,picked:-1,good:0,score:0,chain:0,peak:0,side:[]};
+ stage.innerHTML=`<div class="proofTools"><b id="issue"></b><button id="allProofs">${long?'Krátká série · 12':'Všech 36 dvojic'}</button></div>
+ <div id="options">${[0,1].map(i=>'<button class="option" aria-label="Varianta '+('AB'[i])+'"><canvas width="1080" height="606"></canvas><span></span></button>').join('')}</div>
+ <div id="ticks"></div>`;
+ $('allProofs').onclick=()=>startProof(!long);
+ proof.cards=[...stage.querySelectorAll('.option')];
+ proof.cards.forEach((b,i)=>b.onclick=()=>chooseProof(i));
+ quip('Prakticky stejné. Tohle nikdo nepozná.');
+ nextProof()
+}
+function proofDraw(fixed=false){
+ const v=proof,[id,level]=v.deck[v.round];
+ v.cards.forEach((b,i)=>{
+ const yes=i===v.good,seen=v.picked>=0;
+ drawLayout(b.firstChild.getContext('2d'),id,yes||fixed?-1:level,seen&&!yes&&!fixed);
+ b.lastChild.textContent='AB'[i]+(seen?(yes?'   ✓  Originál':fixed?'   Opraveno':'   ×  Chyba'):'');
+ b.className='option'+(seen?(yes?' right':' wrong'):'')
+ })
+}
+function nextProof(){
+ const v=proof,[id,level]=v.deck[v.round];
+ v.picked=-1;v.good=Math.random()<.5?0:1;
+ if(v.side.length>=3&&v.side.slice(-3).every(i=>i===v.good))v.good=1-v.good;
+ v.side.push(v.good);
+ $('issue').textContent=topics[id]+' · '+(v.round+1)+'/'+v.deck.length;
+ if(v.round>0){
+ $('allProofs').hidden=true;
+ if(!$('stars'))$('issue').insertAdjacentHTML('afterend','<small id="stars"></small>');
+ $('stars').textContent=['Snadné','Střední','Detail'][level]
+ }
+ tally(v.score+' b.');
+ $('ticks').innerHTML=Array.from({length:v.deck.length},(_,i)=>'<i class="'+(i===v.round?'active':'')+'"></i>').join('');
+ const log=v.log??=[];log.forEach((r,i)=>$('ticks').children[i].className=r?'ok':'fail');
+ proofDraw();
+ note('Která verze je bez chyby?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'22 z 36':'7 z 12')+' správně.');
+ buttons();action=null
+}
+function overlayFix(show){
+ if(studioMode!==3||proof.picked<0||proof.ended)return;
+ proofDraw(show)
+}
+function chooseProof(i){
+ const v=proof;if(v.ended)return;
+ if(v.picked!==-1){
+ if(performance.now()-v.pickedAt>375)advanceProof();
+ return
+ }
+ const [id,level]=v.deck[v.round],ok=i===v.good;
+ v.picked=i;v.pickedAt=performance.now();v.log.push(ok);$('ticks').children[v.round].className=ok?'ok':'fail';
+ if(ok){
+ v.correct++;v.score+=100;v.chain++;v.peak=Math.max(v.chain,v.peak);fx([490,654],.077);
+ quip(v.chain===4?'Kontroloval jsi to lupou?':['Tohle jsem posunul schválně.','Mně se ta druhá líbí víc.','Zase ti to sedí.','Za to může export.'][v.round%4])
+ }else{v.chain=0;fx([220,156],.115,'triangle');quip('Mám poslat ještě verzi finál_finál?')}
+ tally(v.score+' b.');proofDraw();
+ $('allProofs').hidden=true;
+ note(ok?'Přesně. +100 bodů':'Správně je '+('AB'[v.good])+'.',faults[id][level][0]);
+ const last=v.round===v.deck.length-1;
+ [other,action]=buttons(['Drž a porovnej',()=>{},true],[last?'Výsledek':'Další →',advanceProof]);
+ other.onpointerdown=e=>{other.setPointerCapture(e.pointerId);overlayFix(true)};
+ other.onpointerup=other.onlostpointercapture=other.onpointercancel=()=>overlayFix(false);
+ other.onkeydown=e=>{if([' ','Enter'].includes(e.key))overlayFix(true)};
+ other.onkeyup=()=>overlayFix(false)
+}
+function advanceProof(){
+ const v=proof;if(v.picked===-1||v.ended)return;
+ if(++v.round<v.deck.length)return nextProof();
+ v.ended=true;
+ if(!v.long)state.nextBatch=((state.nextBatch??0)+1)%3;
+ const key=v.long?'fullProof':'proof',msg=v.correct+' z '+v.deck.length+' správně · '+v.score+' b.';
+ const target=v.long?22:7;
+ if(v.correct>=target)return restored(key,v.score,msg,v.correct===v.deck.length?'Žádná chyba? Reklamuju grafika.':'Toho by si klient stejně nevšiml.');
+ rememberScore(key,v.score);
+ note(msg,'Na záchranu Jihlavy potřebuješ '+target+' správných odpovědí. Zkus další sérii.');
+ [action]=buttons(['Další série',()=>startProof(false)])
+}
+
 function postcard(){
  const c=$('post').getContext('2d');c.save();c.scale(2,2);
  const paper='#f6f1e2',ink='#1b1b19',red='#e43c27';
@@ -631,6 +1409,7 @@ document.onkeydown=e=>{
  const key=e.key;
  if(key==='Escape')return menu();
  if(won)return;
+ if(studioMode)return studioKey(e);
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat&&[0,1,4].includes(current))action.click()}
  if(current===1&&mode==='aim'){
  if(key.toLowerCase()==='r')rotate();
@@ -639,14 +1418,15 @@ document.onkeydown=e=>{
  if(current===2&&/^[123]$/.test(key))twist(Number(key)-1)
 };
 function render(dt=0){
- if(current<0)return;
+ if(current<0||studioMode)return;
  if(!won)[park,bridge,rose,windows,finalPlay][current](dt);
  if(won)g.drawImage(art,0,0,W,H)
 }
 let lastBot=-1;
 function frame(t){
  let dt=Math.min(.05,(t-prev)/1000);prev=t;clock+=dt;
- if(current>=0&&(dirty||!won&&(current===0&&(walking||swing<1||fall)||current===1||current===2&&spin||current===3&&glow||current===4))){
+ if(studioMode){if(!document.hidden)studioFrame(dt)}
+ else if(current>=0&&(dirty||!won&&(current===0&&(walking||swing<1||fall)||current===1||current===2&&spin||current===3&&glow||current===4))){
  dirty=false;render(dt)
  }
  if(current!==-2&&(lastBot!==current||!slow&&Math.floor(t/65)!==Math.floor((t-dt*1000)/65))){
@@ -655,5 +1435,5 @@ function frame(t){
  }
  requestAnimationFrame(frame)
 }
-soundUI();cameoFace();makeAtlas();menu();requestAnimationFrame(frame);
+soundUI();cameoFace();makeAtlas();menu();launchRequested();requestAnimationFrame(frame);
 </script></body></html>
