@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.12</title>
+<title>The Last Good Font — Narozeninová edice 0.9.13</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -2357,7 +2357,7 @@ function drawLayout(c,id,level,show=false){
  box(0,0,360,202,p);
  switch(id){
  case 0:
- box(0,0,360,202,a);c.save();c.translate(88,100);c.scale(e?.94:1,1);
+ box(0,0,360,202,a);c.save();c.translate(88,100);c.scale(e?.965:1,1);
  disc(0,0,70);for(let r of [62,55,48,41]){c.beginPath();c.arc(0,0,r,3.54,5.05);c.strokeStyle=p;c.lineWidth=1.5;c.stroke()}
  disc(0,0,26,p);disc(0,0,6);c.restore();
  mono('LP / 33 RPM',175,37);txt('NOČNÍ',175,75,35);txt('LINKA',m?180.5:175,109,35);
@@ -2367,34 +2367,34 @@ function drawLayout(c,id,level,show=false){
  disc(245,12,11);disc(f?239:245,190,11);
  for(let i=0;i<11;i++)box(i>6&&f?238:244,29+i*14,2,7);
  mono('KINO / JIHLAVA',25,39);txt('PREMIÉRA',24,91,36,d,900,'left','Arial',205);
- box(23,126,134,46,d);center('20.30',e?96:90,150,31,p);
+ box(23,126,134,46,d);center('20.30',e?94:90,150,31,p);
  mono('ŘADA',270,40);txt('04',270,74,37,d,m?400:800);stroke(269,101,328,101);
  mono('SEDADLO',270,120,13);txt('12',270,151,37);break;
  case 2:
  ['Brána','Centrum','Náměstí'].forEach((s,i)=>{const y=36+i*65;
  box(8,y-28,344,56,i===1?a:p);disc(34,y,15);center(i+1,34,y+1,17,p);txt(s,67,y+1,27);
- c.save();c.translate(311,y+(i===2&&f?4:0));arrow(0,0,m&&i===1?5.5:4,e&&i===1);c.restore()});break;
+ c.save();c.translate(311,y+(i===2&&f?4:0));arrow(0,0,m&&i===1?4.9:4,e&&i===1);c.restore()});break;
  case 3:
  box(0,0,360,52,d);txt('KAFE U BRÁNY',21,28,24,p);disc(323,23,11,a);stroke(308,38,338,38,3,p);
  ['Espresso','Filtr','Cappuccino'].forEach((s,i)=>{
  const y=82+i*41;
- txt(s,21,y,22,d,400);txt([55,65,79][i]+(f&&i===2?'':' ')+'Kč',i===1&&m?332.5:338,y+(i===1&&e?4:0),22,d,700,'right');
+ txt(s,21,y,22,d,400);txt([55,65,79][i]+(f&&i===2?'':' ')+'Kč',i===1&&m?335:338,y+(i===1&&e?4:0),22,d,700,'right');
  if(i<2)stroke(21,y+19,338,y+19,1.3,a)
  });break;
  case 4:
  ['Vibrace','Zvuky','Reklamy'].forEach((s,i)=>{let y=39+i*62;
- txt(s,23,y-(f&&i===1?3.5:0),25);box(257,y-18,77,36,i===2?a:d,m&&i===2?12:18);disc(e&&i===1?318.5:i===2?276:315,y,13,p);
+ txt(s,23,y-(f&&i===1?3.5:0),25);box(257,y-18,77,36,i===2?a:d,m&&i===2?12:18);disc(e&&i===1?317.5:i===2?276:315,y,13,p);
  if(i<2)stroke(23,y+31,333,y+31,1.5,a)
  });break;
  case 5:
  box(0,0,360,202,a);disc(286,62,48,d);box(238,62,96,117,d);
  for(let i=0;i<4;i++){stroke(247+i*22,161,289+i*13,54,4,p)}
  txt('P',17,56,65);txt('A',58,56,65);txt('P',103,f?52.5:56,65);txt('ÍR',146,56,65);
- txt('ŽI',20,123,63,d,900);txt('JE',20+c.measureText('ŽI').width+(m?5.5:0),123,63,d,900);mono('VÝSTAVA  /  5. 5.',e?28:21,171,17);break;
+ txt('ŽI',20,123,63,d,900);txt('JE',20+c.measureText('ŽI').width+(m?3:0),123,63,d,900);mono('VÝSTAVA  /  5. 5.',e?28:21,171,17);break;
  case 6:
  box(0,0,360,202,d);
  for(let j=0;j<12;j++){box(11+j*29,10,16,10,p,2);box(11+j*29,182,16,10,p,2)}
- for(let i=0;i<3;i++){c.save();c.translate(12+115*i+(i===1&&m?3.5:0),36+(i===1&&f?3.5:0));
+ for(let i=0;i<3;i++){c.save();c.translate(12+115*i+(i===1&&m?2:0),36+(i===1&&f?3.5:0));
  box(0,0,106,130,p);c.beginPath();c.rect(0,0,106,130);c.clip();
  c.fillStyle=a;c.beginPath();c.ellipse(53,53,i===1&&e?32:36,36,0,0,tau);c.fill();
  for(let j=0;j<4;j++){let h=33+((i+j)%3)*14;box(2+j*28,130-h,23,h,d);box(7+j*28,136-h,5,10,p);box(16+j*28,136-h,5,10,p)}
@@ -2402,27 +2402,27 @@ function drawLayout(c,id,level,show=false){
  case 7:
  mono('SPOJ  /  PŘES MĚSTO',18,22);box(18,44,77,65,d,9);center('12',e?62:56.5,78,43,p);txt('Na výstaviště',112,80,30,d,700,'left','Arial',230);
  stroke(42,143,315,143,6);[43,180,314].forEach((x,i)=>{let y=i===1&&m?139:143;disc(x,y,11);disc(x,y,5,a);
- center(['Tržnice','Vltavská','Výstaviště'][i],x+(f&&i===1?6:0),176,16)
+ center(['Tržnice','Vltavská','Výstaviště'][i],x+(f&&i===1?3.5:0),176,16)
  });break;
  case 8:
  box(0,0,360,202,a);disc(36,34,21);center('T',36,35,23,p);txt('Tomáš',69,36,24);
  box(15,69,309,50,p,19);txt('Zvětšíme to logo?',32,95,21,d,400);mono('9.41',271,e?90:95,15);
- box(110,131,235,54,d,f?[19,9,19,19]:19);txt('Ani o pixel.',m?121:127,159,21,p);mono('9.42',292,159,15,p);break;
+ box(110,131,235,54,d,f?[19,14,19,19]:19);txt('Ani o pixel.',m?121:127,159,21,p);mono('9.42',292,159,15,p);break;
  case 9:
  box(0,0,360,202,d);box(66,20,228,4,p);center('PLÁTNO',180,42,15,a);
  for(let i=0;i<3;i++)for(let j=0;j<6;j++){
- const x=58+j*43+(i===2&&j===1&&f?3.5:0),y=69+i*41-(i===2&&m?4:0);
+ const x=58+j*43+(i===2&&j===1&&f?2.5:0),y=69+i*41-(i===2&&m?4:0);
  const w=i===0&&j===5&&e?34:29;box(x,y,w,25,(i===1&&j===3)?a:p,5);box(x+1,y+28,w-2,3,a)
  }break;
  case 10:
  box(0,0,360,202,a);mono('NÁKLAD',25,29);
  txt('250 ks',22,77,46);box(253,40,66,41,p);box(e?265:261,49,66,41,d);box(269,58,66,41,p);
- box(25,122,310,57,d,6);center('PŘIDAT TISK',m?144:153.5,152,24,p);
+ box(25,122,310,57,d,6);center('PŘIDAT TISK',m?148.5:153.5,152,24,p);
  stroke(282,151,310,151,4,p);stroke(296,f?140:137,296,f?162:165,4,p);break;
  case 11:
  function symbol(x,y,col){box(x,y,57,57,col);disc(x+86,y+(e?33:28),28,col);disc(x+28,y+86,28,col);box(x+58,y+57,56,57,col)}
  symbol(20,42,d);
- txt('R',161,75,44);txt('E',f?197:193,75,44);txt('FOR',223,75,44,d,700,'left','Arial',120);
+ txt('R',161,75,44);txt('E',f?196:193,75,44);txt('FOR',223,75,44,d,700,'left','Arial',120);
  txt('M',161,119,44);txt(m?'A':'Á',198,119,44);txt('T',228,119,44);stroke(161,151,325,151,4);break;
  }
  if(show&&level>=0){
@@ -2440,7 +2440,7 @@ function proofDeck(batch){
 }
 function startProof(long=false){
  const batch=state.nextBatch??0;
- let deck=proofDeck(batch);
+ let deck=long?proofDeck(batch):[[1,0],[10,1],[0,0],[4,0],[3,1],[6,1],[2,1],[7,2],[5,1],[9,2],[8,2],[11,2]];
  if(long)for(let k=1;k<=2;k++){
  const next=proofDeck(batch+k);
  if(next[0][0]===deck.at(-1)[0])[next[0],next[1]]=[next[1],next[0]];
@@ -2476,13 +2476,13 @@ function nextProof(){
  if(v.round>0){
  $('allProofs').hidden=true;
  if(!$('stars'))$('issue').insertAdjacentHTML('afterend','<small id="stars"></small>');
- $('stars').textContent=['Postřeh','Přesnost','Detail'][level]
+ $('stars').textContent=['Postřeh','Přesnost','Detail'][Math.floor(v.round*3/v.deck.length)]
  }
  tally(v.score+' b.');
  $('ticks').innerHTML=Array.from({length:v.deck.length},(_,i)=>'<i class="'+(i===v.round?'active':'')+'"></i>').join('');
  const log=v.log??=[];log.forEach((r,i)=>$('ticks').children[i].className=r?'ok':'fail');
  proofDraw();
- note('Ve které verzi je chyba?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'22 z 36':'7 z 12')+' správně.');
+ note('Ve které verzi je chyba?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'27 z 36':'9 z 12')+' správně.');
  buttons();action=null
 }
 function overlayFix(show){
@@ -2515,9 +2515,8 @@ function advanceProof(){
  const v=proof;if(v.picked===-1||v.ended)return;
  if(++v.round<v.deck.length)return nextProof();
  v.ended=true;
- if(!v.long)state.nextBatch=((state.nextBatch??0)+1)%3;
  const key=v.long?'fullProof':'proof',msg=v.correct+' z '+v.deck.length+' správně · '+v.score+' b.';
- const target=v.long?22:7;
+ const target=v.long?27:9;
  if(v.correct>=target)return restored(key,v.score,msg,v.correct===v.deck.length?'Takže to můžu poslat rovnou do tisku?':'Toho by si klient stejně nevšiml.');
  react(groans);rememberScore(key,v.score);
  note(msg,'Na záchranu Jihlavy potřebuješ '+target+' správných odpovědí. Zkus další sérii.');
