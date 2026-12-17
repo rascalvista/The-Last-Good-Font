@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.7</title>
+<title>The Last Good Font — Narozeninová edice 0.9.8</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -1603,7 +1603,8 @@ function parkTap(x,y){
 function park(dt){
  speech=Math.max(0,speech-dt);blink=Math.max(0,blink-dt);greeting=Math.max(0,greeting-dt);
  if(walking){
-  walking.t=Math.min(1,walking.t+dt/(slow?.14:classic?1.15:.82));
+  const crossingSeconds=slow ? .14 : classic ? 1.15 : .82/1.5;
+  walking.t=Math.min(1,walking.t+dt/crossingSeconds);
   if(walking.t>=1)land()
  }
  if(fall){fall.t+=dt*(slow?40:2);if(fall.t>=1)fall=null}
