@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.2</title>
+<title>The Last Good Font — Narozeninová edice 0.9.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -1006,10 +1006,10 @@ function drawEffects(){
 const cheers=["¡Joder! Tak to sedí.","¡Perfecto! Na to už nesahej.","¡Vamos! Takhle se to dělá.","¡Por fin, coño! Máme hotovo.","¡Madre mía! To je nádhera.","¡Coño! Hned je to lepší.","¡Así sí! Takhle jo.","¡Vamos, coño! Další!"];
 const groans=["¡Joder, tío! Tak ještě jednou.","¡Mierda! Tohle neprojde.","¡Madre mía! Co to děláš?","¡No me jodas! To myslíš vážně?","¡Qué desastre! Celý znova."];
 const bags=new Map();
-function react(pool){
+function react(pool,duration=1850){
  let b=bags.get(pool);
  if(!b?.length){b=mixList([...pool]);if(b.at(-1)===pool.last)[b[0],b[b.length-1]]=[b.at(-1),b[0]];bags.set(pool,b)}
- pool.last=b.pop();cameo(pool.last)
+ pool.last=b.pop();cameo(pool.last,duration)
 }
 let taps=0,lastTap=-Infinity,blink=0,sceneTime=0,speech=0,annoyance=0,speechUntil=0;
 const annoyed=["¿Qué coño quieres?","¡Joder, tío! Co zase?","¡Madre mía! Nech mě chvíli bejt.","¡Coño! Ty nemáš nic na práci?","¡Déjame en paz! Už mě fakt neser.","¡A tomar por culo! Já mám narozeniny, vole."];
@@ -1082,7 +1082,8 @@ function promenade(c,t){
  c.save();c.translate(dog.x,pawsY);c.scale(dog.dir*dogSize,dogSize);c.lineJoin='round';c.lineCap='round';
 
  function paw(x,side,j){
-  const foot=dog.pose.feet[j],dx=foot.x/dogSize,dy=side*2-foot.lift*5;
+  // The dog faces right in local coordinates, Tom faces left.
+  const foot=dog.pose.feet[j],dx=-foot.x/dogSize,dy=side*2-foot.lift*5;
   const limb=new Path2D();limb.moveTo(x,-19-bounce);limb.lineTo(x+dx*.5+(x<0?-3:2),-10-bounce);limb.lineTo(x+dx,dy);limb.lineTo(x+dx+3,dy);
   path(limb,null,paper,10);path(limb,null,ink,6)
  }
@@ -1256,9 +1257,9 @@ function stain(c,i){
  villain(c,468,309,.96,p,k,a);
 }
 let cameoTimer;
-function cameo(text){
+function cameo(text,duration){
  clearTimeout(cameoTimer);$('cameo').querySelector('span').textContent=text;$('cameo').classList.add('show');
- cameoTimer=setTimeout(()=>$('cameo').classList.remove('show'),1850)
+ cameoTimer=setTimeout(()=>$('cameo').classList.remove('show'),duration)
 }
 let audio,sound=true;
 try{sound=localStorage.lgfSound!=='off'}catch{}
@@ -1332,7 +1333,7 @@ function win(){
  $('tally').textContent='✓ '+letters[current];$('again').hidden=true;
  note(['Výhled je zase zdarma.','Most je volný.','Gaudí má zpátky svá okna.','V Jihlavě je zase tma.'][current],'Získáváš písmeno '+letters[current]+'.');
  quip(['A kam teď dáme logo partnera?','Ale teď je přece vidět most!','Pošli mi to prosím ještě v CMYKu.','Tak já ty neony vrátím.'][current]);
- react(cheers);
+ react(cheers,3850);
  fx([330,415,494,660],.145);
  buttons([state.done.length===4&&!state.end?'Do finále':'Zpět na místa',()=>state.done.length===4&&!state.end?boss():menu()])
 }
