@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.11</title>
+<title>The Last Good Font — Narozeninová edice 0.9.12</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -2446,7 +2446,7 @@ function startProof(long=false){
  if(next[0][0]===deck.at(-1)[0])[next[0],next[1]]=[next[1],next[0]];
  deck.push(...next)
  }
- proof={deck,long,round:0,correct:0,picked:-1,good:0,score:0,chain:0,peak:0,side:[]};
+ proof={deck,long,round:0,correct:0,picked:-1,faultSide:0,score:0,chain:0,peak:0,side:[]};
  stage.innerHTML=`<div class="proofTools"><b id="issue"></b><button id="allProofs">${long?'Krátká série · 12':'Všech 36 dvojic'}</button></div>
  <div id="options">${[0,1].map(i=>'<button class="option" aria-label="Varianta '+('AB'[i])+'"><canvas width="1080" height="606"></canvas><span></span></button>').join('')}</div>
  <div id="ticks"></div>`;
@@ -2459,17 +2459,19 @@ function startProof(long=false){
 function proofDraw(fixed=false){
  const v=proof,[id,level]=v.deck[v.round];
  v.cards.forEach((b,i)=>{
- const yes=i===v.good,seen=v.picked>=0;
- drawLayout(b.firstChild.getContext('2d'),id,yes||fixed?-1:level,seen&&!yes&&!fixed);
- b.lastChild.textContent='AB'[i]+(seen?(yes?'   ✓  Originál':fixed?'   Opraveno':'   ×  Chyba'):'');
- b.className='option'+(seen?(yes?' right':' wrong'):'')
+ const target=i===v.faultSide,seen=v.picked>=0;
+ drawLayout(b.firstChild.getContext('2d'),id,target&&!fixed?level:-1,seen&&target&&!fixed);
+ const label=seen?(target?(fixed?'Opraveno':'Chyba'):'Originál'):'';
+ b.lastChild.textContent='AB'[i]+(label?' · '+label:'');
+ b.setAttribute('aria-label','Varianta '+'AB'[i]+(label?', '+label:''));
+ b.className='option'+(seen?(target?' right':' wrong'):'')
  })
 }
 function nextProof(){
  const v=proof,[id,level]=v.deck[v.round];
- v.picked=-1;v.good=Math.random()<.5?0:1;
- if(v.side.length>=3&&v.side.slice(-3).every(i=>i===v.good))v.good=1-v.good;
- v.side.push(v.good);
+ v.picked=-1;v.faultSide=Math.random()<.5?0:1;
+ if(v.side.length>=3&&v.side.slice(-3).every(i=>i===v.faultSide))v.faultSide=1-v.faultSide;
+ v.side.push(v.faultSide);
  $('issue').textContent=topics[id]+' · '+(v.round+1)+'/'+v.deck.length;
  if(v.round>0){
  $('allProofs').hidden=true;
@@ -2480,7 +2482,7 @@ function nextProof(){
  $('ticks').innerHTML=Array.from({length:v.deck.length},(_,i)=>'<i class="'+(i===v.round?'active':'')+'"></i>').join('');
  const log=v.log??=[];log.forEach((r,i)=>$('ticks').children[i].className=r?'ok':'fail');
  proofDraw();
- note('Která verze je bez chyby?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'22 z 36':'7 z 12')+' správně.');
+ note('Ve které verzi je chyba?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'22 z 36':'7 z 12')+' správně.');
  buttons();action=null
 }
 function overlayFix(show){
@@ -2493,7 +2495,7 @@ function chooseProof(i){
  if(performance.now()-v.pickedAt>375)advanceProof();
  return
  }
- const [id,level]=v.deck[v.round],ok=i===v.good;
+ const [id,level]=v.deck[v.round],ok=i===v.faultSide;
  v.picked=i;v.pickedAt=performance.now();v.log.push(ok);$('ticks').children[v.round].className=ok?'ok':'fail';
  if(ok){
  v.correct++;v.score+=100;v.chain++;v.peak=Math.max(v.chain,v.peak);fx([490,654],.077);
@@ -2501,7 +2503,7 @@ function chooseProof(i){
  }else{v.chain=0;fx([220,156],.115,'triangle');quip('Mám poslat ještě verzi finál_finál?')}
  tally(v.score+' b.');proofDraw();
  $('allProofs').hidden=true;
- note(ok?'Přesně. +100 bodů':'Správně je '+('AB'[v.good])+'.',faults[id][level][0]);
+ note(ok?'Chyba odhalena! +100 bodů':'Chyba je ve variantě '+('AB'[v.faultSide])+'.',faults[id][level][0]);
  const last=v.round===v.deck.length-1;
  [other,action]=buttons(['Drž a porovnej',()=>{},true],[last?'Výsledek':'Další →',advanceProof]);
  other.onpointerdown=e=>{other.setPointerCapture(e.pointerId);overlayFix(true)};
