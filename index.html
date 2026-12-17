@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.14</title>
+<title>The Last Good Font — Narozeninová edice 0.9.15</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -95,12 +95,24 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 #options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px}
 .option{border:2px solid;text-align:center;transition:box-shadow .12s}
 .option span{display:block;font:700 19px/40px monospace;letter-spacing:-.04em}
-#game[data-result="hit"]{--result:var(--k)}
-#game[data-result="miss"]{--result:var(--a)}
+#game[data-result="hit"]{--result:var(--k);--symbol:polygon(0 53%,16% 37%,38% 59%,84% 8%,100% 23%,39% 92%)}
+#game[data-result="miss"]{--result:var(--a);--symbol:polygon(15% 0,50% 35%,85% 0,100% 15%,65% 50%,100% 85%,85% 100%,50% 65%,15% 100%,0 85%,35% 50%,0 15%)}
 #game[data-result] #rival{background:var(--result);color:var(--p);border-color:transparent;padding:8px 10px}
 #game[data-result] #rival canvas{background:var(--p);border-radius:50%}
 #game[data-result] .option.picked{border-color:var(--result);box-shadow:0 0 0 2px var(--result)}
-.option.picked span{background:var(--result);color:var(--p)}
+.option.picked span{background:var(--result);color:var(--p);position:relative}
+.option.picked span::before,#game[data-result] #tip::after{content:"";position:absolute;background:var(--p);clip-path:var(--symbol);pointer-events:none}
+.option.picked span::before{width:26px;height:26px;left:8px;top:50%;transform:translateY(-50%)}
+#game[data-result] #tip{--badge:clamp(42px,6vw,54px);position:relative;padding-left:calc(var(--badge) + 12px);min-height:var(--badge)}
+#game[data-result] #tip::before{content:"";position:absolute;top:0;left:0;width:var(--badge);height:var(--badge);border-radius:50%;background:var(--result)}
+#game[data-result] #tip::after{inset:calc(var(--badge)*.19) auto auto calc(var(--badge)*.19);width:calc(var(--badge)*.62);height:calc(var(--badge)*.62)}
+@media(max-width:600px) and (orientation:portrait){
+ .option.picked span{padding-top:27px}
+ .option.picked span::before{width:24px;height:24px;left:3px;top:4px;transform:none}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .option.picked span::before{width:20px;height:20px;left:4px}
+}
 .option.reviewed:not(.picked){border-style:dashed}
 #game[data-result] .option:not(.picked):hover{box-shadow:none}
 #ticks,#chips{display:flex;gap:4px;padding:0 18px 17px}
@@ -583,6 +595,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 @media(max-height:570px) and (orientation:portrait){
  #game[data-play="4"] #place{display:none}
+}
+@media(max-width:600px) and (orientation:portrait) and (max-height:685px){
+ .option.reviewed span{font-size:clamp(10px,calc(4svh - 12px),14px);white-space:nowrap;letter-spacing:-.06em}
+ .option.picked span{padding-top:25px}
+ .option.picked span::before{width:20px;height:20px;left:5px;top:3px}
 }
 </style></head>
 <body><main>
@@ -2539,7 +2556,7 @@ function chooseProof(i){
  quip(drawLine(ok?spottedLines:missedLines));
  tally(v.score+' b.');proofDraw();
  $('allProofs').hidden=true;
- note(ok?'✓ Chyba odhalena! +100 bodů':'× Vedle. Chyba je ve variantě '+('AB'[v.faultSide])+'.',faults[id][level][0]);
+ note(ok?'Chyba odhalena! +100 bodů':'Vedle. Chyba je ve variantě '+('AB'[v.faultSide])+'.',faults[id][level][0]);
  const last=v.round===v.deck.length-1;
  [other,action]=buttons(['Drž a porovnej',()=>{},true],[last?'Výsledek':'Další →',advanceProof]);
  other.onpointerdown=e=>{other.setPointerCapture(e.pointerId);overlayFix(true)};
