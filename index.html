@@ -2,7 +2,7 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e2">
-<title>The Last Good Font — Narozeninová edice 0.9.8</title>
+<title>The Last Good Font — Narozeninová edice 0.9.9</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -1294,14 +1294,18 @@ function menu(){
  $('duel').hidden=!state.end||n!==4;
  $('tokens').replaceChildren();
  for(let i=0;i<4;i++){let el=document.createElement('b'),ok=state.done.includes(i);el.textContent=ok?letters[i]:'·';el.className=ok?'on':'';$('tokens').append(el);
- let b=$('atlas').children[i];
+ let b=cityCards[i];
  const ctx=b.firstChild.getContext('2d');
  if(ok)liveCity(ctx,i,victoryTime(i));else city(ctx,i);
  b.lastChild.lastChild.className=ok?'checked':'arrowOut';b.children[1].hidden=ok;b.ariaLabel=cities[i][0]+' – '+gameLabel(i)+(ok?' – obnoveno. '+scenes[i]:'');b.querySelector('small').textContent=gameLabel(i)}
 }
+// Keep saved city IDs and VKUS independent of the menu's reading order.
+const cityCards=[],menuOrder=[1,2,3,0];
 function makeAtlas(){
- cities.slice(0,4).forEach(([name,sub,p,k,a],i)=>{
- const btn=document.createElement('button');btn.className='city';btn.style.cssText='--paper:'+p+';--ink:'+k+';--delay:'+(slow?0:.55+i*.24)+'s';
+ menuOrder.forEach((i,position)=>{
+ const [name,,p,k]=cities[i];
+ const btn=document.createElement('button');btn.className='city';btn.style.cssText='--paper:'+p+';--ink:'+k+';--delay:'+(slow?0:.55+position*.24)+'s';
+ cityCards[i]=btn;
  btn.innerHTML='<canvas width="900" height="600"></canvas><canvas class="stain" width="900" height="600"></canvas><div class="cityLabel"><div>'+name+'<small></small></div><span></span></div>';
  for(let j=0;j<2;j++){let c=btn.children[j].getContext('2d');c.scale(1.5,1.5);if(j)stain(c,i)}
  btn.onclick=()=>openCity(i);$('atlas').append(btn)
@@ -3545,7 +3549,7 @@ function frame(t){
  const redraw=!slow&&!document.hidden&&t-painted>49;
  if(redraw&&(current===-1||won)){
   painted=t;
-  if(current===-1)for(let i of state.done)if(i>=0&&i<4)liveCity($('atlas').children[i].firstChild.getContext('2d'),i,victoryTime(i))
+  if(current===-1)for(let i of state.done)if(i>=0&&i<4)liveCity(cityCards[i].firstChild.getContext('2d'),i,victoryTime(i))
  }
  if(current===-2&&!document.hidden)toastFrame(dt);
  if(studioMode){if(!document.hidden)studioFrame(dt)}
