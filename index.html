@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="oko-180.png">
 <meta name="apple-mobile-web-app-title" content="Grafik">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Poslední žijící grafik — Narozeninová edice 1.1</title>
+<title>Poslední žijící grafik — Narozeninová edice 1.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -121,6 +121,7 @@ dialog p{margin:10px 0 20px}dialog::backdrop{background:#12121688}
 #game[data-result] .option:not(.picked):hover{box-shadow:none}
 #ticks,#chips{display:flex;gap:4px;padding:0 18px 17px}
 #ticks i,.chip{flex:1;height:7px;border:1px solid}
+#ticks.fullDeck{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
 #ticks .active{background:var(--a);border-color:var(--a)}
 #ticks .ok{background:var(--k)}
 #ticks .fail{background:repeating-linear-gradient(-40deg,transparent 0px,transparent 2px,var(--a) 2px,var(--a) 4px);border-color:var(--a)}
@@ -2354,7 +2355,7 @@ function advanceGlass(v){
  [other,action]=buttons(['Bez času',()=>{timedInk=false;startGlass()},true],['Hrát na čas',()=>{timedInk=true;startGlass()}])
 }
 
-// 12 original print and UI layouts. Each has three independent defects.
+// 24 original print and UI layouts. Each has three independent defects.
 // Coordinates refer to a 360 × 202 proof and also drive the review loupe.
 const faults=[
  [['Vinylová deska má být kulatá.',13,25,151,151],['Druhý řádek začíná jinde než zbytek textu.',164,84,136,44],['Tečka za číslem je posunutá pod účaří.',274,133,61,44]],
@@ -2368,9 +2369,21 @@ const faults=[
  [['Čas v první zprávě je výš než text zprávy.',178,77,151,63],['Odpověď má u levého okraje méně místa než první zpráva.',103,138,143,42],['Pravý horní roh odpovědi je ostřejší než zbývající rohy.',106,126,244,64]],
  [['Poslední sedadlo v horní řadě je širší než ostatní.',265,60,52,48],['Jedna řada má menší rozestup.',49,140,261,50],['Jedno sedadlo vybočuje ze sloupce.',94,143,48,47]],
  [['Listy papíru nemají stejný vzájemný posun.',246,35,100,76],['Text má být uprostřed prostoru vlevo od znaménka plus.',24,116,310,71],['Symbol plus má nestejně dlouhá ramena.',262,115,74,67]],
- [['Horní kruh ve značce je níž než sousední čtverec.',11,17,144,158],['V názvu Reformát chybí čárka nad A.',191,84,75,56],['E je příliš blízko k F. Vlevo od něj vznikla mezera.',182,43,80,54]]
+ [['Horní kruh ve značce je níž než sousední čtverec.',11,17,144,158],['V názvu Reformát chybí čárka nad A.',191,84,75,56],['E je příliš blízko k F. Vlevo od něj vznikla mezera.',182,43,80,54]],
+ [["Mezi číslem a značkou objemu chybí mezera.", 154, 133, 94, 43], ["Vnější a vnitřní kruh nemají stejný střed.", 13, 27, 143, 147], ["Značka stupně sedí příliš nízko.", 100, 65, 38, 53]],
+ [["Čtvrtek je mimo osu svého sloupce.", 148, 61, 66, 64], ["Číslo 18 není uprostřed kroužku.", 191, 121, 62, 61], ["Číslo 17 má tenčí řez než ostatní.", 145, 122, 67, 59]],
+ [["Vpravo dole je delší svislá značka.", 245, 144, 54, 54], ["Horní levá značka nenavazuje na hranu papíru.", 43, 11, 63, 48], ["Jedna z vodorovných značek má silnější tah.", 274, 30, 55, 42]],
+ [["Číslo 43 je výš než číslo 42.", 258, 138, 67, 46], ["Na pravé stránce je širší vnitřní okraj.", 176, 33, 55, 98], ["Jeden řádek na levé stránce má menší proklad.", 40, 69, 121, 46]],
+ [["Šipka vpravo není uprostřed tlačítka.", 194, 36, 130, 127], ["Špička levé šipky leží mimo osu dříku.", 64, 56, 77, 51], ["Pravé tlačítko má menší poloměr rohů.", 262, 32, 67, 61]],
+ [["Čárový kód přesahuje pravý okraj rámečku nad ním.", 289, 69, 61, 85], ["Tři číslice mají jinou velikost.", 156, 141, 61, 44], ["Mezi posledními dvěma skupinami číslic je menší mezera.", 204, 141, 85, 44]],
+ [["Jeden jezdec je mimo osu drážky.", 173, 57, 70, 106], ["Na třetí stupnici schází jedna ryska.", 95, 85, 75, 78], ["Jeden jezdec je o něco užší.", 231, 32, 69, 78]],
+ [["Na devítce chybí delší hodinová ryska.", 80, 76, 57, 50], ["Ručičky se protínají mimo střed ciferníku.", 142, 71, 77, 68], ["Jedna z krátkých rysek má jiný sklon.", 202, 35, 59, 54]],
+ [["Jeden sloupec nedosedá na základnu.", 122, 122, 70, 45], ["Mezera před čtvrtým sloupcem je širší.", 176, 56, 61, 96], ["Horní linka grafu je silnější než ostatní.", 19, 26, 320, 37]],
+ [["Mezi stupněm a písmenem C je mezera navíc.", 255, 67, 93, 71], ["Jeden paprsek slunce je kratší.", 77, 15, 56, 58], ["Název města nezačíná na stejné svislici jako spodní linka.", 162, 23, 160, 42]],
+ [["V obsahu chybí jedna tečka.", 151, 69, 91, 57], ["Číslo strany ve druhém řádku není zarovnané doprava.", 270, 70, 68, 60], ["Poslední řádek má jiné odsazení zleva.", 17, 119, 134, 63]],
+ [["Prostřední trojice číslic je posunutá doprava.", 214, 120, 123, 53], ["Druhý řádek je příliš blízko prvnímu.", 134, 32, 205, 87], ["Jedno rameno značky nedoléhá na střed.", 28, 48, 104, 106]]
 ];
-const topics=['Gramodeska','Vstupenka','Směr k bráně','Kavárna','Nastavení','Výstava','Fotopás','Jízdní řád','Zprávy','Místenky','Tisk','Značka'];
+const topics=['Gramodeska','Vstupenka','Směr k bráně','Kavárna','Nastavení','Výstava','Fotopás','Jízdní řád','Zprávy','Místenky','Tisk','Značka',"Pivní etiketa", "Kalendář", "Ořezové značky", "Dvojstrana", "Výtah", "Zásilka", "Mixážní pult", "Nástěnné hodiny", "Návštěvnost", "Předpověď", "Kniha", "Vizitka"];
 function drawLayout(c,id,level,show=false){
  const d='#201f3c',p='#fff0ce',a='#ab9afa',e=level===0,m=level===1,f=level===2;
  c.save();c.scale(3,3);
@@ -2453,6 +2466,68 @@ function drawLayout(c,id,level,show=false){
  symbol(20,42,d);
  txt('R',161,75,44);txt('E',f?196:193,75,44);txt('FOR',223,75,44,d,700,'left','Arial',120);
  txt('M',161,119,44);txt(m?'A':'Á',198,119,44);txt('T',228,119,44);stroke(161,151,325,151,4);break;
+ case 12:
+ box(0,0,360,202,d);disc(84,101,64,a);disc(m?88:84,101,56,d);
+ center('12',77,106,52,p);disc(115,f?90:82,7,p);disc(115,f?90:82,4,d);
+ mono('HRADČANSKÁ',164,48,19,a);txt('LEŽÁK',161,98,45,p);stroke(164,129,335,129,2,a);
+ mono(e?'0,5l':'0,5 l',164,154,19,p);mono('4,8 %',275,154,19,p);
+ break;
+ case 13:
+ box(0,0,360,53,d);mono('PROSINEC',24,28,21,p);mono('2026',281,28,21,a);
+ for(let i=0;i<7;i++){const x=42+i*46;center(['Po','Út','St','Čt','Pá','So','Ne'][i],x+(e&&i===3?5:0),89,21);
+ if(i===4)disc(x,151,22,a);txt(String(14+i),x,152+(m&&i===4?4:0),23,d,f&&i===3?400:700,'center')}
+ break;
+ case 14:
+ box(0,0,360,202,a);box(87,48,186,106,p);disc(180,101,42);center('A6',180,103,34,p);
+ for(let x of [87,273])for(let y of [48,154]){const u=x===87?-1:1,v=y===48?-1:1;
+ stroke(x+8*u,y+(m&&u<0&&v<0?4:0),x+35*u,y+(m&&u<0&&v<0?4:0),f&&u>0&&v<0?4:2);
+ stroke(x,y+8*v,x,y+(e&&u>0&&v>0?36:29)*v,2)}
+ break;
+ case 15:
+ box(0,0,360,202,d);box(27,21,306,160,p);stroke(180,21,180,181,2,a);
+ for(let j=0;j<2;j++){let x=j?(m?209:203):50;for(let i=0;i<6;i++)box(x,45+15*i-(f&&!j&&i===3?3:0),(i===5?69:107)-(m&&j?6:0),5)}
+ mono('42',49,155,18);mono('43',288,e?150:155,18);
+ break;
+ case 16:
+ box(0,0,360,202,a);for(let j=0;j<2;j++){let x=103+154*j,y=j?101+(e?6:0):101,s=j?-1:1;
+ box(x-58,43,116,116,d,f&&j?15:23);stroke(x,y+32*s,x,y-28*s,7,p);
+ c.beginPath();c.moveTo(x-25,y-4*s);c.lineTo(x+(m&&!j?5:0),y-29*s);c.lineTo(x+25,y-4*s);c.strokeStyle=p;c.lineWidth=7;c.stroke()}
+ break;
+ case 17:
+ box(28,21,304,51);mono('PRAHA 6',42,48,22,p);mono('160 00',236,48,21,a);
+ for(let i=0;i<38;i++)box(28+i*8,88,i===37?(e?14:8):[3,6,2,4,5,2,2][i%7],46);
+ for(let i=0;i<4;i++)center(['859','021','743','618'][i],72+72*i-(f&&i===3?6:0),164,m&&i===2?20:24);
+ break;
+ case 18:
+ box(0,0,360,202,d);for(let i=0;i<6;i++){let x=45+i*54,y=[69,119,89,109,66,133][i];
+ for(let k=0;k<8;k++)if(!(m&&i===2&&k===5))stroke(x-15,31+20*k,x+15,31+20*k,2,a);
+ box(x-5,24,10,154,d);box(x-2,24,4,154,p);let w=f&&i===4?28:36;box(x-w/2+(e&&i===3?5:0),y-10,w,20,a,4)}
+ break;
+ case 19:
+ box(0,0,360,202,a);disc(180,101,89);disc(180,101,83,p);
+ for(let i=0;i<12;i++){let t=i*tau/12,r=i%3===0&&!(e&&i===6)?58:67,u=t+(f&&i===10?.065:0);stroke(180+r*Math.cos(u),101+r*Math.sin(u),180+76*Math.cos(t),101+76*Math.sin(t),4)}
+ stroke(m?185:180,101,147,81,8);stroke(m?185:180,101,222,72,5);disc(m?185:180,101,9);disc(180,101,3,p);
+ break;
+ case 20:
+ for(let i=0;i<3;i++)stroke(28,45+36*i,332,45+36*i,f&&!i?4:2,a);
+ for(let i=0;i<6;i++){let x=55+50*i,h=[35,74,55,96,80,121][i];box(x-16+(m&&i===3?5:0),153-h,32,h-(e&&i===2?5:0));center('I II III IV V VI'.split(' ')[i],x,177,16)}
+ stroke(28,153,332,153,3);
+ break;
+ case 21:
+ box(0,0,360,202,d);disc(97,101,37,a);
+ for(let i=0;i<12;i++){let t=i*tau/12,r=m&&i===9?58:67;stroke(97+48*Math.cos(t),101+48*Math.sin(t),97+r*Math.cos(t),101+r*Math.sin(t),6,a)}
+ mono('BARCELONA',f?189:184,45,20,p);txt(e?'24 ° C':'24 °C',181,105,54,p);stroke(184,157,332,157,4,a);
+ break;
+ case 22:
+ for(let i=0;i<3;i++){let y=49+52*i;txt(['Úvod','Papír','Vazba'][i],f&&i===2?33:28,y,25);for(let j=0;j<13;j++)if(!(e&&i===1&&j===6))disc(127+j*12,y+6,2.4);
+ txt(['7','23','104'][i],m&&i===1?327:332,y,24,d,700,'right')}
+ break;
+ case 23:
+ box(0,0,360,202,a);disc(79,101,56);
+ for(let i=0;i<8;i++){let t=i*tau/8,r=f&&i===7?14:0;stroke(79+r*Math.cos(t),101+r*Math.sin(t),79+36*Math.cos(t),101+36*Math.sin(t),9,p)}
+ txt('Tomáš',153,56,35);txt('Brychta',153,m?87:92,35);stroke(155,122,333,122,2);
+ mono('000',155,149,22);mono('000',e?230:224,149,22);mono('000',293,149,22);
+ break;
  }
  if(show&&level>=0){
  const [,x,y,w,h]=faults[id][level];c.lineWidth=5;c.strokeStyle=p;c.strokeRect(x,y,w,h);
@@ -2486,24 +2561,31 @@ const missedLines=[
  'Už jsem to poslal klientovi.'
 ];
 let proof;
-function proofDeck(batch){
+// 0–2 are new layouts, 3–4 alternate defects on old layouts, 5 the former fixed game.
+const proofCycle=[0,3,1,4,2,0,4,1,3,2,5];
+const oldFault=[0,0,1,1,0,1,1,2,2,2,1,2];
+function proofDeck(set){
  const phases=[[],[],[]];
- topics.forEach((s,id)=>phases[(id+batch)%3].push(id));
- return phases.flatMap((group,level)=>mixList(group).map(id=>[id,level]))
-}
-function startProof(long=false){
- const batch=state.nextBatch??0;
- let deck=long?proofDeck(batch):[[1,0],[10,1],[0,0],[4,0],[3,1],[6,1],[2,1],[7,2],[5,1],[9,2],[8,2],[11,2]];
- if(long)for(let k=1;k<=2;k++){
- const next=proofDeck(batch+k);
- if(next[0][0]===deck.at(-1)[0])[next[0],next[1]]=[next[1],next[0]];
- deck.push(...next)
+ for(let i=0;i<12;i++){
+  const level=set<3?(i+set)%3:(oldFault[i]+(set===5?0:set===3?1:2))%3;
+  phases[level].push([i+(set<3?12:0),level])
  }
- proof={deck,long,round:0,correct:0,picked:-1,faultSide:0,score:0,chain:0,peak:0,side:[]};
- stage.innerHTML=`<div class="proofTools"><b id="issue"></b><button id="allProofs">${long?'Krátká série · 12':'Všech 36 dvojic'}</button></div>
+ return phases.flatMap(group=>mixList(group))
+}
+function startProof(long=false,batch=state.proofRotation??0){
+ const cycle=proofCycle.slice(batch).concat(proofCycle.slice(0,batch));
+ const sets=long?[...new Set(cycle)]:[cycle[0]];
+ const deck=[];
+ for(const set of sets){
+  const next=proofDeck(set);
+  if(deck.at(-1)?.[0]===next[0][0])[next[0],next[1]]=[next[1],next[0]];
+  deck.push(...next)
+ }
+ proof={deck,long,batch,round:0,correct:0,picked:-1,faultSide:0,score:0,chain:0,peak:0,side:[]};
+ stage.innerHTML=`<div class="proofTools"><b id="issue"></b><button id="allProofs">${long?'Krátká série · 12':'Všech 72 dvojic'}</button></div>
  <div id="options">${[0,1].map(i=>'<button class="option" aria-label="Varianta '+('AB'[i])+'"><canvas width="1080" height="606"></canvas><span></span></button>').join('')}</div>
- <div id="ticks"></div>`;
- $('allProofs').onclick=()=>startProof(!long);
+ <div id="ticks" class="${long?'fullDeck':''}"></div>`;
+ $('allProofs').onclick=()=>startProof(!long,batch);
  proof.cards=[...stage.querySelectorAll('.option')];
  proof.cards.forEach((b,i)=>b.onclick=()=>chooseProof(i));
  quip('Prakticky stejné. Tohle nikdo nepozná.');
@@ -2530,13 +2612,13 @@ function nextProof(){
  if(v.round>0){
  $('allProofs').hidden=true;
  if(!$('stars'))$('issue').insertAdjacentHTML('afterend','<small id="stars"></small>');
- $('stars').textContent=['Postřeh','Přesnost','Detail'][Math.floor(v.round*3/v.deck.length)]
+ $('stars').textContent=['Postřeh','Přesnost','Detail'][level]
  }
  tally(v.score+' b.');
  $('ticks').innerHTML=Array.from({length:v.deck.length},(_,i)=>'<i class="'+(i===v.round?'active':'')+'"></i>').join('');
  const log=v.log??=[];log.forEach((r,i)=>$('ticks').children[i].className=r?'ok':'fail');
  proofDraw();
- note('Ve které verzi je chyba?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'27 z 36':'9 z 12')+' správně.');
+ note('Ve které verzi je chyba?','Vyber A nebo B. K záchraně města potřebuješ '+(v.long?'54 ze 72':'9 z 12')+' správně.');
  buttons();action=null
 }
 function overlayFix(show){
@@ -2545,6 +2627,10 @@ function overlayFix(show){
 }
 function chooseProof(i){
  const v=proof;if(v.ended)return;
+ if(!v.long&&v.round===0&&v.picked===-1){
+  state.proofRotation=(v.batch+1)%proofCycle.length;
+  persist()
+ }
  if(v.picked!==-1){
  if(performance.now()-v.pickedAt>375)advanceProof();
  return
@@ -2571,8 +2657,8 @@ function advanceProof(){
  if(++v.round<v.deck.length)return nextProof();
  v.ended=true;
  delete $('game').dataset.result;
- const key=v.long?'fullProof':'proof',msg=v.correct+' z '+v.deck.length+' správně · '+v.score+' b.';
- const target=v.long?27:9;
+ const key=v.long?'fullProof72':'proof',msg=v.correct+' z '+v.deck.length+' správně · '+v.score+' b.';
+ const target=v.long?54:9;
  if(v.correct>=target)return restored(key,v.score,msg,v.correct===v.deck.length?'Takže to můžu poslat rovnou do tisku?':'Toho by si klient stejně nevšiml.');
  react(groans);rememberScore(key,v.score);
  note(msg,'Na záchranu Jihlavy potřebuješ '+target+' správných odpovědí. Zkus další sérii.');
