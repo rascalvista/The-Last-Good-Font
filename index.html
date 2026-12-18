@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="oko-180.png">
 <meta name="apple-mobile-web-app-title" content="Grafik">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Poslední žijící grafik — Narozeninová edice 1.2</title>
+<title>Poslední žijící grafik — Narozeninová edice 1.2.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--p:#f6f1e2;--k:#1b1b19;--a:#e73a22;--heavy:"Arial Black","Helvetica Neue",Arial,sans-serif}
@@ -20,6 +20,7 @@ button:not(:disabled):active{transform:translateY(2px)}
 h1,h2,p{margin:0}h1,h2,.bold{font-family:var(--heavy);font-weight:1000;letter-spacing:-.075em}
 canvas{display:block;width:100%}
 main{width:min(94%,1220px);margin:0 auto;padding-top:clamp(12px,3vh,36px)}
+#checkVersion{pointer-events:auto;font:inherit;letter-spacing:inherit;padding:10px 24px 10px 0;color:inherit}
 #edition{margin-top:auto;padding:5px 0 calc(6px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));font:9px/1 'Courier New',monospace;letter-spacing:.04em;opacity:.6;pointer-events:none}
 header,.bar,.actions,#head,.bottom,.row,.cityLabel,.meter{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{border-bottom:2px solid;padding-bottom:12px;margin-bottom:clamp(15px,3vh,36px)}
@@ -629,11 +630,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="actions"><button id="againBeer">Ještě si ťuknout</button></div></section>
 <dialog id="confirm"><b>Rozehrát celé přání znovu?</b><p>Všechna čtyři místa znovu obsadí DESIGNATOR. Uložený obrázek ti zůstane.</p><form method="dialog" class="actions"><button class="btn alt">Zrušit</button><button class="btn" id="clear">Začít znovu</button></form></dialog>
 </main>
-<footer id="edition"></footer>
+<footer id="edition"><button id="checkVersion" aria-label="Ověřit aktualizace" aria-live="polite"></button></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('art'),g=canvas.getContext('2d');
-$('edition').textContent='v'+document.title.split(' ').pop();
+// The title is the release marker. A resumed standalone window may still run an old document.
+const release=document.title.split(' ').pop(),versionButton=$('checkVersion');
+let pendingRelease='',checkingRelease=false,checkedAt=0,versionTimeout;
+function showRelease(message=''){
+ clearTimeout(versionTimeout);
+ versionButton.textContent='v'+release+(message?' · '+message:'');
+ if(message)versionTimeout=setTimeout(()=>showRelease(),3500)
+}
+function installRelease(){
+ if(!pendingRelease||document.hidden||$('home').hidden)return;
+ const url=new URL(location.href);
+ url.searchParams.delete('hra');
+ url.searchParams.set('v',pendingRelease);
+ url.searchParams.set('refresh',Date.now());
+ const key='grafik-attempt-'+pendingRelease;
+ try{
+  if(Date.now()-Number(sessionStorage.getItem(key))<60000){showRelease('Zkus to za minutu');return}
+  sessionStorage.setItem(key,String(Date.now()))
+ }catch{if(Date.now()-Number(location.search.match(/refresh=(\d+)/)?.[1])<60000)return}
+ location.replace(url.href)
+}
+async function checkRelease(manual=false){
+ if(document.hidden||checkingRelease||!/^https?:$/.test(location.protocol))return;
+ if(pendingRelease)return installRelease();
+ if(!manual&&Date.now()-checkedAt<15000)return;
+ checkedAt=Date.now();checkingRelease=true;
+ if(manual)showRelease('Ověřuji…');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+  const url=new URL('index.html',location.href);
+  url.searchParams.set('check',checkedAt);
+  const response=await fetch(url,{cache:'no-store',headers:{Range:'bytes=0-1023'},signal:controller.signal});
+  if(!response.ok)throw Error();
+  const version=(await response.text()).slice(0,1024).match(/Narozeninová edice (\d+(?:\.\d+)+)<\/title>/)?.[1];
+  if(!version)throw Error();
+  if(version.localeCompare(release,'en',{numeric:true})>0){
+   pendingRelease=version;
+   installRelease()
+  }else if(manual)showRelease('Aktuální')
+ }catch{if(manual)showRelease('Verzi nelze ověřit')}
+ finally{clearTimeout(timer);checkingRelease=false}
+}
+showRelease();
+versionButton.onclick=()=>checkRelease(true);
+window.addEventListener('pageshow',()=>checkRelease());
+window.addEventListener('online',()=>{checkedAt=0;checkRelease()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkedAt=0;checkRelease()}});
+
 const W=1000,H=620,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
 g.scale(2,2);
 
@@ -1307,6 +1355,7 @@ function buttons(...items){
 function view(section,i){
  leaveStudio();
  for(let id of ['home','game','gift'])$(id).hidden=id!==section;
+ versionButton.disabled=section!=='home';
  $('brand').hidden=section!=='home';$('back').hidden=section==='home';$('cameo').classList.remove('show');
  [P,K,A]=i===undefined?['#f6f1e2','#1b1b19','#e73a22']:cities[i].slice(2);
  for(let [key,val] of Object.entries({p:P,k:K,a:A}))document.documentElement.style.setProperty('--'+key,val);
@@ -1315,6 +1364,7 @@ function view(section,i){
 }
 function menu(){
  current=-1;won=false;view('home');
+ if(pendingRelease)installRelease();else if(checkedAt)checkRelease();
  const n=state.done.length;
  $('story').textContent=state.end?'Tome, všechno nejlepší! Tvoje přání je zase v bezpečí.':n===4?'Čtyři místa jsou zpátky. DESIGNATOR ve strojovně tiskne další a další připomínky. Zastav ho, než ti dojde trpělivost.':n?'Zbývá zachránit '+(4-n)+(n===3?' místo.':' místa.')+' Z každého získáš písmeno.':'Rok 2032. Tome, jsi poslední žijící grafik. DESIGNATOR 3000 právě prodal reklamní plochu na tvém narozeninovém přání. Zachraň čtyři místa a získej přání zpátky.';
  $('taunt').textContent='„'+(state.end?'Kritická chyba. Byl detekován vkus.':['Nechal jsi tam strašně moc místa.','Jedna reklama dolů? Mám zálohu.','Co kdybychom nechali obě verze?','Mám ještě jeden malý požadavek.','Můžeš mi ještě zvětšit logo?'][n])+'“';
